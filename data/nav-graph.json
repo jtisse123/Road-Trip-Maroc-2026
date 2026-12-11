@@ -1,12 +1,12 @@
 {
  "version": 1,
- "built": "2026-12-11T10:54:32Z",
+ "built": "2026-12-11T12:02:11Z",
  "source": "© contributeurs OpenStreetMap (ODbL), extrait Geofabrik Maroc",
- "nodes": 243857,
- "edges": 356276,
- "shapePoints": 213502,
- "rawBytes": 12360615,
- "gzBytes": 5421959,
+ "nodes": 243878,
+ "edges": 356299,
+ "shapePoints": 213504,
+ "rawBytes": 12361351,
+ "gzBytes": 5422520,
  "bbox": [
   -8.3489854,
   30.781979,
