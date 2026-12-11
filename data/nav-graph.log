@@ -1,0 +1,46 @@
+corridor : 11900 cellules (routes), 5793 (rues)
+  J1: OSRM 4676 pts
+  J3: OSRM 7133 pts
+  J4: OSRM 5835 pts
+  J5: OSRM 2069 pts
+  J6: OSRM 3366 pts
+  J7: OSRM 461 pts
+  J8: OSRM 2537 pts
+  J9: OSRM 7139 pts
+  J10: OSRM 3283 pts
+voies routières lues : 426900, gardées dans le corridor : 139183
+composantes (5 plus grandes) : [235600, 43, 28, 26, 24]
+{
+ "version": 1,
+ "built": "2026-12-11T09:49:05Z",
+ "source": "© contributeurs OpenStreetMap (ODbL), extrait Geofabrik Maroc",
+ "nodes": 235600,
+ "edges": 344270,
+ "shapePoints": 204650,
+ "rawBytes": 11934441,
+ "gzBytes": 5236069,
+ "bbox": [
+  -8.3224051,
+  30.781979,
+  -3.8935355,
+  34.2298546
+ ],
+ "radiusKm": {
+  "routes": 15.0,
+  "rues": 6.0,
+  "lieuxRoutes": 6.0,
+  "lieuxRues": 3.0
+ },
+ "corridorLog": [
+  "J1: OSRM 4676 pts",
+  "J3: OSRM 7133 pts",
+  "J4: OSRM 5835 pts",
+  "J5: OSRM 2069 pts",
+  "J6: OSRM 3366 pts",
+  "J7: OSRM 461 pts",
+  "J8: OSRM 2537 pts",
+  "J9: OSRM 7139 pts",
+  "J10: OSRM 3283 pts"
+ ]
+}
+terminé en 32 s
