@@ -12,18 +12,21 @@ CORRECTIONS de cette version :
 
 4 FAMILLES DE POINTS AJOUTEES (decembre 2026) — anneau de couleur propre,
 l'emoji indique le type de lieu ; filtrables dans Filtres > Categories :
-- 🏡 Autour des hebergements (vert)      : 35 lieux a pied ou a 5-15 min.
-- 🧭 Sur le trajet (violet)              : 77 activites a moins d'1 h.
+- 🏡 Autour des hebergements (vert)      : 30 lieux a pied ou a 5-15 min.
+- 🧭 Sur le trajet (violet)              : 74 activites a moins d'1 h.
 - 📅 Evenements (rouge)                  : 10 souks / reveillon, avec
   date et horaires sur la fiche.
 - 🛣️ Bord de route (orange)              : 95 points de vue et arrets rapides.
+- 🥾 Randonnees : 21 vraies traces a suivre SEUL (komoot, Visorando,
+  Bergwelten). Le repere = point de depart exact ; bouton "Ouvrir la
+  trace" sur la fiche. Telecharger la trace dans l'appli avant de partir.
 
 RAPPELS :
 - Clic sur un repere -> fiche (interet, temps, detour, acces, infos, jours,
   etape/nuit pour la selection). "Voir le repere" ouvre la fiche Google
   exacte ; "Sources :" liste tous les liens.
 - Filtre "⭐ Selection (lieux cles par nuit)" dans Filtres.
-- Mise a jour automatique (cache v21).
+- Mise a jour automatique (cache v22).
 
 METTRE EN LIGNE (GitHub) : Add file > Upload files > deposez TOUT le
 contenu du dossier > Commit. Puis Ctrl+Maj+R.

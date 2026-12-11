@@ -473,7 +473,7 @@ function openCard(id, fromList) {
     facts += fact("🥘 À commander", esc(p.commander));
   }
   if (p.category === "randonnee") {
-    facts += fact("🧭 Départ", esc(p.depart));
+    facts += fact("🧭 Départ", esc(p.depart) + (p.lat != null ? ` <small>(${p.lat.toFixed(5)}, ${p.lon.toFixed(5)})</small>` : ""));
     facts += fact("📏 Distance", esc(p.distance));
     facts += fact("⏱️ Durée", esc(p.duree_rando));
     facts += fact("↗️ Dénivelé", esc(p.denivele));
@@ -524,7 +524,8 @@ function openCard(id, fromList) {
          <button data-st="skip" class="${st === "skip" ? "on" : ""}">❌ Non</button>
        </div>
        <div class="card-actions">
-         ${p.lat != null ? `<button class="btn primary" id="goNav">🚗 Y aller (GPS)</button>` : ""}
+         ${p.trailUrl ? `<a class="btn primary" href="${esc(p.trailUrl)}" target="_blank" rel="noopener">🥾 Ouvrir la trace (${esc(p.trailSite || "carte")})</a>` : ""}
+         ${p.lat != null ? `<button class="btn ${p.trailUrl ? "" : "primary"}" id="goNav">🚗 ${p.trailUrl ? "Aller au départ (GPS)" : "Y aller (GPS)"}</button>` : ""}
          <a class="btn" href="${nav}" target="_blank" rel="noopener">🧭 Ouvrir dans Google Maps</a>
          <a class="btn" href="${gmaps}" target="_blank" rel="noopener">🗺️ Voir le repère</a>
          ${userEditable ? `<button class="btn small" id="editPlace">✏️ Modifier</button><button class="btn small" id="delPlace">🗑️ Supprimer</button>` : ""}

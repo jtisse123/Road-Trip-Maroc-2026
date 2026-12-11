@@ -55,7 +55,7 @@
    "emoji": "🏰"
   },
   "randonnee": {
-   "label": "Randonnée",
+   "label": "Randonnée (trace à suivre seul)",
    "emoji": "🥾"
   },
   "promenade": {
@@ -5046,10 +5046,10 @@
   {
    "id": "P155",
    "name": "Point topographique : Doigts des singes",
-   "category": "randonnee",
-   "categoryLabel": "Randonnée",
-   "emoji": "🥾",
-   "theme": "Panorama/Randonnée",
+   "category": "panorama",
+   "categoryLabel": "Panorama / belvédère",
+   "emoji": "🌄",
+   "theme": "Panorama",
    "region": "Skoura, Dadès et Todra",
    "days": [
     4,
@@ -5060,7 +5060,7 @@
    "duree": "15–25 min depuis l’accès",
    "detour": "Très petit détour : 5–15 min (estim.)",
    "acces": "Voiture puis marche",
-   "info": "Coordonnée du panorama OSM, **pas le départ de la randonnée**. La trace Wikiloc citée est un aller simple de 6,45 km, +226 m, durée publiée 2 h 41 : canyon avec passages à escalader, dangereux après pluie; un avis recommande un guide.",
+   "info": "Point de vue sur les Doigts de singe (pas un départ de randonnée) : les boucles du secteur partent de l'auberge et de la route R704.",
    "lat": 31.44933,
    "lon": -5.97032,
    "coordPrecision": "precise",
@@ -6191,77 +6191,93 @@
   },
   {
    "id": "P189",
-   "name": "La grande dune d’Hassi-Labied — boucle Visorando",
-   "category": "desert",
-   "categoryLabel": "Désert / dunes",
-   "emoji": "🏜️",
-   "theme": "Randonnée désert",
-   "region": "Merzouga, nuit J6/J7",
+   "name": "Rando : la grande dune d'Hassi-Labied (boucle)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "region": "Merzouga (Erg Chebbi)",
    "days": [
     6,
     7
    ],
    "interest": 4,
    "desc": "Longue marche jusqu’à une dune panoramique au nord de Merzouga, distincte du court arrêt au village.",
-   "duree": "15,90 km ; 4 h 55 publiées ; +130 m ; niveau moyen",
+   "duree": "4 h 55",
    "detour": "Départ proche de Merzouga ; temps local en voiture selon hébergement, non mesuré",
-   "acces": "À pied ; suivre la trace publiée",
-   "info": "Nouvelle fiche. Le GPS est le départ publié par Visorando, pas le sommet de dune ni un parking officiellement contrôlé. Marche dans le sable, chaleur et orientation à considérer.",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "info": "Marche dans le sable : partir tôt, eau et chèche indispensables. Le repère est placé au point de départ de la trace. Dans l'app Visorando, téléchargez la trace avant de partir pour la suivre sans réseau.",
    "lat": 31.091077,
    "lon": -4.005298,
    "coordPrecision": "precise",
-   "mapsQuery": "La grande dune d’Hassi-Labied — boucle Visorando",
-   "mapsUrl": "https://www.google.com/maps?q=31.091077,-4.005298",
+   "mapsQuery": "Parking / camping au sud de Hassi Labied",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.091077,-4.005298",
    "sources": [
     {
-     "label": "Visorando — trace, départ, distance et difficulté",
+     "label": "🥾 Trace Visorando",
      "url": "https://www.visorando.com/randonnee-la-grande-dune-d-hassi-labied/"
-    },
-    {
-     "label": "ONMT — nature de Merzouga",
-     "url": "https://www.visitmorocco.com/fr/voyage/errachidia-midelt-merzouga/nature"
     }
    ],
    "selection": true,
    "selEtape": "J6–J7 Merzouga",
-   "selWhy": "Randonnée à choisir à la place d’une journée motorisée."
+   "selWhy": "Randonnée à choisir à la place d’une journée motorisée.",
+   "depart": "Parking / camping au sud de Hassi Labied",
+   "distance": "15,9 km",
+   "duree_rando": "4 h 55",
+   "denivele": "+130 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "trailUrl": "https://www.visorando.com/randonnee-la-grande-dune-d-hassi-labied/",
+   "trailSite": "Visorando",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)"
   },
   {
    "id": "P190",
-   "name": "Tour de l’Erg Chebbi par le sud et Grande Dune — Visorando",
-   "category": "desert",
-   "categoryLabel": "Désert / dunes",
-   "emoji": "🏜️",
-   "theme": "Randonnée désert",
-   "region": "Merzouga, nuit J6/J7",
+   "name": "Rando : tour de l'Erg Chebbi et ascension de la Grande Dune",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "region": "Merzouga (Erg Chebbi)",
    "days": [
     6,
     7
    ],
    "interest": 4,
    "desc": "Boucle engagée par les dunes, autre choix de journée que la randonnée d’Hassi-Labied.",
-   "duree": "17,81 km ; 5 h 45 publiées ; +232 m ; difficile",
+   "duree": "5 h 45",
    "detour": "Départ proche de Merzouga ; temps local en voiture selon hébergement, non mesuré",
-   "acces": "À pied ; trace recommandée, idéalement accompagné si peu habitué au désert",
-   "info": "Nouvelle fiche. GPS du DÉPART publié, pas du sommet. Visorando signale le sable éprouvant, la pente et la nécessité de se repérer.",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "info": "Sable très éprouvant ; marcher sur les crêtes côté vent ; au sommet de la Grande Dune, ne pas descendre droit vers le petit cirque sud (contourner). Eau et guêtres. Le repère est placé au point de départ de la trace. Dans l'app Visorando, téléchargez la trace avant de partir pour la suivre sans réseau.",
    "lat": 31.090079,
    "lon": -4.004843,
    "coordPrecision": "precise",
-   "mapsQuery": "Tour de l’Erg Chebbi par le sud et Grande Dune — Visorando",
-   "mapsUrl": "https://www.google.com/maps?q=31.090079,-4.004843",
+   "mapsQuery": "Grand parking du camping La Gazelle Bleue (Merzouga)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.090079,-4.004843",
    "sources": [
     {
-     "label": "Visorando — trace, parking, distance, dénivelé et précautions",
+     "label": "🥾 Trace Visorando",
      "url": "https://www.visorando.com/randonnee-tour-de-l-erg-chebbi-par-le-sud-et-ascen/"
-    },
-    {
-     "label": "ONMT — désert et activités",
-     "url": "https://www.visitmorocco.com/fr/voyage/errachidia-midelt-merzouga/sport"
     }
    ],
    "selection": true,
    "selEtape": "J6–J7 Merzouga",
-   "selWhy": "Randonnée difficile, alternative à la précédente."
+   "selWhy": "Randonnée difficile, alternative à la précédente.",
+   "depart": "Grand parking du camping La Gazelle Bleue (Merzouga)",
+   "distance": "17,8 km",
+   "duree_rando": "5 h 45",
+   "denivele": "+232 m",
+   "difficulte": "Difficile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "trailUrl": "https://www.visorando.com/randonnee-tour-de-l-erg-chebbi-par-le-sud-et-ascen/",
+   "trailSite": "Visorando",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)"
   },
   {
    "id": "P191",
@@ -9317,240 +9333,231 @@
   },
   {
    "id": "P288",
-   "name": "Randonnée : Ksar d’Aït Ben Haddou",
+   "name": "Rando : boucle du ksar d'Aït-Ben-Haddou par le pont",
    "category": "randonnee",
-   "categoryLabel": "Randonnée",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
    "emoji": "🥾",
    "theme": "Randonnée",
-   "region": "Ksar d’Aït Ben Haddou",
+   "region": "Aït-Ben-Haddou",
    "days": [
     3
    ],
    "interest": 4,
-   "desc": "Trace enregistrée en décembre 2025; pont = accès général au ksar, point initial de la trace non démontré.",
-   "duree": "1 h 24",
-   "detour": "",
-   "depart": "Ksar d’Aït Ben Haddou",
-   "distance": "1,68 km",
-   "duree_rando": "1 h 24",
-   "denivele": "+8 m",
+   "desc": "Traversée de l'oued par le pont, montée dans le ksar jusqu'à l'agadir (grenier) au sommet, retour par l'autre rive. 413 randonneurs, 4,7/5 (31 avis) sur komoot.",
+   "duree": "50 min",
+   "detour": "Voir le départ sur la carte",
+   "depart": "Parking du pont (rive moderne, entrée principale)",
+   "distance": "3,2 km",
+   "duree_rando": "50 min",
+   "denivele": "+36 m",
    "difficulte": "Facile",
    "boucle": "Boucle",
    "hiver": null,
-   "guide": null,
-   "lat": 31.0461856,
-   "lon": -7.1312733,
-   "coordPrecision": "zone",
-   "mapsQuery": "Ksar d’Aït Ben Haddou",
-   "mapsUrl": "https://www.google.com/maps/place/Ait+Benhaddou+Bridge+%28Main+Entrance%29/@31.0466829,-7.1401477,15z/data=!4m6!3m5!1s0xdbae1005027bb11:0xaca34899c623e6ff!8m2!3d31.0461856!4d-7.1312733!16s%2Fg%2F11vygn8wdp",
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "lat": 31.04685,
+   "lon": -7.13501,
+   "coordPrecision": "precise",
+   "mapsQuery": "Parking du pont (rive moderne, entrée principale)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.04685,-7.13501",
    "sources": [
     {
-     "label": "Boucle Wikiloc 1,68 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/kasbat-ait-ben-haddou-244944693"
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/24323367"
     },
     {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://www.google.com/maps/place/Ait+Benhaddou+Bridge+%28Main+Entrance%29/@31.0466829,-7.1401477,15z/data=!4m6!3m5!1s0xdbae1005027bb11:0xaca34899c623e6ff!8m2!3d31.0461856!4d-7.1312733!16s%2Fg%2F11vygn8wdp"
+     "label": "Autre trace (Wikiloc)",
+     "url": "https://fr.wikiloc.com/itineraires-randonnee/kasbat-ait-ben-haddou-244944693"
     }
-   ]
+   ],
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/24323367",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "info": "Oued parfois en eau en hiver : le pont évite le gué. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau."
   },
   {
    "id": "P289",
-   "name": "Randonnée : Oasis de Fint",
+   "name": "Rando : oasis de Fint par la crête (boucle)",
    "category": "randonnee",
-   "categoryLabel": "Randonnée",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
    "emoji": "🥾",
    "theme": "Randonnée",
-   "region": "Oasis de Fint",
+   "region": "Oasis de Fint (≈ 15 km de Dar Charach)",
    "days": [
-    3
+    3,
+    4
    ],
    "interest": 4,
-   "desc": "Départ annoncé « près de Taharbilt » par Wikiloc : vérifier la trace, eau, chaleur et route d’approche; ce n’est pas une petite marche dans l’oasis.",
-   "duree": "7 h 14",
-   "detour": "",
-   "depart": "Oasis de Fint",
-   "distance": "17,87 km",
-   "duree_rando": "7 h 14",
-   "denivele": "+204 m",
-   "difficulte": "Modéré",
-   "boucle": "Boucle",
-   "hiver": null,
-   "guide": null,
-   "lat": 30.8229325,
-   "lon": -6.9490955,
-   "coordPrecision": "zone",
-   "mapsQuery": "Oasis de Fint",
-   "mapsUrl": "https://www.google.com/maps/place/Fint,+Maroc/@30.8274089,-6.9472211,17z/data=!4m6!3m5!1s0xdbb05c7371f064b:0x4dcb151c29dac3d!8m2!3d30.8229325!4d-6.9490955!16s%2Fg%2F1tjbtj8_",
-   "sources": [
-    {
-     "label": "Boucle Wikiloc 17,87 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/oasis-de-fint-45030404"
-    },
-    {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://www.google.com/maps/place/Fint,+Maroc/@30.8274089,-6.9472211,17z/data=!4m6!3m5!1s0xdbb05c7371f064b:0x4dcb151c29dac3d!8m2!3d30.8229325!4d-6.9490955!16s%2Fg%2F1tjbtj8_"
-    }
-   ]
-  },
-  {
-   "id": "P290",
-   "name": "Randonnée : Doigts des singes, Dadès",
-   "category": "randonnee",
-   "categoryLabel": "Randonnée",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "region": "Doigts des singes, Dadès",
-   "days": [
-    4,
-    5
-   ],
-   "interest": 4,
-   "desc": "Distincte de l’aller simple de 6,45 km du tableau; bonnes chaussures, éviter après pluie; panorama ≠ départ.",
-   "duree": "2 h 26",
-   "detour": "",
-   "depart": "Doigts des singes, Dadès",
-   "distance": "6,55 km",
-   "duree_rando": "2 h 26",
-   "denivele": "+171 m",
-   "difficulte": "Modéré, terrain technique",
-   "boucle": "Boucle",
-   "hiver": null,
-   "guide": null,
-   "lat": 31.44933,
-   "lon": -5.97032,
-   "coordPrecision": "zone",
-   "mapsQuery": "Doigts des singes, Dadès",
-   "mapsUrl": "https://mapcarta.com/fr/N1030131139",
-   "sources": [
-    {
-     "label": "Boucle Wikiloc 6,55 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/gorges-du-dades-vallee-des-doigts-de-singe-130763063"
-    },
-    {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://mapcarta.com/fr/N1030131139"
-    }
-   ]
-  },
-  {
-   "id": "P291",
-   "name": "Randonnée : Haut des gorges du Todra",
-   "category": "randonnee",
-   "categoryLabel": "Randonnée",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "region": "Haut des gorges du Todra",
-   "days": [
-    4,
-    5
-   ],
-   "interest": 4,
-   "desc": "Auteur : se garer après l’étroit défilé, départ sur des marches visibles; emplacement exact du parking non publié, s’assurer d’un arrêt autorisé.",
-   "duree": "3 h 38",
-   "detour": "",
-   "depart": "Haut des gorges du Todra",
-   "distance": "9,64 km",
-   "duree_rando": "3 h 38",
-   "denivele": "+513 m",
-   "difficulte": "Modéré, passages techniques",
-   "boucle": "Boucle",
-   "hiver": null,
-   "guide": null,
-   "lat": 31.58395,
-   "lon": -5.59161,
-   "coordPrecision": "zone",
-   "mapsQuery": "Haut des gorges du Todra",
-   "mapsUrl": "https://www.google.com/maps?q=31.58395,-5.59161",
-   "sources": [
-    {
-     "label": "Boucle Wikiloc 9,64 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/todra-gorge-hike-loop-trail-44335090"
-    },
-    {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://www.google.com/maps?q=31.58395,-5.59161"
-    }
-   ]
-  },
-  {
-   "id": "P292",
-   "name": "Randonnée : Grande dune de Merzouga",
-   "category": "randonnee",
-   "categoryLabel": "Randonnée",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "region": "Grande dune de Merzouga",
-   "days": [
-    6,
-    7
-   ],
-   "interest": 4,
-   "desc": "Marche sur sable : itinéraire variable avec le vent, chaleur et orientation; ne pas extrapoler le parking du sommet au pied des dunes.",
-   "duree": "2 h 36",
-   "detour": "",
-   "depart": "Grande dune de Merzouga",
-   "distance": "5,96 km",
-   "duree_rando": "2 h 36",
-   "denivele": "+118 m",
+   "desc": "Montée au-dessus de l'oasis par le vieux village de Taharbilt, traversée du reg, descente sur le hameau de Belghiti puis retour par la palmeraie.",
+   "duree": "4 h 00",
+   "detour": "Voir le départ sur la carte",
+   "depart": "Parking de la partie neuve de l'oasis de Fint (1 180 m)",
+   "distance": "9,5 km",
+   "duree_rando": "4 h 00",
+   "denivele": "+350 m",
    "difficulte": "Difficile",
    "boucle": "Boucle",
    "hiver": null,
-   "guide": null,
-   "lat": 31.1458333,
-   "lon": -3.9677778,
-   "coordPrecision": "zone",
-   "mapsQuery": "Grande dune de Merzouga",
-   "mapsUrl": "https://www.google.com/maps/place/Erg+Chebbi/@31.1378784,-4.0354371,15z/data=!4m6!3m5!1s0xd973922a2222373:0x7308c7325d345344!8m2!3d31.1458333!4d-3.9677778!16zL20vMGZfNGw0",
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "lat": 30.82298,
+   "lon": -6.94881,
+   "coordPrecision": "precise",
+   "mapsQuery": "Parking de la partie neuve de l'oasis de Fint (1 180 m)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.82298,-6.94881",
    "sources": [
     {
-     "label": "Boucle Wikiloc 5,96 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/grand-dune-of-merzouga-12439095"
+     "label": "🥾 Trace Bergwelten",
+     "url": "https://www.bergwelten.com/t/w/36181"
     },
     {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://www.google.com/maps/place/Erg+Chebbi/@31.1378784,-4.0354371,15z/data=!4m6!3m5!1s0xd973922a2222373:0x7308c7325d345344!8m2!3d31.1458333!4d-3.9677778!16zL20vMGZfNGw0"
+     "label": "Autre trace (Wikiloc)",
+     "url": "https://fr.wikiloc.com/itineraires-randonnee/oasis-de-fint-45030404"
     }
-   ]
+   ],
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "trailUrl": "https://www.bergwelten.com/t/w/36181",
+   "trailSite": "Bergwelten",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Bergwelten et point de départ vérifiés (contrôle du 11/12/2026)",
+   "info": "Section centrale sans sentier : trace GPS indispensable. Un ressaut rocheux se passe avec les mains. Vérifier le niveau de l'oued. Saison idéale : décembre à mai. Le repère est placé au point de départ de la trace. Dans l'app Bergwelten, téléchargez la trace avant de partir pour la suivre sans réseau."
+  },
+  {
+   "id": "P290",
+   "name": "Rando : grande boucle des Doigts de singe et du canyon",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "region": "Gorges du Dadès",
+   "days": [
+    4,
+    5
+   ],
+   "interest": 4,
+   "desc": "La boucle la plus parcourue du Dadès : canyon des Doigts de singe, plateau et formations rocheuses. 944 randonneurs, 4,7/5 (194 avis) sur komoot.",
+   "duree": "4 h 00",
+   "detour": "Voir le départ sur la carte",
+   "depart": "Route R704, à ≈ 600 m de l'Auberge Oued Dadès",
+   "distance": "13,7 km",
+   "duree_rando": "4 h 00",
+   "denivele": "+256 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "lat": 31.44489,
+   "lon": -5.98489,
+   "coordPrecision": "precise",
+   "mapsQuery": "Route R704, à ≈ 600 m de l'Auberge Oued Dadès",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.44489,-5.98489",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/33926167"
+    },
+    {
+     "label": "Autre trace (Wikiloc)",
+     "url": "https://fr.wikiloc.com/itineraires-randonnee/gorges-du-dades-vallee-des-doigts-de-singe-130763063"
+    }
+   ],
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/33926167",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "info": "Ne pas s'engager dans le canyon après la pluie. Bonnes chaussures. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau."
+  },
+  {
+   "id": "P291",
+   "name": "Rando : vue sur la vallée et le village (gorges du Todra)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "region": "Gorges du Todra",
+   "days": [
+    5,
+    6
+   ],
+   "interest": 4,
+   "desc": "Montée par le sentier muletier au-dessus du défilé, villages perchés et vues sur l'Atlas, redescente sur la palmeraie. 1 764 randonneurs, 4,7/5 (370 avis).",
+   "duree": "3 h 30",
+   "detour": "Voir le départ sur la carte",
+   "depart": "Parking des gorges du Todra (au niveau des parois)",
+   "distance": "8,8 km",
+   "duree_rando": "3 h 30",
+   "denivele": "+567 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "lat": 31.58897,
+   "lon": -5.59653,
+   "coordPrecision": "precise",
+   "mapsQuery": "Parking des gorges du Todra (au niveau des parois)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.58897,-5.59653",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/1131753"
+    },
+    {
+     "label": "Autre trace (Wikiloc)",
+     "url": "https://fr.wikiloc.com/itineraires-randonnee/todra-gorge-hike-loop-trail-44335090"
+    }
+   ],
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/1131753",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "info": "Raide au début ; pas d'eau en route. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau."
   },
   {
    "id": "P293",
-   "name": "Randonnée : Cédraie d’Azrou",
+   "name": "Rando : cèdre Gouraud et forêt de cèdres (Azrou)",
    "category": "randonnee",
-   "categoryLabel": "Randonnée",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
    "emoji": "🥾",
    "theme": "Randonnée",
-   "region": "Cédraie d’Azrou",
+   "region": "Azrou (parc national d'Ifrane)",
    "days": [
     9
    ],
    "interest": 4,
-   "desc": "Le [parc national d’Ifrane](https://ifrane.pnm.ma/especes/les-circuits-nature-2/) confirme des circuits vers Cèdre Gouraud, sans attribuer ce départ exact à la trace Wikiloc.",
-   "duree": "4 h 25",
-   "detour": "",
-   "depart": "Cédraie d’Azrou",
-   "distance": "11,62 km",
-   "duree_rando": "4 h 25",
-   "denivele": "+334 m",
-   "difficulte": "Modéré",
+   "desc": "Boucle en forêt de cèdres depuis le cèdre Gouraud, singes magots fréquents. 4,4/5 (7 avis).",
+   "duree": "2 h 00",
+   "detour": "Voir le départ sur la carte",
+   "depart": "Site du cèdre Gouraud (parking « Wild Monkeys »)",
+   "distance": "6,9 km",
+   "duree_rando": "2 h 00",
+   "denivele": "+165 m",
+   "difficulte": "Facile",
    "boucle": "Boucle",
    "hiver": null,
-   "guide": null,
-   "lat": 33.4264439,
-   "lon": -5.1555024,
-   "coordPrecision": "zone",
-   "mapsQuery": "Cédraie d’Azrou",
-   "mapsUrl": "https://www.google.com/maps/place/C%C3%A8dre+Gouraud/@33.4264439,-5.1580827,17z/data=!3m1!4b1!4m9!3m8!1s0xda1dbf732418c93:0x3402dcde663a57aa!5m2!4m1!1i2!8m2!3d33.4264439!4d-5.1555024!16s%2Fm%2F05c0xmw",
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "lat": 33.42723,
+   "lon": -5.15595,
+   "coordPrecision": "precise",
+   "mapsQuery": "Site du cèdre Gouraud (parking « Wild Monkeys »)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=33.42723,-5.15595",
    "sources": [
     {
-     "label": "Boucle Wikiloc 11,62 km",
-     "url": "https://fr.wikiloc.com/itineraires-randonnee/azrou-cedre-gouraud-116603745"
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/36968474"
     },
     {
-     "label": "Repère de la zone (Maps)",
-     "url": "https://www.google.com/maps/place/C%C3%A8dre+Gouraud/@33.4264439,-5.1580827,17z/data=!3m1!4b1!4m9!3m8!1s0xda1dbf732418c93:0x3402dcde663a57aa!5m2!4m1!1i2!8m2!3d33.4264439!4d-5.1555024!16s%2Fm%2F05c0xmw"
+     "label": "Autre trace (Wikiloc)",
+     "url": "https://fr.wikiloc.com/itineraires-randonnee/azrou-cedre-gouraud-116603745"
     }
-   ]
+   ],
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/36968474",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "info": "Neige possible début janvier (1 700 m) : chaussures montantes. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau."
   },
   {
    "id": "H1",
@@ -12147,8 +12154,8 @@
    "name": "Panorama d'Azrou",
    "category": "bord_de_route",
    "categoryLabel": "Bord de route (arrêt rapide)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
+   "emoji": "🌄",
+   "theme": "Point de vue",
    "group": "bord_de_route",
    "days": [
     9
@@ -12156,7 +12163,7 @@
    "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
    "detour": "Sur le trajet : 0–5 min (estim.)",
    "acces": "À ≈ 0.7 km de l'itinéraire du jour",
-   "desc": "Randonnée juste à côté de la route (jour 9) : arrêt rapide, sans vrai détour.",
+   "desc": "Point de vue juste à côté de la route (jour 9) : arrêt rapide, sans vrai détour.",
    "interest": 2,
    "duree": "1–3 h",
    "info": "Google Maps : Circuit de randonnée, 4,8/5 (12 avis).",
@@ -12529,34 +12536,6 @@
    "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
   },
   {
-   "id": "A005",
-   "name": "Quartier TALAT",
-   "category": "autour_hebergement",
-   "categoryLabel": "Autour des hébergements",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "autour_hebergement",
-   "days": [
-    3,
-    4
-   ],
-   "region": "Ouarzazate",
-   "acces": "Depuis Dar Charach : ≈ 2.7 km à vol d'oiseau (≈ 5–10 min en voiture)",
-   "detour": "Depuis l'hébergement : ≈ 3 km",
-   "desc": "Randonnée à proximité de Dar Charach (nuit du lun. 28 déc.).",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 3,8/5 (4 avis).",
-   "rating": "3.8",
-   "lat": 30.90511,
-   "lon": -6.86965,
-   "coordPrecision": "precise",
-   "mapsQuery": "Quartier TALAT",
-   "mapsUrl": "https://www.google.com/maps/search/Quartier%20TALAT/@30.90511,-6.86965,17z",
-   "status": "a_reconfirmer",
-   "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
-  },
-  {
    "id": "A006",
    "name": "Canyon des doigts de singe",
    "category": "autour_hebergement",
@@ -12809,34 +12788,6 @@
    "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
   },
   {
-   "id": "A015",
-   "name": "Ait snan . Tinghir",
-   "category": "autour_hebergement",
-   "categoryLabel": "Autour des hébergements",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "autour_hebergement",
-   "days": [
-    5,
-    6
-   ],
-   "region": "Tinghir / gorges du Todra",
-   "acces": "Depuis Riad Sephora : ≈ 2.7 km à vol d'oiseau (≈ 5–10 min en voiture)",
-   "detour": "Depuis l'hébergement : ≈ 3 km",
-   "desc": "Randonnée à proximité de Riad Sephora (nuit du mer. 30 déc.).",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 5,0/5 (3 avis).",
-   "rating": "5.0",
-   "lat": 31.55396,
-   "lon": -5.58699,
-   "coordPrecision": "precise",
-   "mapsQuery": "Ait snan . Tinghir",
-   "mapsUrl": "https://www.google.com/maps/search/Ait%20snan%20.%20Tinghir/@31.55396,-5.58699,17z",
-   "status": "a_reconfirmer",
-   "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
-  },
-  {
    "id": "A016",
    "name": "Point de vue sur Tinghir",
    "category": "autour_hebergement",
@@ -12863,34 +12814,6 @@
    "mapsUrl": "https://www.google.com/maps/search/Aussichtspunkt/@31.55334,-5.5816,17z",
    "status": "a_reconfirmer",
    "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
-  },
-  {
-   "id": "A017",
-   "name": "Jbel Asstef",
-   "category": "autour_hebergement",
-   "categoryLabel": "Autour des hébergements",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "autour_hebergement",
-   "days": [
-    5,
-    6
-   ],
-   "region": "Tinghir / gorges du Todra",
-   "acces": "Depuis Riad Sephora : ≈ 2.6 km à vol d'oiseau (≈ 5–10 min en voiture)",
-   "detour": "Depuis l'hébergement : ≈ 3 km",
-   "desc": "Randonnée à proximité de Riad Sephora (nuit du mer. 30 déc.).",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Attraction touristique, 4,8/5 (10 avis).",
-   "rating": "4.8",
-   "lat": 31.5714,
-   "lon": -5.61021,
-   "coordPrecision": "precise",
-   "mapsQuery": "Jbel Asstef",
-   "mapsUrl": "https://www.google.com/maps/search/Jbel%20Asstef/@31.5714,-5.61021,17z",
-   "status": "verifie",
-   "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
   },
   {
    "id": "A018",
@@ -13061,34 +12984,6 @@
    "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
   },
   {
-   "id": "A024",
-   "name": "Sommet de la grande dune (Merzouga)",
-   "category": "autour_hebergement",
-   "categoryLabel": "Autour des hébergements",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "autour_hebergement",
-   "days": [
-    7,
-    8
-   ],
-   "region": "Merzouga (Erg Chebbi)",
-   "acces": "Depuis Ksar Sania : ≈ 4.9 km à vol d'oiseau (≈ 8–12 min en voiture)",
-   "detour": "Depuis l'hébergement : ≈ 5 km",
-   "desc": "Randonnée à proximité de Ksar Sania (nuit du ven. 1er janv.). Nom sur Google Maps : « Sommet Merzouga ».",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 5,0/5 (1 avis). 1er janvier férié : horaires réduits possibles.",
-   "rating": "5.0",
-   "lat": 31.10917,
-   "lon": -3.96519,
-   "coordPrecision": "precise",
-   "mapsQuery": "Sommet Merzouga",
-   "mapsUrl": "https://www.google.com/maps/search/Sommet%20Merzouga/@31.10917,-3.96519,17z",
-   "status": "a_reconfirmer",
-   "statusLabel": "🟡 Fiche Google Maps peu documentée (< 5 avis) — contrôle du 11/12/2026"
-  },
-  {
    "id": "A025",
    "name": "Kasbah Amjjouj",
    "category": "autour_hebergement",
@@ -13169,34 +13064,6 @@
    "coordPrecision": "precise",
    "mapsQuery": "ⴰⵎⵊⵊⵓⵊ ⴰⵇⴱⵓⵔ - Old Amzouj landscape",
    "mapsUrl": "https://www.google.com/maps/search/%E2%B4%B0%E2%B5%8E%E2%B5%8A%E2%B5%8A%E2%B5%93%E2%B5%8A%20%E2%B4%B0%E2%B5%87%E2%B4%B1%E2%B5%93%E2%B5%94%20-%20Old%20Amzouj%20landscape/@32.05038,-4.4051,17z",
-   "status": "verifie",
-   "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
-  },
-  {
-   "id": "A028",
-   "name": "Chez zina et ali",
-   "category": "autour_hebergement",
-   "categoryLabel": "Autour des hébergements",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "autour_hebergement",
-   "days": [
-    8,
-    9
-   ],
-   "region": "Vallée du Ziz (Achbarou)",
-   "acces": "Depuis Dar Jamila : ≈ 9.9 km à vol d'oiseau (≈ 16–24 min en voiture)",
-   "detour": "Depuis l'hébergement : ≈ 10 km",
-   "desc": "Randonnée à proximité de Dar Jamila (nuit du sam. 2 janv.).",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 5,0/5 (10 avis).",
-   "rating": "5.0",
-   "lat": 32.03064,
-   "lon": -4.4762,
-   "coordPrecision": "precise",
-   "mapsQuery": "Chez zina et ali",
-   "mapsUrl": "https://www.google.com/maps/search/Chez%20zina%20et%20ali/@32.03064,-4.4762,17z",
    "status": "verifie",
    "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
   },
@@ -15162,8 +15029,8 @@
    "name": "Les Falaises",
    "category": "sur_trajet",
    "categoryLabel": "Sur le trajet (≤ 1 h)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
+   "emoji": "🌳",
+   "theme": "Parc / promenade",
    "group": "sur_trajet",
    "days": [
     9
@@ -15171,7 +15038,7 @@
    "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
    "detour": "Très petit détour : 5–15 min (estim.)",
    "acces": "À ≈ 3.6 km de l'itinéraire du jour",
-   "desc": "Randonnée à ≈ 4 km de l'itinéraire (jour 9).",
+   "desc": "Parc / promenade à ≈ 4 km de l'itinéraire (jour 9).",
    "interest": 2,
    "duree": "1–3 h",
    "info": "Google Maps : Parc (randonnée), 4,7/5 (37 avis).",
@@ -15240,33 +15107,6 @@
    "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
   },
   {
-   "id": "T067",
-   "name": "Forêt d'Aïn Kahla",
-   "category": "sur_trajet",
-   "categoryLabel": "Sur le trajet (≤ 1 h)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "sur_trajet",
-   "days": [
-    9
-   ],
-   "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
-   "detour": "Petit détour : 15–30 min (estim.)",
-   "acces": "À ≈ 12.7 km de l'itinéraire du jour",
-   "desc": "Randonnée à ≈ 13 km de l'itinéraire (jour 9). Nom sur Google Maps : « غابة عين الكحلة ».",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 4,7/5 (20 avis).",
-   "rating": "4.7",
-   "lat": 33.25081,
-   "lon": -5.2329,
-   "coordPrecision": "precise",
-   "mapsQuery": "غابة عين الكحلة",
-   "mapsUrl": "https://www.google.com/maps/search/%D8%BA%D8%A7%D8%A8%D8%A9%20%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D9%83%D8%AD%D9%84%D8%A9/@33.25081,-5.2329,17z",
-   "status": "verifie",
-   "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
-  },
-  {
    "id": "T068",
    "name": "Hammam Younes & Spa",
    "category": "sur_trajet",
@@ -15299,8 +15139,8 @@
    "name": "Vue panoramique jbel zalagh ancienne medina fes",
    "category": "sur_trajet",
    "categoryLabel": "Sur le trajet (≤ 1 h)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
+   "emoji": "🌄",
+   "theme": "Point de vue",
    "group": "sur_trajet",
    "days": [
     9,
@@ -15309,7 +15149,7 @@
    "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
    "detour": "Très petit détour : 5–15 min (estim.)",
    "acces": "À ≈ 1.4 km de l'itinéraire du jour",
-   "desc": "Randonnée à ≈ 1 km de l'itinéraire (jours 9, 10).",
+   "desc": "Point de vue à ≈ 1 km de l'itinéraire (jours 9, 10).",
    "interest": 2,
    "duree": "1–3 h",
    "info": "Google Maps : Point de vue, 3,8/5 (6 avis).",
@@ -15346,60 +15186,6 @@
    "coordPrecision": "precise",
    "mapsQuery": "منظر تگرسيفت",
    "mapsUrl": "https://www.google.com/maps/search/%D9%85%D9%86%D8%B8%D8%B1%20%D8%AA%DA%AF%D8%B1%D8%B3%D9%8A%D9%81%D8%AA/@32.28053,-4.52306,17z",
-   "status": "verifie",
-   "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
-  },
-  {
-   "id": "T071",
-   "name": "Sommet bella",
-   "category": "sur_trajet",
-   "categoryLabel": "Sur le trajet (≤ 1 h)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "sur_trajet",
-   "days": [
-    9
-   ],
-   "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
-   "detour": "Sur le trajet : 0–5 min (estim.)",
-   "acces": "À ≈ 0.6 km de l'itinéraire du jour",
-   "desc": "Randonnée à ≈ 1 km de l'itinéraire (jour 9).",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 5,0/5 (6 avis).",
-   "rating": "5.0",
-   "lat": 33.49525,
-   "lon": -5.14114,
-   "coordPrecision": "precise",
-   "mapsQuery": "Sommet bella",
-   "mapsUrl": "https://www.google.com/maps/search/Sommet%20bella/@33.49525,-5.14114,17z",
-   "status": "verifie",
-   "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
-  },
-  {
-   "id": "T072",
-   "name": "Jbel Michlifen",
-   "category": "sur_trajet",
-   "categoryLabel": "Sur le trajet (≤ 1 h)",
-   "emoji": "🥾",
-   "theme": "Randonnée",
-   "group": "sur_trajet",
-   "days": [
-    9
-   ],
-   "region": "Ziz, Midelt, Azrou, Ifrane, Fès",
-   "detour": "Petit détour : 15–30 min (estim.)",
-   "acces": "À ≈ 7.7 km de l'itinéraire du jour",
-   "desc": "Randonnée à ≈ 8 km de l'itinéraire (jour 9). Nom sur Google Maps : « جبل ميشليفن ».",
-   "interest": 2,
-   "duree": "1–3 h",
-   "info": "Google Maps : Circuit de randonnée, 4,8/5 (6 avis).",
-   "rating": "4.8",
-   "lat": 33.41072,
-   "lon": -5.08631,
-   "coordPrecision": "precise",
-   "mapsQuery": "جبل ميشليفن",
-   "mapsUrl": "https://www.google.com/maps/search/%D8%AC%D8%A8%D9%84%20%D9%85%D9%8A%D8%B4%D9%84%D9%8A%D9%81%D9%86/@33.41072,-5.08631,17z",
    "status": "verifie",
    "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)"
   },
@@ -15831,6 +15617,587 @@
    ],
    "status": "a_reconfirmer",
    "statusLabel": "🟡 Date selon guides — à reconfirmer sur place"
+  },
+  {
+   "id": "K001",
+   "name": "Rando : grande boucle d'Aït-Ben-Haddou (vues sur la kasbah)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    3
+   ],
+   "region": "Aït-Ben-Haddou",
+   "depart": "Parking sud du village (vue sur le ksar)",
+   "distance": "13,6 km",
+   "duree_rando": "3 h 50",
+   "denivele": "+261 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "3 h 50",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.04277,
+   "lon": -7.1295,
+   "coordPrecision": "precise",
+   "mapsQuery": "Parking sud du village (vue sur le ksar)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.04277,-7.1295",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/33922808",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Version longue : plateaux et collines autour du ksar avec vues dégagées sur la kasbah. 72 randonneurs, 4,4/5 (16 avis) sur komoot.",
+   "info": "À réserver si vous arrivez tôt à Aït-Ben-Haddou le jour 3 (il fait nuit vers 18 h). Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/33922808"
+    }
+   ]
+  },
+  {
+   "id": "K002",
+   "name": "Rando : palmeraie et kasbahs de Skoura",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    4
+   ],
+   "region": "Skoura",
+   "depart": "Ouled Amira (palmeraie de Skoura)",
+   "distance": "6,8 km",
+   "duree_rando": "1 h 40",
+   "denivele": "+28 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "1 h 40",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.06309,
+   "lon": -6.59331,
+   "coordPrecision": "precise",
+   "mapsQuery": "Ouled Amira (palmeraie de Skoura)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.06309,-6.59331",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/36944465",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Boucle plate dans la palmeraie entre la kasbah Amridil et la kasbah de Tamnougalt. 4,5/5 sur komoot (peu d'avis).",
+   "info": "Chemins entre les parcelles : suivre la trace, beaucoup de petits embranchements. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/36944465"
+    }
+   ]
+  },
+  {
+   "id": "K003",
+   "name": "Rando : Boutaghrar, vallée des Roses",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    4
+   ],
+   "region": "Vallée des Roses (≈ 25 km au nord de Kelaat M'Gouna)",
+   "depart": "Awayou, au-dessus de Boutaghrar",
+   "distance": "5,8 km",
+   "duree_rando": "1 h 35",
+   "denivele": "+139 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "1 h 35",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.38596,
+   "lon": -6.13015,
+   "coordPrecision": "precise",
+   "mapsQuery": "Awayou, au-dessus de Boutaghrar",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.38596,-6.13015",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/33925461",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Boucle autour des villages berbères de Boutaghrar avec vue sur la vallée du M'Goun.",
+   "info": "Détour d'environ 40 min depuis Kelaat M'Gouna (route étroite). Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/33925461"
+    }
+   ]
+  },
+  {
+   "id": "K004",
+   "name": "Rando : gorge de Sidi Boubker et Doigts de singe (depuis l'auberge)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    4,
+    5
+   ],
+   "region": "Gorges du Dadès",
+   "depart": "Devant l'Auberge Oued Dadès (caïdat d'Aït Sedrate Jbel)",
+   "distance": "6,5 km",
+   "duree_rando": "1 h 50",
+   "denivele": "+92 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "1 h 50",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.44026,
+   "lon": -5.99094,
+   "coordPrecision": "precise",
+   "mapsQuery": "Devant l'Auberge Oued Dadès (caïdat d'Aït Sedrate Jbel)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.44026,-5.99094",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/33925478",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Départ à pied de votre auberge : petite gorge de Sidi Boubker puis les formations des Doigts de singe.",
+   "info": "Trace peu fréquentée (5 randonneurs sur komoot) : télécharger la carte hors-ligne. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/33925478"
+    }
+   ]
+  },
+  {
+   "id": "K005",
+   "name": "Rando : canyon des Doigts de singe depuis Aït Arbi",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    4,
+    5
+   ],
+   "region": "Gorges du Dadès",
+   "depart": "Aït Arbi (route R704, km ≈ 18)",
+   "distance": "8,1 km",
+   "duree_rando": "2 h 30",
+   "denivele": "+182 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "2 h 30",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.46188,
+   "lon": -5.97337,
+   "coordPrecision": "precise",
+   "mapsQuery": "Aït Arbi (route R704, km ≈ 18)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.46188,-5.97337",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/10260414",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Variante plus courte du canyon, départ au pied des kasbahs d'Aït Arbi. 432 randonneurs, 4,6/5 (91 avis).",
+   "info": "Passages rocheux dans le canyon. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/10260414"
+    }
+   ]
+  },
+  {
+   "id": "K006",
+   "name": "Rando : les Gorges Sèches (vallée du Dadès)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    4,
+    5
+   ],
+   "region": "Gorges du Dadès (Aït Oudinar, ≈ 10 km au-dessus de l'auberge)",
+   "depart": "Parking juste au nord du camping d'Aït Oudinar",
+   "distance": "9,6 km",
+   "duree_rando": "4 h 05",
+   "denivele": "+471 m",
+   "difficulte": "Difficile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "4 h 05",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.50564,
+   "lon": -5.944817,
+   "coordPrecision": "precise",
+   "mapsQuery": "Parking juste au nord du camping d'Aït Oudinar",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.50564,-5.944817",
+   "trailUrl": "https://www.visorando.com/randonnee-les-gorges-seches-dans-la-vallee-du-dade/",
+   "trailSite": "Visorando",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Canyon sec peu fréquenté puis retour par les hauteurs, très beaux points de vue sur les gorges.",
+   "info": "Deux passages délicats où l'on met les mains ; ne pas entrer dans le lit de l'oued par temps de pluie (crue) ; gué à traverser ; GPS parfois imprécis dans le canyon (suivre le canyon). Le repère est placé au point de départ de la trace. Dans l'app Visorando, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace Visorando",
+     "url": "https://www.visorando.com/randonnee-les-gorges-seches-dans-la-vallee-du-dade/"
+    }
+   ]
+  },
+  {
+   "id": "K007",
+   "name": "Rando : grand tour des gorges du Todra depuis la palmeraie",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    5,
+    6
+   ],
+   "region": "Gorges du Todra",
+   "depart": "Toudgha El Oulia (palmeraie, ≈ 3 km du Riad Sephora)",
+   "distance": "15,8 km",
+   "duree_rando": "5 h 30",
+   "denivele": "+708 m",
+   "difficulte": "Difficile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "5 h 30",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.55331,
+   "lon": -5.58144,
+   "coordPrecision": "precise",
+   "mapsQuery": "Toudgha El Oulia (palmeraie, ≈ 3 km du Riad Sephora)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.55331,-5.58144",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/10260418",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Version complète : palmeraie, ruines en pisé, crête au-dessus des gorges et entrée du défilé. 4,8/5 (55 avis).",
+   "info": "Journée complète : partir tôt (nuit vers 18 h). Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/10260418"
+    }
+   ]
+  },
+  {
+   "id": "K008",
+   "name": "Rando : des gorges du Todra à Tinghir (depuis le riad)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    5,
+    6
+   ],
+   "region": "Tinghir / gorges du Todra",
+   "depart": "Route des gorges, à ≈ 350 m du Riad Sephora",
+   "distance": "9,7 km",
+   "duree_rando": "2 h 40",
+   "denivele": "+198 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "2 h 40",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.5788,
+   "lon": -5.58713,
+   "coordPrecision": "precise",
+   "mapsQuery": "Route des gorges, à ≈ 350 m du Riad Sephora",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.5788,-5.58713",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/17117853",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Départ quasiment à la porte du riad : descente par la palmeraie vers Tinghir et retour par les villages. 4,3/5 (20 avis).",
+   "info": "Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/17117853"
+    }
+   ]
+  },
+  {
+   "id": "K009",
+   "name": "Rando : palmeraie de Tinghir (pont en bois)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    5,
+    6
+   ],
+   "region": "Tinghir",
+   "depart": "Toudgha El Oulia",
+   "distance": "5,7 km",
+   "duree_rando": "1 h 35",
+   "denivele": "+89 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "1 h 35",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.55331,
+   "lon": -5.58144,
+   "coordPrecision": "precise",
+   "mapsQuery": "Toudgha El Oulia",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.55331,-5.58144",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/14501310",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Balade facile au milieu des jardins de la palmeraie. 131 randonneurs, 4,6/5 (39 avis).",
+   "info": "Même départ que le grand tour du Todra. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/14501310"
+    }
+   ]
+  },
+  {
+   "id": "K010",
+   "name": "Rando : vue sur l'oued Ziz (gorges du Ziz)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    8,
+    9
+   ],
+   "region": "Gorges du Ziz",
+   "depart": "Camping Jurassique (gorges du Ziz, ≈ 9 km de Dar Jamila)",
+   "distance": "2,0 km",
+   "duree_rando": "40 min",
+   "denivele": "+124 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "40 min",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 32.15397,
+   "lon": -4.37625,
+   "coordPrecision": "precise",
+   "mapsQuery": "Camping Jurassique (gorges du Ziz, ≈ 9 km de Dar Jamila)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.15397,-4.37625",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/36961142",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Courte montée au-dessus du canyon du Ziz, vue plongeante sur l'oued et la palmeraie.",
+   "info": "Peu d'avis (3) : rester sur la trace. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/36961142"
+    }
+   ]
+  },
+  {
+   "id": "K011",
+   "name": "Rando : kasbah de Zouala et palmeraie du Ziz",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    8
+   ],
+   "region": "Vallée du Ziz (Aoufous)",
+   "depart": "Camping Tissirt (Aoufous)",
+   "distance": "9,1 km",
+   "duree_rando": "2 h 25",
+   "denivele": "+47 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "2 h 25",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 31.78434,
+   "lon": -4.23055,
+   "coordPrecision": "precise",
+   "mapsQuery": "Camping Tissirt (Aoufous)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.78434,-4.23055",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/36961156",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Boucle plate dans la palmeraie jusqu'à la kasbah de Zouala, sur la route Meski → Ziz. 4,3/5 (9 avis).",
+   "info": "Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/36961156"
+    }
+   ]
+  },
+  {
+   "id": "K012",
+   "name": "Rando : forêt de cèdres et singes d'Azrou",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    9
+   ],
+   "region": "Azrou",
+   "depart": "Bord de route près du camping (forêt d'Azrou)",
+   "distance": "8,9 km",
+   "duree_rando": "3 h 20",
+   "denivele": "+266 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "3 h 20",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 33.449592,
+   "lon": -5.170636,
+   "coordPrecision": "precise",
+   "mapsQuery": "Bord de route près du camping (forêt d'Azrou)",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=33.449592,-5.170636",
+   "trailUrl": "https://www.visorando.com/randonnee-la-foret-de-cedres-et-les-singes-d-azrou/",
+   "trailSite": "Visorando",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Boucle balisée (marques bleues puis jaunes) dans la cédraie.",
+   "info": "Pas d'eau sur le parcours ; ne pas nourrir les singes ; balisage irrégulier. Neige possible. Le repère est placé au point de départ de la trace. Dans l'app Visorando, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace Visorando",
+     "url": "https://www.visorando.com/randonnee-la-foret-de-cedres-et-les-singes-d-azrou/"
+    }
+   ]
+  },
+  {
+   "id": "K013",
+   "name": "Rando : boucle du parc national d'Ifrane (Tagroumt)",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    9
+   ],
+   "region": "Azrou / Ifrane",
+   "depart": "Gîte forestier de Tagroumt",
+   "distance": "12,9 km",
+   "duree_rando": "3 h 50",
+   "denivele": "+382 m",
+   "difficulte": "Moyenne",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "3 h 50",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 33.44459,
+   "lon": -5.15562,
+   "coordPrecision": "precise",
+   "mapsQuery": "Gîte forestier de Tagroumt",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=33.44459,-5.15562",
+   "trailUrl": "https://www.komoot.com/fr-fr/smarttour/33931706",
+   "trailSite": "komoot",
+   "status": "verifie",
+   "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Version longue dans le parc national, jusqu'au cèdre Gouraud. 80 randonneurs, 4,1/5 (29 avis).",
+   "info": "Neige possible début janvier. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace komoot",
+     "url": "https://www.komoot.com/fr-fr/smarttour/33931706"
+    }
+   ]
+  },
+  {
+   "id": "K014",
+   "name": "Rando : Sefrou et sa grande cascade",
+   "category": "randonnee",
+   "categoryLabel": "Randonnée (trace à suivre seul)",
+   "emoji": "🥾",
+   "theme": "Randonnée",
+   "days": [
+    9
+   ],
+   "region": "Sefrou (≈ 30 km de Fès)",
+   "depart": "Petit parking gratuit du centre de Sefrou",
+   "distance": "7,8 km",
+   "duree_rando": "2 h 45",
+   "denivele": "+194 m",
+   "difficulte": "Facile",
+   "boucle": "Boucle",
+   "hiver": null,
+   "guide": "Non : trace à télécharger et suivre seul (hors-ligne).",
+   "duree": "2 h 45",
+   "acces": "Voiture jusqu'au départ, puis à pied",
+   "detour": "Voir le départ sur la carte",
+   "lat": 33.828231,
+   "lon": -4.839208,
+   "coordPrecision": "precise",
+   "mapsQuery": "Petit parking gratuit du centre de Sefrou",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=33.828231,-4.839208",
+   "trailUrl": "https://www.visorando.com/randonnee-a-la-decouverte-de-sefrou-et-de-sa-grand/",
+   "trailSite": "Visorando",
+   "status": "verifie",
+   "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)",
+   "interest": 4,
+   "desc": "Vieille ville (El Kalaa), oued et grande cascade de Sefrou.",
+   "info": "Ruelles étroites et quelques fausses pistes : suivre la trace. Le repère est placé au point de départ de la trace. Dans l'app Visorando, téléchargez la trace avant de partir pour la suivre sans réseau.",
+   "sources": [
+    {
+     "label": "🥾 Trace Visorando",
+     "url": "https://www.visorando.com/randonnee-a-la-decouverte-de-sefrou-et-de-sa-grand/"
+    }
+   ]
   }
  ],
  "routes": {
