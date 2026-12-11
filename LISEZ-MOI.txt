@@ -21,12 +21,22 @@ l'emoji indique le type de lieu ; filtrables dans Filtres > Categories :
   Bergwelten). Le repere = point de depart exact ; bouton "Ouvrir la
   trace" sur la fiche. Telecharger la trace dans l'appli avant de partir.
 
+VERIFICATION COMPLETE (11/12/2026) :
+- Repères comparés à Google Maps (recherche « nom, ville ») ; liens Google Maps
+  par nom + ville, coordonnées seulement sans nom Google.
+- Tracés figés sur les vraies routes (OpenStreetMap), hébergement → hébergement,
+  visibles hors ligne. Km et temps : Google Maps, sans les arrêts.
+- Catégories : Hébergements, Monuments/kasbahs/musées, Médinas/souks/artisanat,
+  Restaurants & cafés, Points de vue, Nature/oasis/gorges, Activités/culture,
+  Pratique (carburant, banque), Randonnées, Événements + les 3 familles
+  (autour des hébergements, sur le trajet, bord de route).
+
 RAPPELS :
 - Clic sur un repere -> fiche (interet, temps, detour, acces, infos, jours,
   etape/nuit pour la selection). "Voir le repere" ouvre la fiche Google
   exacte ; "Sources :" liste tous les liens.
 - Filtre "⭐ Selection (lieux cles par nuit)" dans Filtres.
-- Mise a jour automatique (cache v24).
+- Mise a jour automatique (cache v25).
 
 METTRE EN LIGNE (GitHub) : Add file > Upload files > deposez TOUT le
 contenu du dossier > Commit. Puis Ctrl+Maj+R.

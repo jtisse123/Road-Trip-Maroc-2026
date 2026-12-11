@@ -120,14 +120,10 @@ function makeEmojiIcon(emoji, ring, thick) {
 }
 
 const CAT_COLORS = {
-  restaurant: "#C1440E", cafe: "#B5651D", hebergement: "#8E5572", patrimoine: "#9E3608",
-  medina: "#2E8B8B", souk: "#D4A017", artisanat: "#B5651D", kasbah: "#A0522D",
-  randonnee: "#6E8B3D", promenade: "#6E8B3D", panorama: "#3E7CB1", photo: "#3E7CB1",
-  desert: "#D99A2B", oasis: "#2E8B57", gorge: "#2E8B8B", nature: "#4C7A34",
-  activite: "#7048E8", escalade: "#7048E8", musique: "#7048E8", bonus: "#B5651D",
-  station: "#6C6459", parking: "#6C6459", vigilance: "#E23E57", aventure: "#D2691E",
-  distributeur: "#2F6F4E",
-  // 4 familles de points ajoutées : anneau de couleur propre, emoji = type de lieu
+  hebergement: "#8E5572", patrimoine: "#9E3608", souk: "#C99A06", restaurant: "#8B5E34",
+  panorama: "#3E7CB1", nature: "#2E8B8B", activite: "#D6336C", station: "#6C6459",
+  randonnee: "#4F7A28",
+  // 4 familles de points : anneau épais
   autour_hebergement: "#1F8A5B", sur_trajet: "#7B3FA0", evenement: "#D62839", bord_de_route: "#E07A10",
 };
 const GROUP_CATS = new Set(["autour_hebergement", "sur_trajet", "evenement", "bord_de_route"]);
@@ -191,8 +187,9 @@ function iconIdFor(p) {
   const st = statuses[p.id];
   if (st === "fav") return "ic_fav";
   if (st === "done") return "ic_done";
-  if (GROUP_CATS.has(p.category) && p.emoji) return "ic_" + p.category + "_" + p.emoji;
-  return "ic_" + (p.category || "bonus");
+  // anneau = couleur de la catégorie, centre = emoji propre au lieu
+  if (p.emoji) return "ic_" + p.category + "_" + p.emoji;
+  return "ic_" + (p.category || "patrimoine");
 }
 
 /* ---------- Filtrage ---------- */
@@ -268,8 +265,10 @@ function renderDaySummary() {
      <div class="grid">
        <div>🗓️ ${esc(d.date)}</div><div>🌙 Nuit : ${esc(d.night)}</div>
        <div>🚗 ${esc(String(d.km))} km</div><div>⏱️ ${esc(d.drive)}</div>
+       ${d.driveNote ? `<div style="grid-column:1/-1;font-size:12px">ℹ️ ${esc(d.driveNote)}</div>` : ""}
        <div>🍴 ${byCat("restaurant")} restaurants</div><div>🥾 ${byCat("randonnee")} randonnées</div>
-       <div>🏛️ ${byCat("patrimoine") + byCat("kasbah")} patrimoine</div><div>🌄 ${byCat("panorama") + byCat("gorge")} panoramas</div>
+       <div>🏛️ ${byCat("patrimoine")} monuments</div><div>🌄 ${byCat("panorama") + dayPlaces.filter(p => p.theme === "Point de vue").length} points de vue</div>
+       <div>📅 ${byCat("evenement")} événement(s)</div><div>🛣️ ${byCat("bord_de_route")} arrêts bord de route</div>
      </div>
      ${DATA.routes.features.filter(f => f.properties.day === d.num && f.properties.kind === "variante").map(v => `<div class="vig variant-note">┅ Variante en pointillés : ${esc(v.properties.label)} (${esc(String(v.properties.km))} km · ${esc(v.properties.drive)})${v.properties.note ? " — " + esc(v.properties.note) : ""}</div>`).join("")}
      ${vig.length ? `<div class="vig">⚠️ Vigilance : ${vig.map(v => esc(v.name)).join(" · ")}</div>` : ""}`;
@@ -449,6 +448,12 @@ function routeStopNames(num) {
 
 /* ---------- Fiche lieu ---------- */
 function fact(dt, dd) { return dd ? `<dt>${dt}</dt><dd>${dd}</dd>` : ""; }
+// mini-markdown sûr pour les textes des fiches : **gras** et [lien](https://…)
+function md(s) {
+  if (!s) return "";
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+}
 function openCard(id, fromList) {
   const p = byId[id]; if (!p) return;
   const st = statuses[id];
@@ -464,9 +469,9 @@ function openCard(id, fromList) {
   facts += fact("⭐ Intérêt", stars);
   if (p.rating) facts += fact("🌟 Note Google", `${p.rating}/5`);
   facts += fact("⏱️ Temps", esc(p.duree));
-  facts += fact("🚗 Détour", esc(p.detour));
-  facts += fact("🚶 Accès", esc(p.acces));
-  facts += fact("ℹ️ Infos", esc(p.info));
+  facts += fact("🚗 Détour", md(p.detour));
+  facts += fact("🚶 Accès", md(p.acces));
+  facts += fact("ℹ️ Infos", md(p.info));
   if (p.category === "restaurant") {
     facts += fact("🍴 Type", esc(p.restoType));
     facts += fact("💰 Budget", esc(p.budget));
@@ -496,7 +501,9 @@ function openCard(id, fromList) {
     gmaps = `https://www.google.com/maps/search/?api=1&query=${q}`;
   }
   // navigation : vers le point exact quand on l'a, sinon par nom
-  if (p.lat != null) nav = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+  // itinéraire Google : par le nom exact du lieu + ville (vérifié), sinon par coordonnées
+  if (p.mapsName) nav = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.mapsName)}`;
+  else if (p.lat != null) nav = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
   else nav = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
   // sources (liens cliquables)
   const srcHtml = (p.sources && p.sources.length)
@@ -513,7 +520,7 @@ function openCard(id, fromList) {
      </div>
      <div class="card-content">
        ${p.selection ? `<div class="sel-banner">⭐ <b>Sélection</b>${p.selEtape ? " — " + esc(p.selEtape) : ""}${p.selWhy ? `<div class="sel-why">${esc(p.selWhy)}</div>` : ""}</div>` : ""}
-       ${p.desc ? `<div class="card-desc">${esc(p.desc)}</div>` : ""}
+       ${p.desc ? `<div class="card-desc">${md(p.desc)}</div>` : ""}
        <dl class="card-facts">${facts}</dl>
        ${(p.hours && p.hours.length) ? `<div class="hours-box"><div class="hours-title">🕒 Horaires (Google — à reconfirmer sur place)</div>${p.hours.map(h => `<div class="hours-line">${esc(h)}</div>`).join("")}<div class="hours-warn">⚠️ Horaires spéciaux possibles autour du Nouvel An.</div></div>` : ""}
        ${coordNote}
@@ -1650,11 +1657,18 @@ function addLayers() {
   });
   // icônes des 4 familles : couleur de la famille + emoji du type de lieu
   PLACES.forEach(p => {
-    if (!GROUP_CATS.has(p.category) || !p.emoji) return;
+    if (!p.emoji) return;
     const id = "ic_" + p.category + "_" + p.emoji;
-    if (!map.hasImage(id)) map.addImage(id, makeEmojiIcon(p.emoji, CAT_COLORS[p.category], true));
+    if (!map.hasImage(id)) map.addImage(id, makeEmojiIcon(p.emoji, CAT_COLORS[p.category] || "#C1440E", GROUP_CATS.has(p.category)));
   });
   if (!map.hasImage("ic_fav")) map.addImage("ic_fav", makeEmojiIcon("❤️", "#E23E57"));
+  // icône créée à la volée (lieu ajouté ensuite, emoji nouveau…)
+  map.on("styleimagemissing", (e) => {
+    const id = e.id || ""; if (!id.startsWith("ic_") || map.hasImage(id)) return;
+    const rest = id.slice(3), k = Object.keys(CAT_COLORS).find(c => rest.startsWith(c + "_"));
+    const cat = k || rest, emo = k ? rest.slice(k.length + 1) : ((DATA.categories[cat] || {}).emoji || "📍");
+    map.addImage(id, makeEmojiIcon(emo, CAT_COLORS[cat] || "#C1440E", GROUP_CATS.has(cat)));
+  });
   if (!map.hasImage("ic_done")) map.addImage("ic_done", makeEmojiIcon("✔️", "#6E8B3D"));
 
   // routes
