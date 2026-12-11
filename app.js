@@ -48,7 +48,7 @@ let geoCtrl = null;           // contrôle de géolocalisation MapLibre
 let pendingPos = null;        // callback en attente de position
 let addMode = false;
 let popup = null;
-const KEY_ROUTES = "rtm_routes_geo_v3";  // v2 : recalcul des tracés après changement des jours 2/3/4
+const KEY_ROUTES = "rtm_routes_geo_v4";  // v4 : recalcul des tracés (étapes alignées sur les hébergements, J8–J10 refaits)
 let routeGeoCache = LS.get(KEY_ROUTES, {});  // { dayNum: [[lon,lat],…] } vraies routes
 let ROUTE_WAYPOINTS = {};                    // points d'origine (corridors) par jour
 
@@ -334,7 +334,7 @@ function renderTimeline() {
   const box = $("#timeline"); box.innerHTML = "";
   let daysToShow;
   if (currentDay === "all") {
-    // ordre : ... J8, J8ᴮ, J9, J9ᴮ, J10, J10ᴮ (chaque variante juste après sa journée)
+    // ordre : J1 … J10 (une éventuelle variante « B » s’afficherait juste après sa journée)
     const base = DATA.days.filter(d => d.num < 100).map(d => d.num).sort((a, b) => a - b);
     daysToShow = [];
     base.forEach(n => { daysToShow.push(n); if (DATA.days.find(x => x.num === n + 100)) daysToShow.push(n + 100); });
@@ -381,22 +381,29 @@ const CITY_COORDS = {
   "Moulay Idriss": [34.0568, -5.5230], "Fès": [34.0625, -4.9836], "Fès — Bab Boujloud": [34.0625, -4.9836],
   "Bou Inania": [34.0647, -4.9797], "Nejjarine": [34.0647, -4.9770], "Al-Attarine": [34.0650, -4.9730],
   "Place Seffarine": [34.0645, -4.9737], "Tanneries Chouara": [34.0658, -4.9720],
+  "Source Bleue de Meski": [31.8565, -4.2819], "Achbarou (gorges du Ziz)": [32.0783, -4.3877],
+  // hébergements réservés (fiches Google Maps)
+  "Hôtel Central Palace": [31.6243, -7.9889], "Maison d'hôtes Dar Charach": [30.9050, -6.8978],
+  "Auberge Oued Dadès": [31.4411, -5.9900], "Riad Sephora": [31.5784, -5.5836],
+  "Hotel Riad Oasis Merzouga": [31.1419, -4.0247], "Ksar Sania": [31.0848, -4.0081],
+  "Dar Jamila": [32.0783, -4.3877], "Riad Marjana Suites & Spa": [34.0585, -4.9787],
 };
 const STOP_LABELS = {
   1: ["Rabat aéroport", "Casablanca (contournement)", "Settat", "Ben Guerir", "Marrakech"],
   2: ["Marrakech (journée libre)"],
   3: ["Marrakech", "Aït Ourir", "Taddert", "Tizi n'Tichka", "Agouim", "Aït-Ben-Haddou", "Ouarzazate"],
   4: ["Ouarzazate", "Skoura", "Kelaat M'Gouna", "Boumalne", "Tamellalt", "Lacets du Dadès"],
-  5: ["Tamellalt", "Boumalne", "Tinghir", "Todra"],
+  5: ["Auberge Oued Dadès", "Boumalne", "Tinghir", "Todra"],
   6: ["Todra", "Tinghir", "Tinjdad", "Jorf", "Rissani", "Erfoud", "Merzouga"],
   7: ["Hassilabied", "Merzouga", "Khamlia", "Merzouga"],
-  8: ["Merzouga", "Erfoud", "Aoufous", "Errachidia", "Rich", "Tizi n'Talghamt", "Midelt"],
-  9: ["Midelt", "Timahdite", "Azrou", "El Hajeb", "Meknès"],
-  10: ["Meknès", "Khémisset", "Rabat aéroport"],
-  108: ["Merzouga", "Erfoud", "Aoufous", "Errachidia", "Rich", "Midelt", "Zaïda", "Timahdite", "Azrou", "Ifrane", "Imouzzer Kandar", "Fès"],
-  109: ["Fès — Bab Boujloud", "Bou Inania", "Nejjarine", "Al-Attarine", "Place Seffarine", "Tanneries Chouara"],
-  110: ["Fès", "Meknès", "Khémisset", "Rabat aéroport"],
+  8: ["Merzouga", "Erfoud", "Aoufous", "Source Bleue de Meski", "Errachidia", "Achbarou (gorges du Ziz)", "Dar Jamila"],
+  9: ["Achbarou (gorges du Ziz)", "Rich", "Tizi n'Talghamt", "Midelt", "Zaïda", "Timahdite", "Azrou", "Ifrane", "Imouzzer Kandar", "Fès", "Riad Marjana Suites & Spa"],
+  10: ["Fès — Bab Boujloud", "Bou Inania", "Nejjarine", "Al-Attarine", "Place Seffarine", "Tanneries Chouara", "Meknès", "Khémisset", "Rabat aéroport"],
 };
+// hébergement de chaque nuit, ajouté en fin de journée dans la timeline (la fiche s'ouvre au clic)
+const NIGHT_STAY = { 1: "Hôtel Central Palace", 2: "Hôtel Central Palace", 3: "Maison d'hôtes Dar Charach",
+  4: "Auberge Oued Dadès", 5: "Riad Sephora", 6: "Hotel Riad Oasis Merzouga", 7: "Ksar Sania" };
+Object.entries(NIGHT_STAY).forEach(([n, name]) => { if (STOP_LABELS[n]) STOP_LABELS[n].push(name); });
 function goToStop(s) {
   // 1) coordonnée fiable de la ville (toujours définie via CITY_COORDS ou le tracé)
   if (s.lat != null && s.lon != null) {

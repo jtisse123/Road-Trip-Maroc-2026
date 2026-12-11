@@ -5,7 +5,7 @@
   "generated": "2026-09-09",
   "startDate": "2026-12-26",
   "endDate": "2027-01-04",
-  "totalKm": 1975,
+  "totalKm": 2005,
   "source": "Fichiers itinéraire + itinéraire enrichi (recherche du 8 septembre 2026)",
   "coordNote": "Coordonnées curées à la main. 'precise' = site/ville identifié ; 'zone' = position approximative dans le secteur (ouvrez Google Maps pour l'emplacement exact) ; null = à compléter. Aucune coordonnée n'a été inventée avec une fausse précision.",
   "routeNote": "Les tracés suivent les vraies routes : ils sont calculés en ligne au premier lancement (moteur de routage OSM) puis enregistrés pour le hors-ligne. Tant que le calcul n'a pas eu lieu, un tracé indicatif par les grands axes est affiché. Vérifiez toujours l'itinéraire du jour avec un GPS.",
@@ -132,7 +132,7 @@
    "label": "Rabat aéroport → Marrakech",
    "start": "Rabat aéroport",
    "end": "Marrakech",
-   "night": "Marrakech",
+   "night": "Marrakech — Hôtel Central Palace",
    "km": 350,
    "drive": "4 h 30–5 h",
    "intensity": "🟠",
@@ -145,7 +145,7 @@
    "label": "Marrakech — journée libre (médina, souks, jardins)",
    "start": "Marrakech",
    "end": "Marrakech",
-   "night": "Marrakech",
+   "night": "Marrakech — Hôtel Central Palace",
    "km": 0,
    "drive": "sur place",
    "intensity": "🟢",
@@ -158,7 +158,7 @@
    "label": "Marrakech → Tichka → Aït-Ben-Haddou → Ouarzazate",
    "start": "Marrakech",
    "end": "Ouarzazate",
-   "night": "Ouarzazate",
+   "night": "Ouarzazate (Tajda) — Dar Charach",
    "km": 330,
    "drive": "6–7 h",
    "intensity": "🔴",
@@ -171,7 +171,7 @@
    "label": "Ouarzazate → Skoura → Dadès",
    "start": "Ouarzazate",
    "end": "Dadès",
-   "night": "Tamellalt / Dadès",
+   "night": "Gorges du Dadès (km 15) — Auberge Oued Dadès",
    "km": 240,
    "drive": "4 h 30–5 h",
    "intensity": "🟠",
@@ -184,7 +184,7 @@
    "label": "Dadès → Todra",
    "start": "Dadès",
    "end": "Todra",
-   "night": "Aït Baha / Todra",
+   "night": "Gorges du Todra — Riad Sephora",
    "km": 125,
    "drive": "2 h 30–3 h",
    "intensity": "🟠",
@@ -197,7 +197,7 @@
    "label": "Todra → Rissani → Merzouga",
    "start": "Todra",
    "end": "Merzouga",
-   "night": "Merzouga / camp",
+   "night": "Hassi Labied (Merzouga) — Hotel Riad Oasis",
    "km": 230,
    "drive": "4–4 h 30",
    "intensity": "🟠",
@@ -210,7 +210,7 @@
    "label": "Erg Chebbi → Khamlia → Merzouga",
    "start": "Erg Chebbi",
    "end": "Merzouga",
-   "night": "Merzouga / Hassilabied",
+   "night": "Merzouga — Ksar Sania",
    "km": 30,
    "drive": "45 min–1 h",
    "intensity": "🟢",
@@ -220,82 +220,40 @@
    "id": "day-08",
    "num": 8,
    "date": "Sam. 02/01",
-   "label": "Merzouga → Ziz → Midelt",
+   "label": "Merzouga → Erfoud → Source Bleue de Meski → gorges du Ziz (Achbarou)",
    "start": "Merzouga",
-   "end": "Midelt",
-   "night": "Midelt",
-   "km": 290,
-   "drive": "5–5 h 30",
-   "intensity": "🟠",
+   "end": "Achbarou (gorges du Ziz)",
+   "night": "Achbarou (gorges du Ziz) — Dar Jamila",
+   "km": 150,
+   "drive": "2 h 15–2 h 45",
+   "intensity": "🟢",
    "color": "#B5651D"
   },
   {
    "id": "day-09",
    "num": 9,
    "date": "Dim. 03/01",
-   "label": "Midelt → Azrou → Meknès",
-   "start": "Midelt",
-   "end": "Meknès",
-   "night": "Meknès",
-   "km": 200,
-   "drive": "3 h 30–4 h 15",
-   "intensity": "🟠",
+   "label": "Gorges du Ziz → Midelt → Azrou → Ifrane → Fès",
+   "start": "Achbarou (gorges du Ziz)",
+   "end": "Fès",
+   "night": "Fès — Riad Marjana Suites & Spa",
+   "km": 340,
+   "drive": "5 h 30–6 h 30",
+   "intensity": "🔴",
    "color": "#4C6EF5"
   },
   {
    "id": "day-10",
    "num": 10,
    "date": "Lun. 04/01",
-   "label": "Meknès → Rabat aéroport",
-   "start": "Meknès",
-   "end": "Rabat aéroport",
-   "night": "—",
-   "km": 160,
-   "drive": "2–2 h 30",
-   "intensity": "🟢",
-   "color": "#0CA678"
-  },
-  {
-   "id": "day-08B",
-   "num": 108,
-   "date": "Sam. 02/01",
-   "label": "Jour 8 — Option B : Merzouga → Ziz → Ifrane → Fès",
-   "start": "Merzouga",
-   "end": "Fès",
-   "night": "Fès",
-   "km": 460,
-   "drive": "8–9 h",
-   "intensity": "🔴",
-   "color": "#2E8B8B",
-   "optionB": true
-  },
-  {
-   "id": "day-09B",
-   "num": 109,
-   "date": "Dim. 03/01",
-   "label": "Jour 9 — Option B : Fès — médina et monuments",
-   "start": "Fès",
-   "end": "Fès",
-   "night": "Fès",
-   "km": 0,
-   "drive": "à pied",
-   "intensity": "🟢",
-   "color": "#7048E8",
-   "optionB": true
-  },
-  {
-   "id": "day-10B",
-   "num": 110,
-   "date": "Lun. 04/01",
-   "label": "Jour 10 — Option B : Fès → Rabat (aéroport)",
+   "label": "Fès (médina le matin) → Rabat aéroport",
    "start": "Fès",
    "end": "Rabat aéroport",
    "night": "—",
-   "km": 250,
-   "drive": "3 h–3 h 30",
+   "km": 210,
+   "drive": "2 h 30–3 h",
    "intensity": "🟠",
-   "color": "#0CA678",
-   "optionB": true
+   "color": "#0CA678"
   }
  ],
  "places": [
@@ -5095,7 +5053,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J4 Tamellalt",
+   "selEtape": "J4 Gorges du Dadès",
    "selWhy": "Formations rocheuses ; arrêt et courte marche prudente."
   },
   {
@@ -5128,7 +5086,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J4 Tamellalt",
+   "selEtape": "J4 Gorges du Dadès",
    "selWhy": "Terrasse connue pour la vue sur la route en épingles ; service à confirmer."
   },
   {
@@ -5165,7 +5123,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J4 Tamellalt",
+   "selEtape": "J4 Gorges du Dadès",
    "selWhy": "Autre belvédère un peu plus au nord, distinct du Serpent."
   },
   {
@@ -5202,7 +5160,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J4 Tamellalt",
+   "selEtape": "J4 Gorges du Dadès",
    "selWhy": "Repère précis de la vue sur les épingles."
   },
   {
@@ -6010,7 +5968,8 @@
    "region": "Tinejdad, Jorf, Rissani et Merzouga",
    "days": [
     6,
-    7
+    7,
+    8
    ],
    "interest": 3,
    "desc": "Atelier de taille de fossiles sur la N13 entre Erfoud et Rissani.",
@@ -6486,7 +6445,8 @@
    "region": "Tinejdad, Jorf, Rissani et Merzouga",
    "days": [
     6,
-    7
+    7,
+    8
    ],
    "interest": 4,
    "desc": "Village fortifié et architecture de terre à quelques kilomètres d’Erfoud.",
@@ -6520,7 +6480,8 @@
    "region": "Tinejdad, Jorf, Rissani et Merzouga",
    "days": [
     6,
-    7
+    7,
+    8
    ],
    "interest": 3,
    "desc": "Étape culinaire à Erfoud proposant également des ateliers de cuisine et de pain.",
@@ -6610,7 +6571,8 @@
    "region": "Tinejdad, Jorf, Rissani et Merzouga",
    "days": [
     6,
-    7
+    7,
+    8
    ],
    "interest": 2,
    "desc": "N13, avenue El Amir Moulay Abdellah à Erfoud, détour depuis l’axe vers Rissani.",
@@ -6691,7 +6653,10 @@
      "label": "ONMT Errachidia–Merzouga",
      "url": "https://www.visitmorocco.com/fr/voyage/errachidia-midelt-merzouga"
     }
-   ]
+   ],
+   "selection": true,
+   "selEtape": "J8 Gorges du Ziz",
+   "selWhy": "Belvédère sur la vallée et la palmeraie du Ziz, sur la route d'Errachidia."
   },
   {
    "id": "P204",
@@ -6724,7 +6689,10 @@
      "label": "ONMT Errachidia–Merzouga",
      "url": "https://www.visitmorocco.com/fr/voyage/errachidia-midelt-merzouga"
     }
-   ]
+   ],
+   "selection": true,
+   "selEtape": "J8 Gorges du Ziz",
+   "selWhy": "Source et bassin dans la palmeraie de Meski, au bord de la N13."
   },
   {
    "id": "P205",
@@ -6757,7 +6725,10 @@
      "label": "InfoMaroc, retour de l’eau en juin 2026",
      "url": "https://www.infomaroc.net/la-source-bleue-dain-meski-renait-apres-des-annees-de-secheresse/"
     }
-   ]
+   ],
+   "selection": true,
+   "selEtape": "J8 Gorges du Ziz",
+   "selWhy": "Vieux ksar en terre au-dessus de la Source Bleue."
   },
   {
    "id": "P206",
@@ -6797,7 +6768,7 @@
    "theme": "Route",
    "region": "Retour par Ziz, Meski, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 4,
    "desc": "Tunnel Zaabal et enfilade des gorges sur le corridor du Ziz.",
@@ -6826,7 +6797,7 @@
    "theme": "Panorama",
    "region": "Retour par Ziz, Meski, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 4,
    "desc": "Col de Tizi n’Talghamt sur la route de l’Atlas.",
@@ -6855,7 +6826,7 @@
    "theme": "Patrimoine",
    "region": "Retour par Ziz, Meski, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 3,
    "desc": "Communauté monastique Notre-Dame de l’Atlas à Midelt.",
@@ -6875,7 +6846,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8 Midelt",
+   "selEtape": "J9 Midelt (pause déjeuner)",
    "selWhy": "Monastère vivant ; accès et créneau à demander à la communauté."
   },
   {
@@ -6887,7 +6858,7 @@
    "theme": "Tissage, artisanat",
    "region": "Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 4,
    "desc": "Atelier et espace de vente de créations textiles portés par une coopérative féminine ; une alternative concrète aux arrêts de boutiques génériques.",
@@ -6911,7 +6882,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8 Midelt",
+   "selEtape": "J9 Midelt (pause déjeuner)",
    "selWhy": "Tissage local, horaires et showroom à confirmer."
   },
   {
@@ -6923,7 +6894,8 @@
    "theme": "Station-service",
    "region": "Ziz, Rich et Midelt",
    "days": [
-    8
+    8,
+    9
    ],
    "interest": 2,
    "desc": "N13, sortie nord d’Errachidia vers Meknès; position éloignée des jalons GPX, accès routier à contrôler.",
@@ -6952,7 +6924,7 @@
    "theme": "Station-service",
    "region": "Ziz, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 2,
    "desc": "N13 à Rich, halte avant l’étape de Midelt.",
@@ -6981,7 +6953,7 @@
    "theme": "Station-service",
    "region": "Ziz, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 2,
    "desc": "N13, sortie de Midelt en direction de Zaïda.",
@@ -7010,7 +6982,7 @@
    "theme": "Distributeur de billets",
    "region": "Ziz, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 2,
    "desc": "Guichet indiqué par CIH à Midelt, très proche du jalon GPX.",
@@ -7039,7 +7011,7 @@
    "theme": "Souk / marché",
    "region": "Ziz, Rich et Midelt",
    "days": [
-    8
+    9
    ],
    "interest": 2,
    "desc": "Marché cartographié à l’est de Midelt, distinct des boutiques de la ville.",
@@ -7068,8 +7040,7 @@
    "theme": "Lac de montagne",
    "region": "Au sud de Timahdite, Moyen Atlas",
    "days": [
-    9,
-    10
+    9
    ],
    "interest": 3,
    "desc": "Un plan d’eau et un paysage d’altitude sur le retour entre Midelt et Azrou.",
@@ -7106,8 +7077,7 @@
    "theme": "Nature",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
-    10
+    9
    ],
    "interest": 5,
    "desc": "Cèdre Gouraud et cédraie d’Azrou, arrêt en forêt.",
@@ -7140,8 +7110,7 @@
    "theme": "Pisciculture et forêt",
    "region": "Entre Azrou et Ifrane",
    "days": [
-    9,
-    10
+    9
    ],
    "interest": 3,
    "desc": "Arrêt pédagogique possible dans le secteur forestier de Ras El Ma, à proximité du Cèdre Gouraud déjà recensé.",
@@ -7177,16 +7146,13 @@
    "emoji": "🌴",
    "theme": "Source/Jardin",
    "region": "Azrou, Meknès et retour vers Rabat",
-   "days": [
-    9,
-    10
-   ],
+   "days": [],
    "interest": 3,
    "desc": "Jardin de la source Aïn Khadem dans El Hajeb, pause fraîche à un jalon exact du GPX.",
    "duree": "20–35 min",
    "detour": "Sur le trajet : 0–5 min (estim.)",
    "acces": "Voiture puis marche",
-   "info": "Le Routard situe la source dans le centre-ville; débit variable selon sécheresse. Ne pas présumer d’eau potable.",
+   "info": "Le Routard situe la source dans le centre-ville; débit variable selon sécheresse. Ne pas présumer d’eau potable. Hors du nouvel itinéraire : El Hajeb n'est plus sur la route (J9 passe par Ifrane).",
    "lat": 33.6884558,
    "lon": -5.3715152,
    "coordPrecision": "precise",
@@ -7207,16 +7173,13 @@
    "emoji": "🏰",
    "theme": "Kasbah",
    "region": "Azrou, Meknès et retour vers Rabat",
-   "days": [
-    9,
-    10
-   ],
+   "days": [],
    "interest": 4,
    "desc": "Vestiges des remparts et ancien quartier militaire de Cantina à El Hajeb.",
    "duree": "20–35 min extérieur",
    "detour": "Sur le trajet : 0–5 min (estim.)",
    "acces": "À pied",
-   "info": "Fiche Maps « Kasba » à quelques dizaines de mètres du jalon GPX; ruines, intérieur non accessible présumé.",
+   "info": "Fiche Maps « Kasba » à quelques dizaines de mètres du jalon GPX; ruines, intérieur non accessible présumé. Hors du nouvel itinéraire : El Hajeb n'est plus sur la route (J9 passe par Ifrane).",
    "lat": 33.6873211,
    "lon": -5.3713821,
    "coordPrecision": "precise",
@@ -7238,7 +7201,6 @@
    "theme": "Médina",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7272,7 +7234,6 @@
    "theme": "Place",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7295,10 +7256,7 @@
      "label": "UNESCO Meknès",
      "url": "https://whc.unesco.org/en/list/793"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Place de la médina ; promenade après l’arrivée."
+   ]
   },
   {
    "id": "P223",
@@ -7309,7 +7267,6 @@
    "theme": "Architecture",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 5,
@@ -7332,10 +7289,7 @@
      "label": "ONMT Meknès",
      "url": "https://www.visitmorocco.com/fr/voyage/meknes"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Grande porte impériale, vue extérieure."
+   ]
   },
   {
    "id": "P224",
@@ -7346,7 +7300,6 @@
    "theme": "Esplanade impériale",
    "region": "Meknès, nuit J9",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7369,10 +7322,7 @@
      "label": "UNESCO — cité historique de Meknès",
      "url": "https://whc.unesco.org/en/list/793/"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Esplanade derrière la porte, différente d’El Hedim."
+   ]
   },
   {
    "id": "P225",
@@ -7383,7 +7333,6 @@
    "theme": "Jardin public",
    "region": "Meknès, nuit J9",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7406,10 +7355,7 @@
      "label": "OpenStreetMap via Mapcarta — parc et coordonnées",
      "url": "https://mapcarta.com/fr/W803593996"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Parc restauré en terrasses, environ 600 m de Bab Mansour."
+   ]
   },
   {
    "id": "P226",
@@ -7420,7 +7366,6 @@
    "theme": "Monument",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7443,10 +7388,7 @@
      "label": "UNESCO Meknès",
      "url": "https://whc.unesco.org/en/list/793"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Monument proche de la place ; conditions d’accès à vérifier."
+   ]
   },
   {
    "id": "P227",
@@ -7457,7 +7399,6 @@
    "theme": "Monument",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7476,10 +7417,7 @@
      "label": "UNESCO Meknès",
      "url": "https://whc.unesco.org/en/list/793"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Greniers et écuries impériales, plus loin du centre piéton."
+   ]
   },
   {
    "id": "P228",
@@ -7490,7 +7428,6 @@
    "theme": "Panorama",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7520,7 +7457,6 @@
    "theme": "Musée",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7539,10 +7475,7 @@
      "label": "FNM, Dar Jamaï",
      "url": "https://fnm.ma/museums/37"
     }
-   ],
-   "selection": true,
-   "selEtape": "J9 Meknès",
-   "selWhy": "Nom officiel : Dar Jamaï, Musée national de la musique."
+   ]
   },
   {
    "id": "P230",
@@ -7553,7 +7486,6 @@
    "theme": "Architecture",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7583,7 +7515,6 @@
    "theme": "Médersa",
    "region": "Azrou, Meknès et retour vers Rabat",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7613,7 +7544,6 @@
    "theme": "Monument",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 4,
@@ -7643,7 +7573,6 @@
    "theme": "Monument",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7673,7 +7602,6 @@
    "theme": "Monument",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7703,7 +7631,6 @@
    "theme": "Monument",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7733,7 +7660,6 @@
    "theme": "Monument",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7763,7 +7689,6 @@
    "theme": "Restaurant",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 3,
@@ -7793,8 +7718,7 @@
    "theme": "Station-service",
    "region": "Azrou et Meknès",
    "days": [
-    9,
-    10
+    9
    ],
    "interest": 2,
    "desc": "N13 à Zaïda; surtout utile sur la branche passant par ce jalon GPX.",
@@ -7823,8 +7747,7 @@
    "theme": "Station-service",
    "region": "Azrou et Meknès",
    "days": [
-    9,
-    10
+    9
    ],
    "interest": 2,
    "desc": "P21, sortie d’Azrou vers Midelt; repérer le sens de circulation.",
@@ -7853,7 +7776,6 @@
    "theme": "Station-service",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 2,
@@ -7883,7 +7805,6 @@
    "theme": "Station-service",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 2,
@@ -7913,7 +7834,6 @@
    "theme": "Distributeur de billets",
    "region": "Azrou et Meknès",
    "days": [
-    9,
     10
    ],
    "interest": 2,
@@ -7943,9 +7863,7 @@
    "theme": "Paysage d’altitude, station de ski saisonnière",
    "region": "Au sud d’Ifrane, variante par Fès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 4,
    "desc": "Plateau et reliefs du Moyen Atlas ; arrêt paysager même lorsque les remontées ne fonctionnent pas.",
@@ -7978,9 +7896,7 @@
    "theme": "Insolite",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 3,
    "desc": "Sculpture du lion à Ifrane, petit arrêt urbain.",
@@ -8009,9 +7925,7 @@
    "theme": "Jardin",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 3,
    "desc": "Parc de promenade près du centre d’Ifrane.",
@@ -8040,9 +7954,7 @@
    "theme": "Nature",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 4,
    "desc": "Source et promenade d’Aïn Vittel.",
@@ -8075,9 +7987,7 @@
    "theme": "Zone humide intermittente, oiseaux",
    "region": "À l’est d’Ifrane, variante par Fès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 3,
    "desc": "Balade calme, observation du paysage et, selon les saisons, des oiseaux ; autre bassin que Daït Aoua, déjà recensé.",
@@ -8114,9 +8024,7 @@
    "theme": "Lac",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9
    ],
    "interest": 4,
    "desc": "Lac Daït Aoua sur la liaison Ifrane–Imouzzer.",
@@ -8149,9 +8057,8 @@
    "theme": "Médina",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 5,
    "desc": "Porte Bab Boujloud, accès occidental de Fès el-Bali.",
@@ -8175,7 +8082,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Porte d’entrée pratique dans Fès el-Bali."
   },
   {
@@ -8187,9 +8094,8 @@
    "theme": "Jardin",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Grand jardin urbain restauré entre Fès el-Jdid et l’entrée de la médina.",
@@ -8209,7 +8115,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Jardin public près de Bab Boujloud."
   },
   {
@@ -8221,9 +8127,8 @@
    "theme": "Médina",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Longue rue commerçante de Fès el-Bali, ateliers et passages.",
@@ -8252,9 +8157,8 @@
    "theme": "Restaurant/Activité",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Table et lieu culturel près de Bab Boujloud, ateliers et musique.",
@@ -8283,9 +8187,8 @@
    "theme": "Architecture",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Ancienne porte sur le côté occidental de Fès el-Bali.",
@@ -8314,9 +8217,8 @@
    "theme": "Médersa",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 5,
    "desc": "Cour et décors de la médersa Bou Inania de Fès.",
@@ -8340,7 +8242,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Médersa et cour décorée."
   },
   {
@@ -8352,9 +8254,8 @@
    "theme": "Médersa",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Autre école historique avec bassin dans le quartier des Andalous.",
@@ -8383,9 +8284,8 @@
    "theme": "Médersa",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Petite cour très ornée près de la Qarawiyyin.",
@@ -8405,7 +8305,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Médersa à proximité de la place Seffarine."
   },
   {
@@ -8417,9 +8317,8 @@
    "theme": "Monument",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 5,
    "desc": "Ensemble religieux et savant central dans la médina.",
@@ -8452,9 +8351,8 @@
    "theme": "Artisanat",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Place des dinandiers, forte ambiance d’ateliers.",
@@ -8474,7 +8372,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Artisans du cuivre."
   },
   {
@@ -8486,9 +8384,8 @@
    "theme": "Artisanat",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Tannerie Sidi Moussa distincte de Chouara, autre visage du travail du cuir.",
@@ -8517,9 +8414,8 @@
    "theme": "Artisanat",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 5,
    "desc": "Tannerie Chouara observée depuis les terrasses autorisées.",
@@ -8543,7 +8439,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Vue depuis terrasse accessible avec accord du commerce ; pin de la tannerie."
   },
   {
@@ -8555,9 +8451,8 @@
    "theme": "Patrimoine",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Maison historique restaurée dans Fès el-Bali.",
@@ -8586,9 +8481,8 @@
    "theme": "Musée",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Fondouk Nejjarine et travail du bois.",
@@ -8612,7 +8506,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Fondouk et musée du bois."
   },
   {
@@ -8624,9 +8518,8 @@
    "theme": "Musée",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Palais Al Batha restauré, arts de l’Islam et jardin andalou.",
@@ -8650,7 +8543,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Nom officiel : Musée Al Batha des arts de l’Islam."
   },
   {
@@ -8662,9 +8555,8 @@
    "theme": "Patrimoine",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Rues du mellah de Fès el-Jdid.",
@@ -8693,9 +8585,8 @@
    "theme": "Architecture",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Porte de Fès el-Jdid près du mellah et du palais royal.",
@@ -8724,9 +8615,8 @@
    "theme": "Synagogue",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Synagogue Aben Danan dans le mellah.",
@@ -8755,9 +8645,8 @@
    "theme": "Synagogue",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Autre synagogue du mellah, restaurée avec attention au patrimoine judéo-marocain.",
@@ -8790,9 +8679,8 @@
    "theme": "Architecture",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Portes dorées du palais royal, à admirer de l’extérieur.",
@@ -8821,9 +8709,8 @@
    "theme": "Panorama",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Fortification au nord offrant une perspective sur la médina.",
@@ -8852,9 +8739,8 @@
    "theme": "Architecture",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Porte nord de Fès el-Bali, autre accès au dédale de la médina.",
@@ -8883,9 +8769,8 @@
    "theme": "Panorama",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Fortification au sud avec vue complémentaire sur Fès.",
@@ -8914,9 +8799,8 @@
    "theme": "Panorama",
    "region": "Variante facultative par Ifrane, Fès, puis Meknès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 5,
    "desc": "Vue panoramique sur Fès depuis les tombeaux mérinides.",
@@ -8936,7 +8820,7 @@
     }
    ],
    "selection": true,
-   "selEtape": "J8–J9 Fès B",
+   "selEtape": "J9–J10 Fès",
    "selWhy": "Vue haute sur Fès ; arrivée par route plutôt qu’au cœur de la médina."
   },
   {
@@ -8948,9 +8832,8 @@
    "theme": "Monument",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Porte mérinide du secteur Fès el-Jdid, distincte de Bab Boujloud.",
@@ -8979,9 +8862,8 @@
    "theme": "Souk/Rue",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Autre grande artère de Fès el-Bali, parallèle à Talaa Kebira, avec boutiques et vie locale.",
@@ -9010,9 +8892,8 @@
    "theme": "Architecture",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Horloge hydraulique historique située face à la médersa Bou Inania.",
@@ -9041,9 +8922,8 @@
    "theme": "Monument",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Médersa du quartier Cherratine à observer en complément des écoles mérinides.",
@@ -9072,9 +8952,8 @@
    "theme": "Palais",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Grande demeure de Fès, distincte des kasbahs de Télouet et de Tinghir.",
@@ -9103,9 +8982,8 @@
    "theme": "Place",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Entrée méridionale pratique de la médina et vue sur ses circulations quotidiennes.",
@@ -9134,9 +9012,8 @@
    "theme": "Monument",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Façade et porte de l’une des grandes mosquées historiques du quartier des Andalous.",
@@ -9165,9 +9042,8 @@
    "theme": "Monument",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Sanctuaire lié au fondateur de Fès, au cœur du vieux tissu marchand.",
@@ -9196,9 +9072,8 @@
    "theme": "Souk/Artisanat",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Petit marché de produits traditionnels et poterie au cœur de la médina.",
@@ -9227,9 +9102,8 @@
    "theme": "Restaurant",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 4,
    "desc": "Table installée dans un jardin restauré au milieu des ruelles de Fès.",
@@ -9258,9 +9132,8 @@
    "theme": "Restaurant",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 3,
    "desc": "Cuisine familiale dans une maison fassie, proche du cœur de la médina.",
@@ -9289,9 +9162,8 @@
    "theme": "Station-service",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 2,
    "desc": "N4, centre commercial Marjane Fès : seulement si la variante Fès est empruntée.",
@@ -9320,9 +9192,8 @@
    "theme": "Distributeur de billets",
    "region": "Variante Ifrane et Fès",
    "days": [
-    108,
-    109,
-    110
+    9,
+    10
    ],
    "interest": 2,
    "desc": "Guichet CIH à Fès, seulement si variante Fès.",
@@ -9350,15 +9221,13 @@
    "emoji": "🏛️",
    "theme": "Archéologie",
    "region": "Meknès → Zerhoun",
-   "days": [
-    9
-   ],
+   "days": [],
    "interest": 5,
    "desc": "Ville antique et mosaïques in situ classées par l’UNESCO, visite à ciel ouvert.",
    "duree": "90–150 min",
    "detour": ">60 min : environ 80–100 min aller-retour depuis Meknès (estimation, hors visite)",
    "acces": "Voiture puis marche",
-   "info": "Environ 30–33 km / 40–50 min par sens depuis Meknès selon un guide local; le surcroît exact depuis les jalons GPX de transit peut différer. Horaires et tarif du jour à confirmer.",
+   "info": "Environ 30–33 km / 40–50 min par sens depuis Meknès selon un guide local; le surcroît exact depuis les jalons GPX de transit peut différer. Horaires et tarif du jour à confirmer. Hors du nouvel itinéraire : trop loin pour le J10 (médina de Fès le matin puis aéroport de Rabat).",
    "lat": 34.0719819,
    "lon": -5.5523387,
    "coordPrecision": "precise",
@@ -9655,7 +9524,7 @@
     2
    ],
    "interest": null,
-   "desc": "🌙 Nuits 1 et 2 — hébergement réservé. Adresse : 59, Sidi Bouloukate, Médina, 40040 Marrakech.",
+   "desc": "🌙 Nuits 1 et 2 (du sam. 26 au lun. 28 déc.) — hébergement réservé. Adresse : 59, Sidi Bouloukate, Médina, 40040 Marrakech.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9687,7 +9556,7 @@
     3
    ],
    "interest": null,
-   "desc": "🌙 Nuit 3 — hébergement réservé. Adresse : Cr Tajda Tarmikte, 45000 Ouarzazate.",
+   "desc": "🌙 Nuit 3 (du lun. 28 au mar. 29 déc.) — hébergement réservé. Adresse : Cr Tajda Tarmikte, 45000 Ouarzazate.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9719,7 +9588,7 @@
     4
    ],
    "interest": null,
-   "desc": "🌙 Nuit 4 — hébergement réservé. Adresse : Gorges du Dadès, km 15 route des gorges du Dadès (R704), 45150 Boumalne-Dadès.",
+   "desc": "🌙 Nuit 4 (du mar. 29 au mer. 30 déc.) — hébergement réservé. Adresse : Gorges du Dadès, km 15 route des gorges du Dadès (R704), 45150 Boumalne-Dadès.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9751,7 +9620,7 @@
     5
    ],
    "interest": null,
-   "desc": "🌙 Nuit 5 — hébergement réservé. Adresse : Tizgui Toudgha, 500 m avant les gorges de Toudgha, 45800 Tinghir.",
+   "desc": "🌙 Nuit 5 (du mer. 30 au jeu. 31 déc.) — hébergement réservé. Adresse : Tizgui Toudgha, 500 m avant les gorges de Toudgha, 45800 Tinghir.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9783,7 +9652,7 @@
     6
    ],
    "interest": null,
-   "desc": "🌙 Nuit 6 — hébergement réservé. Adresse : Hassilabied, 52202 Merzouga.",
+   "desc": "🌙 Nuit 6 (du jeu. 31 déc. au ven. 1er janv.) — hébergement réservé. Adresse : Hassilabied, 52202 Merzouga.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9815,7 +9684,7 @@
     7
    ],
    "interest": null,
-   "desc": "🌙 Nuit 7 — hébergement réservé. Adresse : Ksar Sania, 52202 Merzouga.",
+   "desc": "🌙 Nuit 7 (du ven. 1er au sam. 2 janv.) — hébergement réservé. Adresse : Ksar Sania, 52202 Merzouga.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9844,10 +9713,11 @@
    "theme": "Hébergement réservé",
    "region": "Gorges du Ziz",
    "days": [
-    8
+    8,
+    9
    ],
    "interest": null,
-   "desc": "🌙 Nuit 8 — hébergement réservé. Adresse : Aït Othman, Achbarou, 52000 (province d'Errachidia).",
+   "desc": "🌙 Nuit 8 (du sam. 2 au dim. 3 janv.) — hébergement réservé. Adresse : Aït Othman, Achbarou, 52000 (province d'Errachidia).",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9880,7 +9750,7 @@
     10
    ],
    "interest": null,
-   "desc": "🌙 Nuits 9 et 10 — hébergement réservé. Adresse : 16, Derb Ziat, Arsat Bennis Douh, Fès el-Bali, 30110 Fès.",
+   "desc": "🌙 Nuit 9 (du dim. 3 au lun. 4 janv.) — hébergement réservé. Adresse : 16, Derb Ziat, Arsat Bennis Douh, Fès el-Bali, 30110 Fès.",
    "duree": null,
    "detour": null,
    "detourClass": null,
@@ -9913,7 +9783,7 @@
      "km": 350,
      "drive": "4 h 30–5 h",
      "color": "#C1440E",
-     "night": "Marrakech",
+     "night": "Marrakech — Hôtel Central Palace",
      "kind": "principale"
     },
     "geometry": {
@@ -9957,369 +9827,13 @@
    {
     "type": "Feature",
     "properties": {
-     "day": 5,
-     "dayId": "day-05",
-     "label": "Dadès → Todra",
-     "km": 125,
-     "drive": "2 h 30–3 h",
-     "color": "#2E8B8B",
-     "night": "Aït Baha / Todra",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -5.9,
-       31.49
-      ],
-      [
-       -5.99,
-       31.365
-      ],
-      [
-       -5.533,
-       31.515
-      ],
-      [
-       -5.6,
-       31.56
-      ],
-      [
-       -5.596,
-       31.585
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 6,
-     "dayId": "day-06",
-     "label": "Todra → Rissani → Merzouga",
-     "km": 230,
-     "drive": "4–4 h 30",
-     "color": "#3E7CB1",
-     "night": "Merzouga / camp",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -5.596,
-       31.585
-      ],
-      [
-       -5.533,
-       31.515
-      ],
-      [
-       -5.031,
-       31.51
-      ],
-      [
-       -4.9,
-       31.48
-      ],
-      [
-       -4.4,
-       31.48
-      ],
-      [
-       -4.267,
-       31.281
-      ],
-      [
-       -4.233,
-       31.435
-      ],
-      [
-       -4.012,
-       31.099
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 7,
-     "dayId": "day-07",
-     "label": "Erg Chebbi → Khamlia → Merzouga",
-     "km": 30,
-     "drive": "45 min–1 h",
-     "color": "#8E5572",
-     "night": "Merzouga / Hassilabied",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -4.011,
-       31.128
-      ],
-      [
-       -4.012,
-       31.099
-      ],
-      [
-       -3.99,
-       31.05
-      ],
-      [
-       -4.012,
-       31.099
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 8,
-     "dayId": "day-08",
-     "label": "Merzouga → Ziz → Midelt",
-     "km": 290,
-     "drive": "5–5 h 30",
-     "color": "#B5651D",
-     "night": "Midelt",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -4.012,
-       31.099
-      ],
-      [
-       -4.233,
-       31.435
-      ],
-      [
-       -4.28,
-       31.68
-      ],
-      [
-       -4.424,
-       31.931
-      ],
-      [
-       -4.28,
-       31.84
-      ],
-      [
-       -4.499,
-       32.258
-      ],
-      [
-       -4.66,
-       32.36
-      ],
-      [
-       -4.745,
-       32.68
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 9,
-     "dayId": "day-09",
-     "label": "Midelt → Azrou → Meknès",
-     "km": 200,
-     "drive": "3 h 30–4 h 15",
-     "color": "#4C6EF5",
-     "night": "Meknès",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -4.745,
-       32.68
-      ],
-      [
-       -5.061,
-       33.235
-      ],
-      [
-       -5.221,
-       33.434
-      ],
-      [
-       -5.371,
-       33.687
-      ],
-      [
-       -5.567,
-       33.895
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 10,
-     "dayId": "day-10",
-     "label": "Meknès → Rabat aéroport",
-     "km": 160,
-     "drive": "2–2 h 30",
-     "color": "#0CA678",
-     "night": "—",
-     "kind": "principale"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -5.567,
-       33.895
-      ],
-      [
-       -6.0664,
-       33.8242
-      ],
-      [
-       -6.3207,
-       33.8955
-      ],
-      [
-       -6.55,
-       34.0
-      ],
-      [
-       -6.7515,
-       34.0515
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 108,
-     "dayId": "day-08B",
-     "label": "Jour 8 — Option B : Merzouga → Fès",
-     "km": 460,
-     "drive": "8–9 h",
-     "color": "#2E8B8B",
-     "night": "Fès",
-     "kind": "optionB"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -4.012,
-       31.099
-      ],
-      [
-       -4.233,
-       31.435
-      ],
-      [
-       -4.28,
-       31.68
-      ],
-      [
-       -4.424,
-       31.931
-      ],
-      [
-       -4.282,
-       31.856
-      ],
-      [
-       -4.499,
-       32.258
-      ],
-      [
-       -4.66,
-       32.36
-      ],
-      [
-       -4.745,
-       32.68
-      ],
-      [
-       -4.96,
-       32.82
-      ],
-      [
-       -5.061,
-       33.235
-      ],
-      [
-       -5.221,
-       33.434
-      ],
-      [
-       -5.111,
-       33.527
-      ],
-      [
-       -5.02,
-       33.73
-      ],
-      [
-       -5.0,
-       34.0375
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
-     "day": 110,
-     "dayId": "day-10B",
-     "label": "Jour 10 — Option B : Fès → Rabat",
-     "km": 250,
-     "drive": "3 h–3 h 30",
-     "color": "#0CA678",
-     "night": "—",
-     "kind": "optionB"
-    },
-    "geometry": {
-     "type": "LineString",
-     "coordinates": [
-      [
-       -5.0,
-       34.0375
-      ],
-      [
-       -5.567,
-       33.895
-      ],
-      [
-       -6.066,
-       33.824
-      ],
-      [
-       -6.7515,
-       34.0515
-      ]
-     ]
-    }
-   },
-   {
-    "type": "Feature",
-    "properties": {
      "day": 3,
      "dayId": "day-03",
      "label": "Marrakech → Tichka → Aït-Ben-Haddou → Ouarzazate",
      "km": 330,
      "drive": "6–7 h",
      "color": "#D4A017",
-     "night": "Ouarzazate",
+     "night": "Ouarzazate (Tajda) — Dar Charach",
      "kind": "principale"
     },
     "geometry": {
@@ -10362,8 +9876,8 @@
        31.0472
       ],
       [
-       -6.8936,
-       30.92
+       -6.8977957,
+       30.9050266
       ]
      ]
     }
@@ -10375,17 +9889,17 @@
      "dayId": "day-04",
      "label": "Ouarzazate → Skoura → Dadès",
      "km": 240,
-     "drive": "4–5 h",
+     "drive": "4 h 30–5 h",
      "color": "#6E8B3D",
-     "night": "Tamellalt / Dadès",
+     "night": "Gorges du Dadès (km 15) — Auberge Oued Dadès",
      "kind": "principale"
     },
     "geometry": {
      "type": "LineString",
      "coordinates": [
       [
-       -6.8936,
-       30.92
+       -6.8977957,
+       30.9050266
       ],
       [
        -6.556,
@@ -10406,6 +9920,266 @@
       [
        -5.876,
        31.567
+      ],
+      [
+       -5.9900014,
+       31.4410899
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 5,
+     "dayId": "day-05",
+     "label": "Dadès → Todra",
+     "km": 125,
+     "drive": "2 h 30–3 h",
+     "color": "#2E8B8B",
+     "night": "Gorges du Todra — Riad Sephora",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -5.9900014,
+       31.4410899
+      ],
+      [
+       -5.99,
+       31.365
+      ],
+      [
+       -5.533,
+       31.515
+      ],
+      [
+       -5.6,
+       31.56
+      ],
+      [
+       -5.583645,
+       31.5783863
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 6,
+     "dayId": "day-06",
+     "label": "Todra → Rissani → Merzouga",
+     "km": 230,
+     "drive": "4–4 h 30",
+     "color": "#3E7CB1",
+     "night": "Hassi Labied (Merzouga) — Hotel Riad Oasis",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -5.583645,
+       31.5783863
+      ],
+      [
+       -5.533,
+       31.515
+      ],
+      [
+       -5.031,
+       31.51
+      ],
+      [
+       -4.9,
+       31.48
+      ],
+      [
+       -4.4,
+       31.48
+      ],
+      [
+       -4.267,
+       31.281
+      ],
+      [
+       -4.233,
+       31.435
+      ],
+      [
+       -4.0247441,
+       31.1418521
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 7,
+     "dayId": "day-07",
+     "label": "Erg Chebbi → Khamlia → Merzouga",
+     "km": 30,
+     "drive": "45 min–1 h",
+     "color": "#8E5572",
+     "night": "Merzouga — Ksar Sania",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -4.0247441,
+       31.1418521
+      ],
+      [
+       -4.012,
+       31.099
+      ],
+      [
+       -3.99,
+       31.05
+      ],
+      [
+       -4.0080965,
+       31.0848081
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 8,
+     "dayId": "day-08",
+     "label": "Merzouga → Erfoud → Source Bleue de Meski → gorges du Ziz (Achbarou)",
+     "km": 150,
+     "drive": "2 h 15–2 h 45",
+     "color": "#B5651D",
+     "night": "Achbarou (gorges du Ziz) — Dar Jamila",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -4.0080965,
+       31.0848081
+      ],
+      [
+       -4.233,
+       31.435
+      ],
+      [
+       -4.28,
+       31.68
+      ],
+      [
+       -4.2819,
+       31.8565
+      ],
+      [
+       -4.424,
+       31.931
+      ],
+      [
+       -4.3877396,
+       32.0782687
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 9,
+     "dayId": "day-09",
+     "label": "Gorges du Ziz → Midelt → Azrou → Ifrane → Fès",
+     "km": 340,
+     "drive": "5 h 30–6 h 30",
+     "color": "#4C6EF5",
+     "night": "Fès — Riad Marjana Suites & Spa",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -4.3877396,
+       32.0782687
+      ],
+      [
+       -4.499,
+       32.258
+      ],
+      [
+       -4.66,
+       32.36
+      ],
+      [
+       -4.745,
+       32.68
+      ],
+      [
+       -4.96,
+       32.82
+      ],
+      [
+       -5.061,
+       33.235
+      ],
+      [
+       -5.221,
+       33.434
+      ],
+      [
+       -5.111,
+       33.527
+      ],
+      [
+       -5.02,
+       33.73
+      ],
+      [
+       -4.9786503,
+       34.0584649
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 10,
+     "dayId": "day-10",
+     "label": "Fès (médina le matin) → Rabat aéroport",
+     "km": 210,
+     "drive": "2 h 30–3 h",
+     "color": "#0CA678",
+     "night": "—",
+     "kind": "principale"
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -4.9786503,
+       34.0584649
+      ],
+      [
+       -5.567,
+       33.895
+      ],
+      [
+       -6.066,
+       33.824
+      ],
+      [
+       -6.7515,
+       34.0515
       ]
      ]
     }
