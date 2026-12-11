@@ -19,7 +19,7 @@
    "a_reconfirmer": "🟡 Plausible / à reconfirmer localement",
    "incertain": "⚠️ Saisonnier / accès incertain"
   },
-  "placesCount": 293
+  "placesCount": 301
  },
  "categories": {
   "restaurant": {
@@ -9639,6 +9639,264 @@
     {
      "label": "Repère de la zone (Maps)",
      "url": "https://www.google.com/maps/place/C%C3%A8dre+Gouraud/@33.4264439,-5.1580827,17z/data=!3m1!4b1!4m9!3m8!1s0xda1dbf732418c93:0x3402dcde663a57aa!5m2!4m1!1i2!8m2!3d33.4264439!4d-5.1555024!16s%2Fm%2F05c0xmw"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "name": "Hôtel Central Palace",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Marrakech",
+   "days": [
+    1,
+    2
+   ],
+   "interest": null,
+   "desc": "🌙 Nuits 1 et 2 — hébergement réservé. Adresse : 59, Sidi Bouloukate, Médina, 40040 Marrakech.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "À pied dans la médina, à ~2–5 min de Jemaa el-Fna. Pas de parking à l'hôtel : garer la voiture dans un parking surveillé en bordure de médina.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 31.6242957,
+   "lon": -7.9889212,
+   "coordPrecision": "precise",
+   "mapsQuery": "Hôtel Central Palace Marrakech",
+   "mapsUrl": "https://www.google.com/maps/place/H%C3%B4tel+Central+Palace/@31.6242957,-7.9889212,17z/data=!4m9!3m8!1s0xdafee43ee1341c9:0xddb0bf19208de937!5m2!4m1!1i2!8m2!3d31.6242957!4d-7.9889212",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/H%C3%B4tel+Central+Palace/@31.6242957,-7.9889212,17z/data=!4m9!3m8!1s0xdafee43ee1341c9:0xddb0bf19208de937!5m2!4m1!1i2!8m2!3d31.6242957!4d-7.9889212"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "name": "Maison d'hôtes Dar Charach",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Ouarzazate",
+   "days": [
+    3
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 3 — hébergement réservé. Adresse : Cr Tajda Tarmikte, 45000 Ouarzazate.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Palmeraie de Tajda (Tarmigte), au sud-est du centre de Ouarzazate, ~10 min en voiture de la kasbah Taourirt.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 30.9050266,
+   "lon": -6.8977957,
+   "coordPrecision": "precise",
+   "mapsQuery": "Maison d'hôtes Dar Charach Ouarzazate",
+   "mapsUrl": "https://www.google.com/maps/place/Maison+d%E2%80%99h%C3%B4tes+Dar+Charach/@30.9050266,-6.8977957,17z/data=!4m9!3m8!1s0xdbb115e94da76d9:0x68012ec34e9e681e!5m2!4m1!1i2!8m2!3d30.9050266!4d-6.8977957",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Maison+d%E2%80%99h%C3%B4tes+Dar+Charach/@30.9050266,-6.8977957,17z/data=!4m9!3m8!1s0xdbb115e94da76d9:0x68012ec34e9e681e!5m2!4m1!1i2!8m2!3d30.9050266!4d-6.8977957"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "name": "Auberge Oued Dadès",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Vallée et gorges du Dadès",
+   "days": [
+    4
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 4 — hébergement réservé. Adresse : Gorges du Dadès, km 15 route des gorges du Dadès (R704), 45150 Boumalne-Dadès.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Sur la R704, ~15 km après Boumalne-Dadès, à quelques minutes à pied des « Doigts de singe ».",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 31.4410899,
+   "lon": -5.9900014,
+   "coordPrecision": "precise",
+   "mapsQuery": "Auberge Oued Dadès Vallée et gorges du Dadès",
+   "mapsUrl": "https://www.google.com/maps/place/Auberge+Restaurant+Oued+Dades/@31.4410899,-5.9900014,17z/data=!4m9!3m8!1s0xdbccbe24b5b42ad:0xec141b185fe1f390!5m2!4m1!1i2!8m2!3d31.4410899!4d-5.9900014",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Auberge+Restaurant+Oued+Dades/@31.4410899,-5.9900014,17z/data=!4m9!3m8!1s0xdbccbe24b5b42ad:0xec141b185fe1f390!5m2!4m1!1i2!8m2!3d31.4410899!4d-5.9900014"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "name": "Riad Sephora",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Gorges du Todra",
+   "days": [
+    5
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 5 — hébergement réservé. Adresse : Tizgui Toudgha, 500 m avant les gorges de Toudgha, 45800 Tinghir.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "À ~500 m de l'entrée des gorges du Todra (Toudgha), à ~15 km de Tinghir.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 31.5783863,
+   "lon": -5.583645,
+   "coordPrecision": "precise",
+   "mapsQuery": "Riad Sephora Gorges du Todra",
+   "mapsUrl": "https://www.google.com/maps/place/Riad+Sephora/@31.5783863,-5.583645,17z/data=!4m9!3m8!1s0xda2d35ee8b9f333:0x8a8a4780c3010a72!5m2!4m1!1i2!8m2!3d31.5783863!4d-5.583645",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Riad+Sephora/@31.5783863,-5.583645,17z/data=!4m9!3m8!1s0xda2d35ee8b9f333:0x8a8a4780c3010a72!5m2!4m1!1i2!8m2!3d31.5783863!4d-5.583645"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "name": "Hotel Riad Oasis Merzouga",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Merzouga et Erg Chebbi",
+   "days": [
+    6
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 6 — hébergement réservé. Adresse : Hassilabied, 52202 Merzouga.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Village de Hassi Labied, au pied des dunes de l'Erg Chebbi, au nord de Merzouga.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 31.1418521,
+   "lon": -4.0247441,
+   "coordPrecision": "precise",
+   "mapsQuery": "Hotel Riad Oasis Merzouga Merzouga et Erg Chebbi",
+   "mapsUrl": "https://www.google.com/maps/place/Hotel+Riad+Oasis+Merzouga/@31.1418521,-4.0247441,17z/data=!4m9!3m8!1s0xd973ef75c5c7751:0xf52fef0c2be883a9!5m2!4m1!1i2!8m2!3d31.1418521!4d-4.0247441",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Hotel+Riad+Oasis+Merzouga/@31.1418521,-4.0247441,17z/data=!4m9!3m8!1s0xd973ef75c5c7751:0xf52fef0c2be883a9!5m2!4m1!1i2!8m2!3d31.1418521!4d-4.0247441"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "name": "Ksar Sania",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Merzouga et Erg Chebbi",
+   "days": [
+    7
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 7 — hébergement réservé. Adresse : Ksar Sania, 52202 Merzouga.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Au sud du village de Merzouga, face aux grandes dunes ; les ~100 derniers mètres se font sur une petite piste.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 31.0848081,
+   "lon": -4.0080965,
+   "coordPrecision": "precise",
+   "mapsQuery": "Ksar Sania Merzouga et Erg Chebbi",
+   "mapsUrl": "https://www.google.com/maps/place/Ksar+Sania+-+Merzouga/@31.0848081,-4.0080965,17z/data=!4m9!3m8!1s0xd973c6aa0430899:0x7f921f86d782cdff!5m2!4m1!1i2!8m2!3d31.0848081!4d-4.0080965",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Ksar+Sania+-+Merzouga/@31.0848081,-4.0080965,17z/data=!4m9!3m8!1s0xd973c6aa0430899:0x7f921f86d782cdff!5m2!4m1!1i2!8m2!3d31.0848081!4d-4.0080965"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "name": "Dar Jamila",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Gorges du Ziz",
+   "days": [
+    8
+   ],
+   "interest": null,
+   "desc": "🌙 Nuit 8 — hébergement réservé. Adresse : Aït Othman, Achbarou, 52000 (province d'Errachidia).",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Village d'Achbarou, dans les gorges du Ziz, ~15 km au nord d'Errachidia (route N13 vers Midelt).",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 32.0782687,
+   "lon": -4.3877396,
+   "coordPrecision": "precise",
+   "mapsQuery": "Dar Jamila Gorges du Ziz",
+   "mapsUrl": "https://www.google.com/maps/place/H%C3%B4tel+Dar+Jamila/@32.0782687,-4.3877396,15z/data=!4m9!3m8!1s0xd99b3c0b5360405:0x7d426c5b829e2202!5m2!4m1!1i2!8m2!3d32.0782687!4d-4.3877396",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/H%C3%B4tel+Dar+Jamila/@32.0782687,-4.3877396,15z/data=!4m9!3m8!1s0xd99b3c0b5360405:0x7d426c5b829e2202!5m2!4m1!1i2!8m2!3d32.0782687!4d-4.3877396"
+    }
+   ]
+  },
+  {
+   "id": "H8",
+   "name": "Riad Marjana Suites & Spa",
+   "category": "hebergement",
+   "categoryLabel": "Hébergement",
+   "emoji": "🛏️",
+   "theme": "Hébergement réservé",
+   "region": "Fès",
+   "days": [
+    9,
+    10
+   ],
+   "interest": null,
+   "desc": "🌙 Nuits 9 et 10 — hébergement réservé. Adresse : 16, Derb Ziat, Arsat Bennis Douh, Fès el-Bali, 30110 Fès.",
+   "duree": null,
+   "detour": null,
+   "detourClass": null,
+   "acces": "Dans la médina (quartier Batha / Ziat), ~10 min à pied de Bab Boujloud (porte bleue). Se garer à un parking en bordure de médina.",
+   "info": "Vérifiez l'heure d'arrivée (check-in) indiquée dans votre confirmation de réservation.",
+   "lat": 34.0584649,
+   "lon": -4.9786503,
+   "coordPrecision": "precise",
+   "mapsQuery": "Riad Marjana Suites & Spa Fès",
+   "mapsUrl": "https://www.google.com/maps/place/Riad+Marjana+Suites+%26+Spa/@34.0584649,-4.9786503,17z/data=!4m9!3m8!1s0xd9ff4a986fa2f31:0xba22fb0626dbf0e9!5m2!4m1!1i2!8m2!3d34.0584649!4d-4.9786503",
+   "status": "verifie",
+   "statusLabel": "✅ Position vérifiée sur la fiche Google Maps de l'établissement",
+   "sources": [
+    {
+     "label": "Google Maps",
+     "url": "https://www.google.com/maps/place/Riad+Marjana+Suites+%26+Spa/@34.0584649,-4.9786503,17z/data=!4m9!3m8!1s0xd9ff4a986fa2f31:0xba22fb0626dbf0e9!5m2!4m1!1i2!8m2!3d34.0584649!4d-4.9786503"
     }
    ]
   }
