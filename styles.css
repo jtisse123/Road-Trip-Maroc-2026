@@ -331,3 +331,143 @@ body.nav-on #btnLocate{top:auto; bottom:calc(80px + var(--safe-b))}
   body.nav-on #panel{display:none}
   body.nav-on #dayNav, body.nav-on #toolbar{display:none}
 }
+
+/* =====================================================================
+   THÈME « PRO » — même structure, habillage plus sobre :
+   fond neutre, en-tête sombre uni, aplats sans dégradés, ombres légères,
+   un seul accent (terracotta) pour les actions principales.
+   ===================================================================== */
+:root{
+  --terra:#B4441C; --terra-d:#8F3514; --terra-l:#D9774E;
+  --night:#1D2A29; --night-2:#2A3A38;
+  --sand:#F4F2EE; --sand-2:#ECE8E1; --cream:#FFFFFF; --card:#FFFFFF;
+  --ink:#1E2124; --ink-soft:#4A4640; --muted:#736C64; --line:#E6E2DB; --line-2:#D8D2C9;
+  --sh-sm:0 1px 2px rgba(20,18,15,.06);
+  --sh-md:0 2px 8px rgba(20,18,15,.08);
+  --sh-lg:0 10px 30px rgba(20,18,15,.16);
+  --radius:12px; --radius-sm:10px;
+}
+body{background-color:var(--sand); background-image:none; letter-spacing:-.005em}
+.card-facts dd, .nb-dist, .nv-info b, .day-summary .grid, .count, .c-n{font-variant-numeric:tabular-nums}
+
+/* Boutons : aplats, pas de « saut » au survol */
+.btn{text-decoration:none; border-radius:10px; font-weight:600; box-shadow:none; background:#fff; border-color:var(--line-2); transition:background .12s, border-color .12s}
+.btn:hover{background:var(--sand); box-shadow:none; transform:none; border-color:#C9C2B7}
+.btn.primary{background:var(--terra); border-color:var(--terra); color:#fff; box-shadow:none}
+.btn.primary:hover{background:var(--terra-d); border-color:var(--terra-d)}
+.btn.ghost{background:transparent; border-color:transparent}
+.link{color:var(--terra)}
+.badge{background:var(--terra); color:#fff}
+
+/* En-tête : sombre et uni, fin filet terracotta */
+#topbar{background:var(--night); background-image:none; box-shadow:inset 0 -2px 0 var(--terra)}
+.brand-emoji{background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); border-radius:10px}
+.brand-text strong{font-size:16.5px; font-weight:700; letter-spacing:0}
+.brand-text small{opacity:.75}
+.top-actions .btn.ghost:hover{background:rgba(255,255,255,.10)}
+
+/* Jours */
+#dayNav{background:#fff; box-shadow:none; border-bottom:1px solid var(--line)}
+.day-pill{border-radius:10px; box-shadow:none; border-color:var(--line-2); font-weight:600; color:var(--ink-soft); transition:background .12s, border-color .12s}
+.day-pill:hover{transform:none; box-shadow:none; background:var(--sand)}
+.day-pill.active{box-shadow:none; color:#fff}
+.day-pill .dot{width:9px; height:9px; box-shadow:none}
+
+/* Barre d'outils */
+#toolbar{background:var(--sand)}
+.basemap-switch{border-radius:10px; box-shadow:var(--sh-md); border-color:var(--line-2)}
+.basemap-switch button.active{background:var(--night)}
+#filterCount{background:var(--terra)}
+
+/* Recherche */
+#searchBox{border-radius:10px; box-shadow:none; background:#fff}
+#searchBox:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(29,42,41,.12)}
+.search-suggest{border-radius:10px; box-shadow:var(--sh-lg)}
+
+/* Carte */
+#mapWrap,#map{background:#E9E6E0}
+.maplibregl-ctrl-group{border-radius:10px !important; box-shadow:var(--sh-md) !important}
+.map-fab{box-shadow:var(--sh-md); border-color:var(--line-2)}
+.map-fab:hover{transform:none; background:var(--sand)}
+.add-hint{background:var(--night); box-shadow:var(--sh-lg)}
+.map-legend{background:rgba(255,255,255,.96); border-radius:10px; box-shadow:var(--sh-md)}
+
+/* Volet */
+#panel{background:var(--sand); border-radius:16px 16px 0 0; box-shadow:0 -6px 24px rgba(20,18,15,.12)}
+.sheet-handle span{background:#CFC8BD; width:40px; height:4px}
+.panel-tabs{background:var(--sand); gap:4px; padding:6px 0 12px}
+.panel-tabs button{border:none; background:var(--sand-2); border-radius:9px; box-shadow:none; font-weight:600; color:var(--ink-soft); padding:9px 6px}
+.panel-tabs button:hover{background:#E3DED5}
+.panel-tabs button.active{background:var(--night); color:#fff; box-shadow:none}
+.panel-tabs button.active .count{color:rgba(255,255,255,.7)}
+
+/* Résumé du jour */
+.day-summary{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--sh-sm); padding:14px 16px 14px 18px}
+.day-summary::before{width:4px; background:var(--terra)}
+.day-summary h3{font-size:16.5px; font-weight:700; letter-spacing:0}
+.day-summary .vig{background:#F7E9E2; color:var(--terra-d); border-radius:8px}
+.day-summary .vig.variant-note{background:#EAF0F7; color:#2B4A6B}
+
+/* Liste des lieux */
+.place-list{gap:6px}
+.place-item{border-radius:12px; box-shadow:none; padding:10px 12px; transition:border-color .12s, background .12s}
+.place-item:hover{transform:none; box-shadow:none; border-color:#C9C2B7; background:#FCFBF9}
+.place-item .pi-emoji{background:var(--sand); border-color:var(--line); border-radius:10px; width:40px; height:40px; font-size:20px}
+.place-item .pi-name{font-weight:650; font-size:14.5px; color:var(--ink)}
+.chip{border-radius:6px; background:var(--sand-2); font-weight:600; padding:2px 7px}
+.chip.sel{background:#F8EDD3; color:#7A5306}
+.stars{color:#C28B16}
+
+/* Timeline */
+.tl-stop::before{border-color:var(--night); box-shadow:none}
+.tl-stop-click:hover{background:#fff}
+.tl-stop-click .tl-go{color:var(--terra)}
+
+/* Fiche lieu */
+.place-card{background:rgba(18,20,20,.45); backdrop-filter:none}
+.place-card .card-inner{border-radius:16px 16px 0 0}
+.card-hero{background:#fff; background-image:none; border-bottom:1px solid var(--line); padding:18px 18px 14px}
+.card-head .ch-emoji{width:52px; height:52px; font-size:26px; border-radius:12px; background:var(--sand); box-shadow:none}
+.card-head h2{font-size:19px; font-weight:700; letter-spacing:-.01em}
+.close-x{background:var(--sand); box-shadow:none}
+.close-x:hover{background:var(--sand-2)}
+.badge-line{border-radius:6px; font-weight:600}
+.card-facts{gap:9px 16px; font-size:14px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.card-facts dt{color:var(--muted); font-weight:500}
+.card-desc{color:var(--ink-soft)}
+.coord-note,.hours-box{background:var(--sand); border-radius:8px}
+.sel-banner{border-radius:8px}
+.status-row button{border-radius:10px; box-shadow:none; font-weight:600}
+.status-row button:hover{background:var(--sand)}
+.card-actions .btn{min-height:44px}
+.card-sources .btn{min-height:36px}
+
+/* Filtres, modales */
+.drawer,.modal{background:rgba(18,20,20,.45); backdrop-filter:none}
+.drawer-panel{background:var(--sand)}
+.drawer-foot{background:var(--sand)}
+.cat-toggle{border-radius:10px; box-shadow:none}
+.cat-toggle:hover{border-color:#C9C2B7}
+.seg button{border-radius:8px; box-shadow:none}
+.seg button:hover{background:var(--sand)}
+.seg button.on{background:var(--night); border-color:var(--night); color:#fff; box-shadow:none}
+.modal-panel{border-radius:14px}
+.form-row input,.form-row select,.form-row textarea{border-radius:10px; background:#fff}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(29,42,41,.12)}
+
+/* Toast, bulles */
+.toast{background:var(--night); border-radius:10px}
+.maplibregl-popup-content{border-radius:10px; box-shadow:var(--sh-lg)}
+.mp-link{color:var(--terra)}
+
+/* GPS : couleurs plus sobres, lisibles en plein soleil */
+.nav-banner{background:var(--night); border-radius:14px; box-shadow:var(--sh-lg)}
+.nb-round small{color:var(--night)}
+.nav-bar{border-radius:14px}
+.nv-info b{color:var(--night)}
+.nav-recenter{background:var(--night)}
+
+@media(min-width:900px){
+  #panel{border-radius:0; background:var(--sand); box-shadow:none; border-left:1px solid var(--line)}
+  .place-card .card-inner{border-radius:14px}
+}

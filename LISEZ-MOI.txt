@@ -26,7 +26,7 @@ RAPPELS :
   etape/nuit pour la selection). "Voir le repere" ouvre la fiche Google
   exacte ; "Sources :" liste tous les liens.
 - Filtre "⭐ Selection (lieux cles par nuit)" dans Filtres.
-- Mise a jour automatique (cache v22).
+- Mise a jour automatique (cache v23).
 
 METTRE EN LIGNE (GitHub) : Add file > Upload files > deposez TOUT le
 contenu du dossier > Commit. Puis Ctrl+Maj+R.

@@ -638,7 +638,7 @@ function buildDayNav() {
   const box = $("#dayPills"); box.innerHTML = "";
   const tnum = todayDayNum();
   const all = el("button", "day-pill" + (currentDay === "all" ? " active" : ""), `🗺️ Tous`);
-  if (currentDay === "all") all.style.background = "#C1440E";
+  if (currentDay === "all") all.style.background = "#1D2A29";
   all.addEventListener("click", () => selectDay("all"));
   box.appendChild(all);
   let dividerDone = false;
@@ -1686,15 +1686,15 @@ function addLayers() {
   map.addLayer({
     id: "clusters-halo", type: "circle", source: "places", filter: ["has", "point_count"],
     paint: {
-      "circle-color": "#C1440E",
+      "circle-color": "#1D2A29",
       "circle-radius": ["step", ["get", "point_count"], 21, 10, 25, 30, 31],
-      "circle-opacity": 0.18,
+      "circle-opacity": 0.14,
     },
   });
   map.addLayer({
     id: "clusters", type: "circle", source: "places", filter: ["has", "point_count"],
     paint: {
-      "circle-color": ["step", ["get", "point_count"], "#D4682A", 10, "#C1440E", 30, "#9E3608"],
+      "circle-color": ["step", ["get", "point_count"], "#3B4E4B", 10, "#2A3A38", 30, "#1D2A29"],
       "circle-radius": ["step", ["get", "point_count"], 16, 10, 20, 30, 26],
       "circle-opacity": 0.96, "circle-stroke-width": 2.5, "circle-stroke-color": "#fff",
     },
