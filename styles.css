@@ -339,7 +339,7 @@ body.nav-on #btnLocate{top:auto; bottom:calc(80px + var(--safe-b))}
    ===================================================================== */
 :root{
   --terra:#B4441C; --terra-d:#8F3514; --terra-l:#D9774E;
-  --night:#1D2A29; --night-2:#2A3A38;
+  --night:#B4441C; --night-2:#8F3514;
   --sand:#F4F2EE; --sand-2:#ECE8E1; --cream:#FFFFFF; --card:#FFFFFF;
   --ink:#1E2124; --ink-soft:#4A4640; --muted:#736C64; --line:#E6E2DB; --line-2:#D8D2C9;
   --sh-sm:0 1px 2px rgba(20,18,15,.06);
@@ -360,11 +360,11 @@ body{background-color:var(--sand); background-image:none; letter-spacing:-.005em
 .badge{background:var(--terra); color:#fff}
 
 /* En-tête : sombre et uni, fin filet terracotta */
-#topbar{background:var(--night); background-image:none; box-shadow:inset 0 -2px 0 var(--terra)}
-.brand-emoji{background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); border-radius:10px}
+#topbar{background:#C1440E; background-image:none; box-shadow:inset 0 -3px 0 #D4A017}
+.brand-emoji{background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); border-radius:10px}
 .brand-text strong{font-size:16.5px; font-weight:700; letter-spacing:0}
-.brand-text small{opacity:.75}
-.top-actions .btn.ghost:hover{background:rgba(255,255,255,.10)}
+.brand-text small{opacity:.88}
+.top-actions .btn.ghost:hover{background:rgba(255,255,255,.16)}
 
 /* Jours */
 #dayNav{background:#fff; box-shadow:none; border-bottom:1px solid var(--line)}
@@ -381,7 +381,7 @@ body{background-color:var(--sand); background-image:none; letter-spacing:-.005em
 
 /* Recherche */
 #searchBox{border-radius:10px; box-shadow:none; background:#fff}
-#searchBox:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(29,42,41,.12)}
+#searchBox:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(180,68,28,.15)}
 .search-suggest{border-radius:10px; box-shadow:var(--sh-lg)}
 
 /* Carte */
@@ -453,7 +453,7 @@ body{background-color:var(--sand); background-image:none; letter-spacing:-.005em
 .seg button.on{background:var(--night); border-color:var(--night); color:#fff; box-shadow:none}
 .modal-panel{border-radius:14px}
 .form-row input,.form-row select,.form-row textarea{border-radius:10px; background:#fff}
-.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(29,42,41,.12)}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--night); box-shadow:0 0 0 3px rgba(180,68,28,.15)}
 
 /* Toast, bulles */
 .toast{background:var(--night); border-radius:10px}
