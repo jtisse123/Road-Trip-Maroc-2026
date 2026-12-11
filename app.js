@@ -44,7 +44,6 @@ let filters = {
 };
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 let userPos = null;           // {lat,lon}
-let geoCtrl = null;           // contrôle de géolocalisation MapLibre
 let pendingPos = null;        // callback en attente de position
 let addMode = false;
 let popup = null;
@@ -787,11 +786,11 @@ function updateFilterBadge() {
 
 /* ---------- Position (GPS via le contrôle MapLibre, repli centre carte) ---------- */
 function resolvePosition(onDone) {
-  if (userPos) return onDone(userPos, "gps");
-  if (!geoCtrl || !navigator.geolocation) { const c = map.getCenter(); return onDone({ lat: c.lat, lon: c.lng }, "map"); }
+  if (userPos && Date.now() - (userPos.t || 0) < 120000) return onDone(userPos, "gps");
+  if (!geoSupported()) { const c = map.getCenter(); return onDone({ lat: c.lat, lon: c.lng }, "map"); }
   toast("Recherche de votre position…");
   pendingPos = onDone;
-  try { geoCtrl.trigger(); } catch (e) {}
+  startTracking({ center: false });
   setTimeout(() => {
     if (pendingPos === onDone) { pendingPos = null; const c = map.getCenter(); toast("Position GPS indisponible : centre de la carte utilisé."); onDone({ lat: c.lat, lon: c.lng }, "map"); }
   }, 12000);
@@ -864,7 +863,134 @@ function goToday() {
 }
 
 /* ---------- Géolocalisation ---------- */
-function locate() { if (geoCtrl) { try { geoCtrl.trigger(); } catch (e) {} } else toast("Géolocalisation non disponible."); }
+function locate() { onLocateButton(); }
+
+/* ---------- Ma position en direct (point bleu) ----------
+   - suivi continu avec watchPosition (GPS haute précision) dès le premier appui sur le bouton,
+     ou automatiquement à l'ouverture si l'autorisation a déjà été donnée ;
+   - la carte ne suit PAS la position : elle ne se recentre que sur demande (bouton) ;
+   - cercle de précision en mètres ; point grisé si la dernière position date de plus d'une minute. */
+let geoWatchId = null;
+let geoState = "off";          // off | searching | ok | denied | error
+let geoCenterOnNextFix = false;
+let geoLastFix = null;         // {lat, lon, acc, t}
+let geoStaleTimer = null;
+function geoSupported() { return !!(navigator.geolocation && window.isSecureContext !== false); }
+function circlePolygon(lon, lat, radiusM, n = 64) {
+  const ring = [], dLat = radiusM / 110540, dLon = radiusM / (111320 * Math.cos(lat * Math.PI / 180));
+  for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; ring.push([lon + dLon * Math.cos(a), lat + dLat * Math.sin(a)]); }
+  return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+}
+function addMyLocationLayers() {
+  if (map.getSource("me")) return;
+  map.addSource("me", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addSource("me-acc", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "me-acc-fill", type: "fill", source: "me-acc", paint: { "fill-color": "#1A73E8", "fill-opacity": 0.13 } });
+  map.addLayer({ id: "me-acc-line", type: "line", source: "me-acc", paint: { "line-color": "#1A73E8", "line-opacity": 0.45, "line-width": 1.2 } });
+  map.addLayer({ id: "me-halo", type: "circle", source: "me",
+    paint: { "circle-radius": 13, "circle-color": ["case", ["get", "stale"], "#8A8F98", "#1A73E8"], "circle-opacity": 0.2, "circle-pitch-alignment": "map" } });
+  map.addLayer({ id: "me-dot", type: "circle", source: "me",
+    paint: { "circle-radius": 7.5, "circle-color": ["case", ["get", "stale"], "#8A8F98", "#1A73E8"],
+             "circle-stroke-color": "#ffffff", "circle-stroke-width": 3, "circle-pitch-alignment": "map" } });
+  if (geoLastFix) drawMyLocation();
+}
+function drawMyLocation() {
+  if (!map || !map.getSource("me") || !geoLastFix) return;
+  const f = geoLastFix, stale = Date.now() - f.t > 60000;
+  map.getSource("me").setData({ type: "FeatureCollection", features: [
+    { type: "Feature", properties: { stale }, geometry: { type: "Point", coordinates: [f.lon, f.lat] } }] });
+  map.getSource("me-acc").setData({ type: "FeatureCollection",
+    features: f.acc ? [circlePolygon(f.lon, f.lat, Math.min(f.acc, 20000))] : [] });
+}
+function setGeoState(st) {
+  geoState = st;
+  const b = $("#btnLocate"); if (!b) return;
+  b.classList.toggle("searching", st === "searching");
+  b.classList.toggle("tracking", st === "ok");
+  b.classList.toggle("geo-error", st === "denied" || st === "error");
+  b.title = st === "ok" ? "Recentrer la carte sur ma position" : st === "searching" ? "Recherche de la position…" : "Afficher ma position";
+  b.setAttribute("aria-label", b.title);
+}
+function flyToMe() {
+  if (!geoLastFix) return;
+  map.flyTo({ center: [geoLastFix.lon, geoLastFix.lat], zoom: Math.max(map.getZoom(), 14), essential: true, duration: 900 });
+  if (window.innerWidth < 900 && typeof setSheet === "function") setSheet("peek");
+}
+function onGeoSuccess(pos) {
+  const c = pos.coords, first = !geoLastFix;
+  geoLastFix = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, t: Date.now() };
+  userPos = { lat: c.latitude, lon: c.longitude, t: geoLastFix.t };
+  drawMyLocation();
+  if (geoState !== "ok") setGeoState("ok");
+  if (geoCenterOnNextFix) { geoCenterOnNextFix = false; flyToMe(); }
+  if (first) toast(`📍 Position trouvée (précision ± ${Math.round(c.accuracy)} m)`);
+  if (pendingPos) { const cb = pendingPos; pendingPos = null; cb(userPos, "gps"); }
+}
+function onGeoError(err) {
+  if (err.code === 1) {            // PERMISSION_DENIED : on arrête le suivi
+    stopTracking(); setGeoState("denied");
+    showGeoHelp("denied");
+  } else if (!geoLastFix) {         // POSITION_UNAVAILABLE ou TIMEOUT sans aucune position : le suivi continue
+    setGeoState("error");
+    toast(err.code === 3 ? "⏳ Le GPS met du temps à répondre… restez à découvert, la recherche continue."
+                         : "📡 Position introuvable pour l'instant : vérifiez que la localisation du téléphone est activée.", 5000);
+  }
+  if (pendingPos) { const cb = pendingPos; pendingPos = null; const c = map.getCenter(); toast("Position GPS indisponible : centre de la carte utilisé."); cb({ lat: c.lat, lon: c.lng }, "map"); }
+}
+function startTracking({ center }) {
+  if (!geoSupported()) { setGeoState("error"); showGeoHelp("unsupported"); return; }
+  if (center) geoCenterOnNextFix = true;
+  if (geoWatchId != null) return;
+  if (!geoLastFix) setGeoState("searching");
+  geoWatchId = navigator.geolocation.watchPosition(onGeoSuccess, onGeoError,
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  if (!geoStaleTimer) geoStaleTimer = setInterval(drawMyLocation, 15000);
+}
+function stopTracking() {
+  if (geoWatchId != null) { navigator.geolocation.clearWatch(geoWatchId); geoWatchId = null; }
+}
+function onLocateButton() {
+  if (geoState === "ok" && geoLastFix) { flyToMe(); return; }   // déjà localisé : simple recentrage
+  if (geoState === "denied") { stopTracking(); }                   // nouvel essai après un refus
+  startTracking({ center: true });
+}
+function showGeoHelp(kind) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(navigator.userAgent);
+  const iosSteps = `<p><b>Sur iPhone :</b></p><ol>
+      <li>Réglages › Confidentialité et sécurité › Service de localisation : <b>activé</b>.</li>
+      <li>Dans la même liste, <b>Safari</b> (ou « Sites web Safari ») : <b>Lorsque l'app est active</b>, et <b>Position exacte</b> activée.</li>
+      <li>Dans Safari, touchez <b>aA</b> (ou l'icône à gauche de l'adresse) › Réglages du site web › Localisation : <b>Autoriser</b>.</li>
+      <li>Revenez ici et touchez à nouveau le bouton 📍.</li></ol>`;
+  const androidSteps = `<p><b>Sur Android (Chrome) :</b></p><ol>
+      <li>Activez la <b>Localisation</b> du téléphone (volet des réglages rapides).</li>
+      <li>Touchez l'icône à gauche de l'adresse › Autorisations › <b>Position</b> : <b>Autoriser</b>.</li>
+      <li>Vérifiez aussi Paramètres › Applis › Chrome › Autorisations › Position : <b>Autoriser seulement si l'appli est en cours d'utilisation</b>, avec « Utiliser la position exacte ».</li>
+      <li>Revenez ici et touchez à nouveau le bouton 📍.</li></ol>`;
+  const steps = ios ? iosSteps : android ? androidSteps : iosSteps + androidSteps;
+  if (kind === "unsupported") {
+    openModal("📍 Position non disponible", `<p class="help">Ce navigateur ne permet pas la localisation sur cette page${window.isSecureContext === false ? " (la page doit être ouverte en <b>https://</b>)" : ""}. Ouvrez le site dans Safari (iPhone) ou Chrome (Android).</p>`);
+    return;
+  }
+  openModal("📍 Localisation refusée", `
+    <p class="help">Le navigateur n'a pas l'autorisation d'utiliser votre position, donc le point bleu ne peut pas s'afficher. Le reste de la carte fonctionne normalement.</p>
+    ${steps}
+    <p class="help">La position est utilisée seulement sur votre téléphone, pour afficher le point bleu : elle n'est envoyée nulle part.</p>`);
+}
+// au retour dans l'appli (iPhone : le suivi est suspendu en arrière-plan), on relance proprement le suivi
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || geoWatchId == null) return;
+  stopTracking(); startTracking({ center: false });
+});
+// à l'ouverture : si la position a déjà été autorisée, le point bleu s'affiche tout seul (sans recentrer la carte)
+async function autoStartTrackingIfAllowed() {
+  try {
+    if (!geoSupported() || !navigator.permissions || !navigator.permissions.query) return;
+    const st = await navigator.permissions.query({ name: "geolocation" });
+    if (st.state === "granted") startTracking({ center: false });
+    st.onchange = () => { if (st.state === "granted" && geoWatchId == null && geoState !== "off") startTracking({ center: false }); };
+  } catch (e) { /* API non prise en charge : le suivi démarrera au premier appui sur 📍 */ }
+}
 
 /* ---------- Ajouter / modifier un lieu ---------- */
 function enterAddMode() {
@@ -1176,6 +1302,8 @@ function addLayers() {
     },
   });
 
+  addMyLocationLayers();
+
   // interactions
   map.on("click", "clusters", (e) => {
     const f = map.queryRenderedFeatures(e.point, { layers: ["clusters"] })[0];
@@ -1289,19 +1417,6 @@ async function init() {
     center: [-6.6, 31.6], zoom: 5.4, attributionControl: true, hash: false,
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-  geoCtrl = new maplibregl.GeolocateControl({
-    positionOptions: { enableHighAccuracy: true }, trackUserLocation: true,
-    showUserLocation: true, showAccuracyCircle: true,
-  });
-  map.addControl(geoCtrl, "top-right");
-  geoCtrl.on("geolocate", (e) => {
-    userPos = { lat: e.coords.latitude, lon: e.coords.longitude };
-    if (pendingPos) { const cb = pendingPos; pendingPos = null; cb(userPos, "gps"); }
-  });
-  geoCtrl.on("error", () => {
-    if (pendingPos) { const cb = pendingPos; pendingPos = null; const c = map.getCenter(); toast("Position GPS indisponible : centre de la carte utilisé."); cb({ lat: c.lat, lon: c.lng }, "map"); }
-    else toast("Position indisponible (autorisation refusée ou GPS coupé).");
-  });
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-left");
 
   let ready = false;
@@ -1316,6 +1431,7 @@ async function init() {
     refresh();
     fitToDay("all");
     fetchRealRoutes(); // arrière-plan : récupère les vraies routes et les met en cache
+    autoStartTrackingIfAllowed();
     if (!prefs.seen) { toast("Bienvenue ! Choisissez une journée en haut, ou explorez la carte.", 4200); prefs.seen = true; LS.set(KEY_PREFS, prefs); }
   }
   map.on("load", onReady);

@@ -55,7 +55,9 @@
 <!-- ======================= CARTE ======================= -->
 <main id="mapWrap">
   <div id="map"></div>
-  <button id="btnLocate" class="map-fab" title="Ma position">📍</button>
+  <button id="btnLocate" class="map-fab locate-fab" title="Afficher ma position" aria-label="Afficher ma position">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
   <div id="addHint" class="add-hint" hidden>➕ Touchez la carte à l'endroit du nouveau lieu — <button id="cancelAdd" class="link">annuler</button></div>
   <button id="btnBigMap" class="map-fab" title="Agrandir la carte">⤢</button>
 </main>
