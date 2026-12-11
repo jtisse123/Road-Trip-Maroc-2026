@@ -1,11 +1,11 @@
 /* Road Trip Maroc — Service Worker (cache PWA + tuiles hors ligne) */
-const APP_CACHE = "rtm-app-v19";
-const TILE_CACHE = "rtm-tiles-v19";
-const TILE_MAX = 6000; // nb max de tuiles conservées (permet le téléchargement hors-ligne de la zone)
+const APP_CACHE = "rtm-app-v20";
+const TILE_CACHE = "rtm-tiles-v20";
+const TILE_MAX = 15000; // nb max de tuiles conservées (permet le téléchargement hors-ligne de la zone)
 
 const APP_ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest",
-  "./vendor/maplibre-gl.js", "./vendor/maplibre-gl.css",
+  "./nav.js", "./vendor/maplibre-gl.js", "./vendor/maplibre-gl.css",
   "./data/roadtrip.json", "./data/roadtrip.js",
   "./assets/icons/icon-192.png", "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png", "./assets/icons/apple-touch-icon.png",
@@ -27,7 +27,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.filter(k => k !== APP_CACHE && k !== TILE_CACHE).map(k => caches.delete(k))
+      keys.filter(k => k !== APP_CACHE && k !== TILE_CACHE && k !== "rtm-nav").map(k => caches.delete(k))   // rtm-nav : données GPS hors-ligne
     )).then(() => self.clients.claim())
   );
 });
@@ -68,7 +68,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith((async () => {
       try {
         const res = await fetch(req);
-        if (res && res.ok && res.type === "basic") {
+        if (res && res.ok && res.type === "basic" && !url.pathname.includes("nav-graph")) {
           const c = await caches.open(APP_CACHE); c.put(req, res.clone());
         }
         return res;

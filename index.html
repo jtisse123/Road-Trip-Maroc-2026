@@ -60,6 +60,18 @@
   </button>
   <div id="addHint" class="add-hint" hidden>➕ Touchez la carte à l'endroit du nouveau lieu — <button id="cancelAdd" class="link">annuler</button></div>
   <button id="btnBigMap" class="map-fab" title="Agrandir la carte">⤢</button>
+  <!-- Guidage GPS -->
+  <div id="navBanner" class="nav-banner" hidden>
+    <div class="nb-arrow" id="nbArrow"></div>
+    <div class="nb-main"><div class="nb-dist" id="nbDist"></div><div class="nb-text" id="nbText"></div><div class="nb-then" id="nbThen"></div></div>
+  </div>
+  <button id="nvRecenter" class="nav-recenter" hidden>⌖ Recentrer</button>
+  <div id="navBar" class="nav-bar" hidden>
+    <div class="nv-info"><b id="nvRemain"></b><span id="nvEta"></span></div>
+    <button id="nvVoice" class="nv-btn" title="Voix">🔊</button>
+    <button id="nvOverview" class="nv-btn" title="Vue d'ensemble">🗺️</button>
+    <button id="nvStop" class="nv-btn nv-stop" title="Arrêter le guidage">✕</button>
+  </div>
 </main>
 
 <!-- ======================= PANNEAU (bottom sheet / sidebar) ======================= -->
@@ -125,6 +137,7 @@
 
 <!-- MapLibre (embarqué, fonctionne hors ligne) -->
 <script src="vendor/maplibre-gl.js"></script>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -15,7 +15,17 @@ RAPPELS :
   etape/nuit pour la selection). "Voir le repere" ouvre la fiche Google
   exacte ; "Sources :" liste tous les liens.
 - Filtre "⭐ Selection (lieux cles par nuit)" dans Filtres.
-- Mise a jour automatique (cache v19).
+- Mise a jour automatique (cache v20).
 
 METTRE EN LIGNE (GitHub) : Add file > Upload files > deposez TOUT le
 contenu du dossier > Commit. Puis Ctrl+Maj+R.
+
+GPS HORS-LIGNE ("Y aller") :
+- Bouton "🚗 Y aller (GPS)" sur chaque fiche, "Y aller" dans les bulles,
+  et appui long (ou clic droit) n'importe ou sur la carte.
+- Avant de partir, en Wi-Fi : ⚙️ > "Tout telecharger" (carte + donnees GPS).
+- Donnees routieres : data/nav-graph.bin.gz, construites automatiquement par
+  GitHub Actions (onglet Actions > "Donnees GPS hors-ligne") a partir
+  d'OpenStreetMap, dans une bande d'environ 15 km autour des trajets.
+- Moteur : nav.js (calcul d'itineraire, instructions, suivi).
+

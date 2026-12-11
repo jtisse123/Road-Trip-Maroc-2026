@@ -297,3 +297,37 @@ body.map-full #panel{display:none}
 @keyframes locPulse{0%,100%{opacity:1}50%{opacity:.35}}
 /* Bouton « Ma position » sous les boutons de zoom (en bas, il passait sous le volet sur téléphone) */
 #btnLocate{top:96px; right:10px; bottom:auto; width:44px; height:44px}
+
+/* ===== Guidage GPS ===== */
+.mp-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.mp-link.mp-go{background:#2F80ED; color:#fff; border-color:#2F80ED}
+.prep-list{margin:4px 0 6px 18px; padding:0}
+.prep-help{margin-top:10px; background:var(--sand); border-radius:10px; padding:8px 10px}
+.prep-help summary{cursor:pointer}
+.prep-help ol{margin:8px 0 6px 18px; padding:0}
+.nav-banner{position:absolute; top:8px; left:8px; right:8px; z-index:8; display:flex; gap:12px; align-items:center;
+  background:#0B6E4F; color:#fff; border-radius:16px; padding:10px 14px; box-shadow:var(--sh-lg)}
+.nb-arrow{flex:0 0 52px; display:flex; align-items:center; justify-content:center; min-height:48px}
+.nb-arrow svg{transition:transform .2s}
+.nb-flag{font-size:34px}
+.nb-round{font-size:36px; line-height:1; position:relative}
+.nb-round small{position:absolute; right:-8px; bottom:-2px; font-size:15px; font-weight:700; background:#fff; color:#0B6E4F; border-radius:9px; padding:0 5px}
+.nb-main{min-width:0}
+.nb-dist{font-size:26px; font-weight:750; line-height:1.1}
+.nb-text{font-size:16px; font-weight:600; line-height:1.25}
+.nb-then{font-size:13px; opacity:.85; margin-top:2px}
+.nav-bar{position:absolute; left:8px; right:8px; bottom:calc(8px + var(--safe-b)); z-index:8; display:flex; gap:8px; align-items:center;
+  background:#fff; border-radius:16px; padding:8px 10px; box-shadow:var(--sh-lg); border:1px solid var(--line)}
+.nv-info{flex:1; min-width:0; display:flex; flex-direction:column}
+.nv-info b{font-size:18px; color:#0B6E4F}
+.nv-info span{font-size:12.5px; color:var(--muted)}
+.nv-btn{width:44px; height:44px; border-radius:12px; border:1px solid var(--line-2); background:#fff; font-size:19px}
+.nv-btn.nv-stop{background:#FBE7DE; border-color:#F3C7B6; color:var(--alert); font-weight:700}
+.nav-recenter{position:absolute; left:50%; transform:translateX(-50%); bottom:calc(76px + var(--safe-b)); z-index:8; border:none;
+  background:#2F80ED; color:#fff; font-weight:650; padding:10px 18px; border-radius:22px; box-shadow:var(--sh-lg)}
+body.nav-on #btnBigMap, body.nav-on .map-legend, body.nav-on #addHint{display:none}
+body.nav-on #btnLocate{top:auto; bottom:calc(80px + var(--safe-b))}
+@media (max-width: 899px){
+  body.nav-on #panel{display:none}
+  body.nav-on #dayNav, body.nav-on #toolbar{display:none}
+}

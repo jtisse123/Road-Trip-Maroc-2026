@@ -518,13 +518,15 @@ function openCard(id, fromList) {
          <button data-st="skip" class="${st === "skip" ? "on" : ""}">❌ Non</button>
        </div>
        <div class="card-actions">
-         <a class="btn primary" href="${nav}" target="_blank" rel="noopener">🧭 Naviguer avec Google Maps</a>
+         ${p.lat != null ? `<button class="btn primary" id="goNav">🚗 Y aller (GPS)</button>` : ""}
+         <a class="btn" href="${nav}" target="_blank" rel="noopener">🧭 Ouvrir dans Google Maps</a>
          <a class="btn" href="${gmaps}" target="_blank" rel="noopener">🗺️ Voir le repère</a>
          ${userEditable ? `<button class="btn small" id="editPlace">✏️ Modifier</button><button class="btn small" id="delPlace">🗑️ Supprimer</button>` : ""}
        </div>
        ${srcHtml ? `<div class="card-sources"><span class="cs-label">Sources :</span>${srcHtml}</div>` : ""}
      </div>`;
   $$("#cardBody .status-row button").forEach(b => b.addEventListener("click", () => setStatus(id, b.dataset.st)));
+  const gb = $("#goNav"); if (gb) gb.addEventListener("click", () => { closeCard(); goTo({ lat: p.lat, lon: p.lon, name: p.name }); });
   if (userEditable) {
     $("#editPlace").addEventListener("click", () => openAddForm(p));
     $("#delPlace").addEventListener("click", () => deletePlace(id));
@@ -925,10 +927,13 @@ function onGeoSuccess(pos) {
   if (geoCenterOnNextFix) { geoCenterOnNextFix = false; flyToMe(); }
   if (first) toast(`📍 Position trouvée (précision ± ${Math.round(c.accuracy)} m)`);
   if (pendingPos) { const cb = pendingPos; pendingPos = null; cb(userPos, "gps"); }
+  geoWaiters.splice(0).forEach(w => w.resolve(geoLastFix));
+  if (navState) navOnFix(pos.coords);
 }
 function onGeoError(err) {
   if (err.code === 1) {            // PERMISSION_DENIED : on arrête le suivi
     stopTracking(); setGeoState("denied");
+    geoWaiters.splice(0).forEach(w => w.reject(Object.assign(new Error("denied"), { code: 1 })));
     showGeoHelp("denied");
   } else if (!geoLastFix) {         // POSITION_UNAVAILABLE ou TIMEOUT sans aucune position : le suivi continue
     setGeoState("error");
@@ -982,6 +987,363 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || geoWatchId == null) return;
   stopTracking(); startTracking({ center: false });
 });
+
+/* =====================================================================
+   GPS : itinéraire « Y aller » et guidage, hors-ligne (moteur nav.js)
+   ===================================================================== */
+const NAV_URL = "data/nav-graph.bin.gz", NAV_META_URL = "data/nav-graph.json", NAV_CACHE = "rtm-nav";
+let navState = null;               // guidage en cours
+let navGraphPromise = null;        // graphe chargé (une seule fois)
+const geoWaiters = [];             // attentes d'une position GPS
+let wakeLock = null;
+
+function fmtDist(m) {
+  if (m < 100) return `${Math.max(5, Math.round(m / 5) * 5)} m`;
+  if (m < 1000) return `${Math.round(m / 10) * 10} m`;
+  if (m < 10000) return `${(m / 1000).toFixed(1).replace(".", ",")} km`;
+  return `${Math.round(m / 1000)} km`;
+}
+function fmtDur(s) {
+  const mn = Math.round(s / 60);
+  if (mn < 60) return `${Math.max(1, mn)} min`;
+  return `${Math.floor(mn / 60)} h ${String(mn % 60).padStart(2, "0")}`;
+}
+function sayDur(s) {
+  const mn = Math.max(1, Math.round(s / 60)), h = Math.floor(mn / 60), r = mn % 60;
+  if (!h) return `${mn} minutes`;
+  return `${h} heure${h > 1 ? "s" : ""}${r ? " " + r : ""}`;
+}
+function sayDist(m) {
+  if (m >= 950) { const km = Math.round(m / 500) / 2; return `${String(km).replace(".", ",")} kilomètre${km >= 2 ? "s" : ""}`; }
+  return `${Math.round(m / 50) * 50 || 50} mètres`;
+}
+
+/* ---------- données hors-ligne ---------- */
+async function navCachedResponse() {
+  try { const c = await caches.open(NAV_CACHE); return await c.match(NAV_URL); } catch (e) { return null; }
+}
+function getGraph() {
+  if (!navGraphPromise) navGraphPromise = (async () => {
+    const res = await navCachedResponse();
+    if (!res) return null;
+    let buf = await res.arrayBuffer();
+    const head = new Uint8Array(buf, 0, 2);
+    if (head[0] === 0x1f && head[1] === 0x8b) {
+      if (typeof DecompressionStream === "undefined") throw new Error("Ce navigateur est trop ancien pour le GPS hors-ligne (iOS 16.4 ou Android récent nécessaire).");
+      buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    }
+    return RTMNav.parseGraph(buf);
+  })().catch(e => { navGraphPromise = null; throw e; });
+  return navGraphPromise;
+}
+async function downloadNavData(statusEl) {
+  const set = (h) => { if (statusEl) statusEl.innerHTML = h; };
+  set("Téléchargement des données GPS…");
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+  let meta = null;
+  try { meta = await (await fetch(NAV_META_URL, { cache: "reload" })).json(); } catch (e) {}
+  const res = await fetch(NAV_URL, { cache: "reload" });
+  if (!res.ok) throw new Error("téléchargement impossible (" + res.status + ")");
+  const total = +(res.headers.get("content-length") || (meta && meta.gzBytes) || 0);
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  while (true) {
+    const { done, value } = await reader.read(); if (done) break;
+    chunks.push(value); got += value.length;
+    if (total) set(`Téléchargement des données GPS… <b>${Math.round(got / total * 100)} %</b>`);
+  }
+  const blob = new Blob(chunks, { type: "application/octet-stream" });
+  const c = await caches.open(NAV_CACHE);
+  await c.put(NAV_URL, new Response(blob, { headers: { "Content-Type": "application/octet-stream" } }));
+  navGraphPromise = null;
+  const g = await getGraph();                         // vérifie que le fichier est lisible
+  prefs.navData = { built: meta && meta.built, bytes: blob.size, at: new Date().toISOString(), nodes: g.N };
+  LS.set(KEY_PREFS, prefs);
+  set(`✅ <b>Données GPS prêtes</b> (${(blob.size / 1048576).toFixed(1).replace(".", ",")} Mo, routes OpenStreetMap${meta && meta.built ? " du " + new Date(meta.built).toLocaleDateString("fr-FR") : ""}).`);
+}
+// carte détaillée (zooms 13–14) le long des tracés et autour des lieux
+function corridorTileList() {
+  const lon2x = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+  const lat2y = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+  const set = new Set();
+  const addAround = (lon, lat, z, ring) => { const x = lon2x(lon, z), y = lat2y(lat, z); for (let dx = -ring; dx <= ring; dx++) for (let dy = -ring; dy <= ring; dy++) set.add(`${z}/${y + dy}/${x + dx}`); };
+  DATA.routes.features.forEach(f => {
+    const c = f.geometry.coordinates;
+    for (let i = 0; i < c.length; i++) {
+      const [lo, la] = c[i]; addAround(lo, la, 13, 1); addAround(lo, la, 14, 1);
+      if (i > 0) {   // points intermédiaires sur les longs segments
+        const [lo0, la0] = c[i - 1], d = RTMNav.hav(la0, lo0, la, lo), n = Math.floor(d / 800);
+        for (let k = 1; k < n; k++) { const t = k / n; addAround(lo0 + (lo - lo0) * t, la0 + (la - la0) * t, 14, 1); addAround(lo0 + (lo - lo0) * t, la0 + (la - la0) * t, 13, 1); }
+      }
+    }
+  });
+  PLACES.forEach(p => { if (p.lat != null && !p.hidden) { addAround(p.lon, p.lat, 13, 1); addAround(p.lon, p.lat, 14, 1); } });
+  return [...set].map(k => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${k}`);
+}
+async function downloadTileList(urls, statusEl, label) {
+  const total = urls.length; let done = 0, ok = 0, idx = 0;
+  const upd = () => { if (statusEl) statusEl.innerHTML = `${label}… <b>${done} / ${total}</b> tuiles`; };
+  upd();
+  async function worker() {
+    while (idx < urls.length) {
+      const u = urls[idx++];
+      try { await fetch(u, { mode: "no-cors" }); ok++; } catch (e) {}
+      done++; if (done % 25 === 0) upd();
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker));
+  return ok;
+}
+
+/* ---------- position de départ ---------- */
+function waitForFix(timeoutMs = 20000) {
+  if (geoLastFix && Date.now() - geoLastFix.t < 30000) return Promise.resolve(geoLastFix);
+  return new Promise((resolve, reject) => {
+    const w = { resolve, reject }; geoWaiters.push(w);
+    startTracking({ center: false });
+    // téléphone immobile : le suivi peut rester muet, on demande donc une position explicitement
+    try { navigator.geolocation.getCurrentPosition(onGeoSuccess, () => {}, { enableHighAccuracy: true, maximumAge: 15000, timeout: timeoutMs }); } catch (e) {}
+    setTimeout(() => {
+      const i = geoWaiters.indexOf(w); if (i < 0) return;
+      geoWaiters.splice(i, 1);
+      if (geoLastFix && Date.now() - geoLastFix.t < 300000) resolve(geoLastFix);   // dernière position connue (< 5 min)
+      else reject(Object.assign(new Error("timeout"), { code: 3 }));
+    }, timeoutMs);
+  });
+}
+
+/* ---------- calcul ---------- */
+async function computeRoute(from, to) {
+  let g = null, offlineErr = null;
+  try { g = await getGraph(); } catch (e) { offlineErr = e; }
+  if (g) {
+    try { return RTMNav.route(g, from, to); } catch (e) { offlineErr = e; }
+  }
+  if (navigator.onLine) {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+    try { return await RTMNav.osrmRoute(from, to, ctl.signal); }
+    catch (e) { if (!offlineErr) offlineErr = e; }
+    finally { clearTimeout(tm); }
+  }
+  if (!g && !offlineErr) throw new Error("Pas de réseau et les données GPS hors-ligne ne sont pas téléchargées. Avant de partir : ⚙️ › « Préparer le voyage hors-ligne ».");
+  throw offlineErr || new Error("Itinéraire impossible à calculer.");
+}
+
+async function goTo(dest) {
+  if (navState) stopNav(true);
+  primeSpeech();
+  toast("📍 Recherche de votre position…", 25000);
+  let fix;
+  try { fix = await waitForFix(); }
+  catch (e) {
+    if (e.code === 1) { toast("Localisation refusée", 1500); showGeoHelp("denied"); }
+    else toast("📡 Position GPS introuvable pour l'instant. Réessayez à découvert, localisation du téléphone activée.", 5000);
+    return;
+  }
+  toast("🧭 Calcul de l'itinéraire…", 20000);
+  let rt;
+  try { rt = await computeRoute({ lat: fix.lat, lon: fix.lon }, dest); }
+  catch (e) {
+    toast("", 1);
+    openModal("🚗 Itinéraire impossible", `<p class="help">${esc(e.message)}</p>
+      <p class="help">Vous pouvez aussi ouvrir la destination dans une appli GPS :</p>
+      <div class="card-actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lon}&travelmode=driving">🧭 Google Maps</a></div>`);
+    return;
+  }
+  startNav(dest, rt);
+}
+
+/* ---------- guidage ---------- */
+function addNavLayers() {
+  if (map.getSource("nav-route")) return;
+  map.addSource("nav-route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addSource("nav-dest", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  const before = map.getLayer("clusters-halo") ? "clusters-halo" : undefined;
+  map.addLayer({ id: "nav-route-casing", type: "line", source: "nav-route", layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#0B4FA8", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 6, 14, 12, 17, 18] } }, before);
+  map.addLayer({ id: "nav-route-line", type: "line", source: "nav-route", layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#2F80ED", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 3.5, 14, 8, 17, 13] } }, before);
+  map.addLayer({ id: "nav-dest", type: "circle", source: "nav-dest",
+    paint: { "circle-radius": 9, "circle-color": "#E23E57", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
+}
+function drawNavRoute(rt, dest) {
+  map.getSource("nav-route").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: rt.coords } });
+  map.getSource("nav-dest").setData({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [dest.lon, dest.lat] } });
+}
+function clearNavRoute() {
+  const e = { type: "FeatureCollection", features: [] };
+  if (map.getSource("nav-route")) { map.getSource("nav-route").setData(e); map.getSource("nav-dest").setData(e); }
+}
+const ARROW_ANGLE = { "straight": 0, "slight right": 45, "right": 90, "sharp right": 135, "uturn": 180, "sharp left": -135, "left": -90, "slight left": -45 };
+function arrowHtml(m) {
+  if (!m) return "";
+  if (m.type === "arrive") return `<span class="nb-flag">🏁</span>`;
+  if (m.type === "roundabout") return `<span class="nb-round">⟳<small>${m.exit || ""}</small></span>`;
+  const ang = m.type === "depart" || m.type === "continue" ? 0 : (ARROW_ANGLE[m.modifier] || 0);
+  return `<svg viewBox="0 0 24 24" width="44" height="44" style="transform:rotate(${ang}deg)"><path d="M12 3l7 8h-4.5v10h-5V11H5z" fill="#fff"/></svg>`;
+}
+function startNav(dest, rt) {
+  navState = { dest, rt, hint: 0, follow: true, offCount: 0, lastReroute: Date.now(), spoken: new Set(), arrived: false, lastFix: null };
+  closeCard(); closeModal(); if (popup) popup.remove();
+  document.body.classList.add("nav-on");
+  $("#navBanner").hidden = false; $("#navBar").hidden = false; $("#nvRecenter").hidden = true;
+  setTimeout(() => map.resize(), 50);
+  drawNavRoute(rt, dest);
+  if (!navigator.onLine && map.getMaxZoom() > 14) { navState.prevMaxZoom = map.getMaxZoom(); map.setMaxZoom(14); }
+  keepScreenOn();
+  const src = rt.source === "offline" ? "hors-ligne" : "en ligne";
+  toast(`🚗 ${fmtDist(rt.distance)} · ${fmtDur(rt.duration)} (calcul ${src})${rt.endGap > 60 ? ` — fin à ${fmtDist(rt.endGap)} de la destination, hors route` : ""}`, 4500);
+  say(`Itinéraire calculé : ${sayDist(rt.distance)}, environ ${sayDur(rt.duration)}. ${rt.maneuvers[0] ? rt.maneuvers[0].text : ""}`);
+  if (geoLastFix) navOnFix({ latitude: geoLastFix.lat, longitude: geoLastFix.lon, accuracy: geoLastFix.acc, speed: null, heading: null });
+}
+function stopNav(silent) {
+  if (!navState) return;
+  if (navState.prevMaxZoom) map.setMaxZoom(navState.prevMaxZoom);
+  navState = null;
+  clearNavRoute();
+  document.body.classList.remove("nav-on");
+  $("#navBanner").hidden = true; $("#navBar").hidden = true; $("#nvRecenter").hidden = true;
+  setTimeout(() => map.resize(), 50);
+  releaseScreen();
+  try { speechSynthesis.cancel(); } catch (e) {}
+  map.easeTo({ bearing: 0, pitch: 0, duration: 600 });
+  if (!silent) toast("Guidage arrêté");
+}
+async function reroute(c) {
+  const st = navState; if (!st) return;
+  st.lastReroute = Date.now(); st.offCount = 0;
+  toast("🔄 Nouveau calcul de l'itinéraire…", 3000);
+  try {
+    const rt = await computeRoute({ lat: c.latitude, lon: c.longitude }, st.dest);
+    if (navState !== st) return;
+    st.rt = rt; st.hint = 0; st.spoken = new Set();
+    drawNavRoute(rt, st.dest);
+    say("Nouvel itinéraire. " + (rt.maneuvers[0] ? rt.maneuvers[0].text : ""));
+  } catch (e) { toast("Nouveau calcul impossible : " + e.message, 4000); }
+}
+function navOnFix(c) {
+  const st = navState; if (!st) return;
+  const rt = st.rt, lat = c.latitude, lon = c.longitude, acc = c.accuracy || 30;
+  const pr = RTMNav.progress(rt, lat, lon, st.hint);
+  st.hint = pr.idx;
+  // sortie d'itinéraire → nouveau calcul (après 3 positions de suite hors du tracé)
+  // au départ, la position peut être à l'écart de la route (cour, parking, médina) : on en tient compte
+  const thr = Math.max(45, Math.min(acc, 120) * 1.3, pr.along < 200 ? (rt.startGap || 0) + 35 : 0);
+  st.offCount = pr.off > thr ? st.offCount + 1 : 0;
+  if (!st.arrived && st.offCount >= 3 && Date.now() - st.lastReroute > 12000) {
+    document.body.dataset.reroutes = String(+(document.body.dataset.reroutes || 0) + 1);
+    reroute(c);
+  }
+  // arrivée
+  const destDist = RTMNav.hav(lat, lon, st.dest.lat, st.dest.lon);
+  if (!st.arrived && (pr.remaining < 30 || destDist < 35)) {
+    st.arrived = true;
+    say("Vous êtes arrivé à destination.");
+    toast(`🏁 Arrivé${rt.endGap > 60 ? ` — la destination est encore à ${fmtDist(rt.endGap)} hors route` : ""}`, 5000);
+  }
+  // affichage
+  const m = st.arrived ? rt.maneuvers[rt.maneuvers.length - 1] : rt.maneuvers[pr.next];
+  const after = rt.maneuvers[pr.next + 1];
+  $("#nbArrow").innerHTML = arrowHtml(m);
+  $("#nbDist").textContent = st.arrived ? "" : fmtDist(pr.distToNext);
+  const farArrive = m && m.type === "arrive" && pr.distToNext > 300;
+  $("#nbText").textContent = st.arrived ? (rt.endGap > 60 ? `Fin de la route — destination à ${fmtDist(rt.endGap)}` : "Vous êtes arrivé")
+    : farArrive ? `jusqu'à ${st.dest.name || "la destination"}` : (m ? m.text : "");
+  if (farArrive) $("#nbArrow").innerHTML = arrowHtml({ type: "continue" });
+  $("#nbThen").textContent = st.offCount >= 2 ? "Hors itinéraire… nouveau calcul si vous continuez" : (!st.arrived && after && after.along - m.along < 400 ? "Puis : " + after.text : "");
+  $("#nvRemain").textContent = `${fmtDist(pr.remaining)} · ${fmtDur(pr.remainingT)}`;
+  const eta = new Date(Date.now() + pr.remainingT * 1000);
+  $("#nvEta").textContent = `arrivée ${String(eta.getHours()).padStart(2, "0")}:${String(eta.getMinutes()).padStart(2, "0")}${rt.source === "online" ? " · en ligne" : ""}`;
+  // voix : 1 km (routes rapides), 300 m, 60 m
+  if (!st.arrived && m && m.type !== "depart") {
+    const d = pr.distToNext, levels = [[1000, 1600], [300, 450], [60, 0]];
+    for (const [lvl, minBefore] of levels) {
+      const key = pr.next + ":" + lvl;
+      if (d <= lvl && d > lvl * 0.35 && !st.spoken.has(key) && (minBefore === 0 || (m.along - (rt.maneuvers[pr.next - 1] || { along: 0 }).along) > minBefore)) {
+        st.spoken.add(key);
+        if (m.type === "arrive") say(lvl === 60 ? "Vous arrivez à destination." : `Dans ${sayDist(d)}, vous arrivez à destination.`);
+        else say(lvl === 60 ? m.text : `Dans ${sayDist(d)}, ${m.text.charAt(0).toLowerCase() + m.text.slice(1)}`);
+        break;
+      }
+    }
+  }
+  // caméra : suit la voiture (cap de la route), sauf si l'utilisateur regarde ailleurs
+  if (st.follow) {
+    const onRoute = pr.off < 30;
+    const center = onRoute ? [pr.snapped.lon, pr.snapped.lat] : [lon, lat];
+    const moving = c.speed == null || c.speed > 1.5;
+    let brg = map.getBearing();
+    if (moving) brg = onRoute ? pr.heading : (c.heading != null && !isNaN(c.heading) ? c.heading : brg);
+    const z = navigator.onLine ? (c.speed > 20 ? 14 : 15.5) : 14;
+    map.easeTo({ center, bearing: brg, zoom: z, pitch: 0, duration: 900, offset: [0, Math.round(map.getContainer().clientHeight * 0.18)] });
+  }
+}
+function bindNavUi() {
+  $("#nvStop").addEventListener("click", () => stopNav());
+  $("#nvRecenter").addEventListener("click", () => {
+    if (!navState) return; navState.follow = true; $("#nvRecenter").hidden = true;
+    if (geoLastFix) navOnFix({ latitude: geoLastFix.lat, longitude: geoLastFix.lon, accuracy: geoLastFix.acc, speed: null, heading: null });
+  });
+  $("#nvOverview").addEventListener("click", () => {
+    if (!navState) return; navState.follow = false; $("#nvRecenter").hidden = false;
+    const c = navState.rt.coords.concat(geoLastFix ? [[geoLastFix.lon, geoLastFix.lat]] : []);
+    const b = c.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(c[0], c[0]));
+    map.fitBounds(b, { padding: { top: 140, bottom: 110, left: 40, right: 40 }, bearing: 0, duration: 800 });
+  });
+  const vb = $("#nvVoice");
+  const paintVoice = () => { vb.textContent = prefs.navVoice === false ? "🔇" : "🔊"; vb.title = prefs.navVoice === false ? "Voix coupée" : "Voix activée"; };
+  paintVoice();
+  vb.addEventListener("click", () => { prefs.navVoice = prefs.navVoice === false; LS.set(KEY_PREFS, prefs); paintVoice(); if (prefs.navVoice === false) { try { speechSynthesis.cancel(); } catch (e) {} } else say("Voix activée"); });
+  // l'utilisateur déplace la carte : on arrête de suivre (bouton Recentrer)
+  const userMove = (e) => { if (navState && e.originalEvent && navState.follow) { navState.follow = false; $("#nvRecenter").hidden = false; } };
+  map.on("dragstart", userMove); map.on("rotatestart", userMove); map.on("pitchstart", userMove);
+  map.on("wheel", userMove); map.on("touchstart", (e) => { if (e.originalEvent && e.originalEvent.touches && e.originalEvent.touches.length > 1) userMove(e); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && navState) keepScreenOn(); });
+}
+// appui long (ou clic droit) sur la carte : « Y aller ici »
+function bindLongPress() {
+  let timer = null, start = null;
+  const show = (lngLat) => {
+    if (addMode) return;
+    if (popup) popup.remove();
+    popup = new maplibregl.Popup({ closeButton: true }).setLngLat(lngLat)
+      .setHTML(`<div class="mp-title">📍 Point choisi</div><div class="mp-sub">${lngLat.lat.toFixed(5)}, ${lngLat.lng.toFixed(5)}</div>
+        <button class="mp-link mp-go" onclick="window.__goToPoint(${lngLat.lat}, ${lngLat.lng})">🚗 Y aller</button>`).addTo(map);
+  };
+  map.on("contextmenu", (e) => show(e.lngLat));
+  map.on("touchstart", (e) => {
+    if (!e.originalEvent || e.originalEvent.touches.length !== 1) { clearTimeout(timer); return; }
+    start = e.point; const ll = e.lngLat;
+    clearTimeout(timer); timer = setTimeout(() => show(ll), 650);
+  });
+  map.on("touchmove", (e) => { if (start && (Math.abs(e.point.x - start.x) > 10 || Math.abs(e.point.y - start.y) > 10)) clearTimeout(timer); });
+  map.on("touchend", () => clearTimeout(timer));
+  map.on("movestart", () => clearTimeout(timer));
+}
+
+/* ---------- voix et écran ---------- */
+let speechPrimed = false;
+function primeSpeech() {   // iPhone : la synthèse vocale doit être « débloquée » par un appui
+  if (speechPrimed || !window.speechSynthesis) return;
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); speechPrimed = true; } catch (e) {}
+}
+function say(text) {
+  if (prefs.navVoice === false || !window.speechSynthesis || !text) return;
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+async function keepScreenOn() {
+  try {
+    if ("wakeLock" in navigator) { if (!wakeLock || wakeLock.released) wakeLock = await navigator.wakeLock.request("screen"); return; }
+  } catch (e) {}
+  if (!prefs.wakeTip) { prefs.wakeTip = true; LS.set(KEY_PREFS, prefs); toast("💡 Pensez à empêcher la mise en veille de l'écran pendant la conduite.", 5000); }
+}
+function releaseScreen() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
 // à l'ouverture : si la position a déjà été autorisée, le point bleu s'affiche tout seul (sans recentrer la carte)
 async function autoStartTrackingIfAllowed() {
   try {
@@ -1112,9 +1474,25 @@ function openManage() {
       <label class="btn" style="cursor:pointer">📥 Importer un fichier<input type="file" id="importFile" accept="application/json,.json" hidden></label>
     </div>
     <div class="hr"></div>
-    <p class="help"><b>📶 Carte hors-ligne</b> — l'application, les journées, les lieux, les fiches, les favoris et les tracés fonctionnent déjà sans réseau. Téléchargez ci-dessous le <b>fond de carte de la zone du voyage</b> (fond « 🗺️ Plan ») pour l'afficher aussi sans réseau — très utile dans le désert et la montagne. À faire de préférence en Wi-Fi.</p>
-    <div class="card-actions"><button class="btn primary" id="dlOffline">⬇️ Télécharger la carte de la zone</button></div>
+    <p class="help"><b>📶 Préparer le voyage hors-ligne</b> — à faire avant de partir, <b>en Wi-Fi</b> (environ 100 Mo). L'application, les lieux et les tracés fonctionnent déjà sans réseau ; ce bouton ajoute :</p>
+    <ul class="help prep-list">
+      <li>🗺️ le fond de carte de toute la zone (fond « Plan ») ;</li>
+      <li>🔎 la carte détaillée le long des trajets et autour des lieux, pour le guidage ;</li>
+      <li>🚗 les données GPS (${prefs.navData ? `<b>déjà téléchargées</b> le ${new Date(prefs.navData.at).toLocaleDateString("fr-FR")}` : "environ 5 Mo"}) pour calculer les itinéraires sans réseau.</li>
+    </ul>
+    <div class="card-actions"><button class="btn primary" id="dlOffline">⬇️ Tout télécharger</button></div>
     <div id="offlineStatus" class="help" style="margin-top:8px"></div>
+    <details class="help prep-help"><summary><b>🚗 Tester le GPS en mode avion</b></summary>
+      <ol>
+        <li>Après « Tout télécharger », fermez complètement l'appli puis rouvrez-la (en Wi-Fi), pour qu'elle soit bien en mémoire.</li>
+        <li>Activez le <b>mode avion</b>, puis réactivez seulement la <b>localisation</b> (le GPS fonctionne en mode avion ; sur iPhone, laissez « Service de localisation » activé).</li>
+        <li>Rouvrez le site : la carte, les lieux et le point bleu doivent s'afficher.</li>
+        <li>Touchez un lieu proche › <b>🚗 Y aller</b> : le message doit indiquer « calcul hors-ligne ». Faites quelques centaines de mètres à pied ou en voiture : la distance doit diminuer et le bandeau changer.</li>
+        <li>Essayez aussi une destination lointaine (l'hôtel du lendemain) pour vérifier le calcul long.</li>
+      </ol>
+      <p>Si « calcul en ligne » apparaît alors que vous êtes en mode avion, ou si l'itinéraire est refusé, relancez « Tout télécharger » en Wi-Fi.</p>
+    </details>
+    <p class="help" style="margin-top:8px">Sur iPhone, ajoutez le site à l'écran d'accueil (Partager › « Sur l'écran d'accueil ») et ouvrez-le depuis l'icône : sinon Safari peut effacer ces données après quelques jours sans visite.</p>
     <p class="help" style="margin-top:12px">Le satellite et le relief ne sont pas prévus hors ligne. Journée du jour calculée d'après les dates du voyage. Heure locale du Maroc : GMT (à revérifier avec vos billets).</p>
   `);
   $("#doExport").addEventListener("click", exportData);
@@ -1122,17 +1500,36 @@ function openManage() {
   const dl = $("#dlOffline");
   dl.addEventListener("click", async () => {
     const zooms = [6, 7, 8, 9, 10, 11, 12];
-    const urls = offlineTileList(zooms);
-    const mb = Math.max(1, Math.round(urls.length * 0.02));
     const st = $("#offlineStatus");
+    if (!navigator.onLine) { st.innerHTML = "⚠️ Pas de connexion : connectez-vous (de préférence en Wi-Fi) puis réessayez."; return; }
+    const base = offlineTileList(zooms);
     if (dl.dataset.armed !== "1") {
+      const extra = corridorTileList().length;
       dl.dataset.armed = "1"; dl.textContent = "⬇️ Lancer le téléchargement";
-      st.innerHTML = `Environ <b>${urls.length}</b> tuiles (~${mb} Mo). Connectez-vous en Wi-Fi, puis appuyez à nouveau pour lancer.`;
+      st.innerHTML = `Environ <b>${base.length + extra}</b> tuiles de carte (~${Math.round((base.length + extra) * 0.015)} Mo) + les données GPS (~5 Mo). En Wi-Fi, appuyez à nouveau pour lancer. Gardez l'écran allumé pendant le téléchargement.`;
       return;
     }
     dl.disabled = true; dl.textContent = "Téléchargement en cours…";
-    await downloadOfflineMap(zooms, st);
-    dl.textContent = "✅ Terminé";
+    const lines = [];
+    const show = (h) => { st.innerHTML = lines.concat(h ? [h] : []).join("<br>"); };
+    try {
+      const sub = { set innerHTML(h) { show(h); } };
+      await downloadNavData(sub); lines.push(st.innerHTML.split("<br>").pop());
+      if (typeof fetchRealRoutes === "function") { try { await fetchRealRoutes(); } catch (e) {} }
+      const okBase = await downloadTileList(base, sub, "Fond de carte de la zone");
+      lines.push(`✅ Fond de carte : ${okBase} / ${base.length} tuiles`);
+      const corr = corridorTileList();
+      const okCorr = await downloadTileList(corr, sub, "Carte détaillée le long des trajets");
+      lines.push(`✅ Carte détaillée : ${okCorr} / ${corr.length} tuiles`);
+      prefs.offlinePrep = new Date().toISOString(); LS.set(KEY_PREFS, prefs);
+      try { const est = await navigator.storage.estimate(); lines.push(`Espace utilisé par le site : ${Math.round(est.usage / 1048576)} Mo`); } catch (e) {}
+      lines.push("👉 Testez maintenant en <b>mode avion</b> (voir l'aide 🚗 ci-dessous).");
+      show("");
+      dl.textContent = "✅ Terminé";
+    } catch (e) {
+      show(`⚠️ Interrompu : ${esc(e.message)}. Appuyez à nouveau pour reprendre (ce qui est déjà téléchargé est conservé).`);
+      dl.disabled = false; dl.textContent = "⬇️ Reprendre";
+    }
   });
 }
 function exportData() {
@@ -1302,7 +1699,9 @@ function addLayers() {
     },
   });
 
+  addNavLayers();
   addMyLocationLayers();
+  bindLongPress();
 
   // interactions
   map.on("click", "clusters", (e) => {
@@ -1347,9 +1746,12 @@ function showPointPopup(f) {
   popup = new maplibregl.Popup({ closeButton: true, offset: 24 }).setLngLat(f.geometry.coordinates)
     .setHTML(`<div class="mp-title">${p.emoji || "📍"} ${esc(p.name)}</div>
       <div class="mp-sub">${esc(p.categoryLabel || "")}${stars}</div>
-      <button class="mp-link" onclick="window.__openCard('${p.id}')">Voir la fiche ▸</button>`).addTo(map);
+      <div class="mp-row"><button class="mp-link" onclick="window.__openCard('${p.id}')">Voir la fiche ▸</button>
+      <button class="mp-link mp-go" onclick="window.__goTo('${p.id}')">🚗 Y aller</button></div>`).addTo(map);
 }
 window.__openCard = (id) => { if (popup) popup.remove(); openCard(id); };
+window.__goTo = (id) => { if (popup) popup.remove(); const p = byId[id]; if (p && p.lat != null) goTo({ lat: p.lat, lon: p.lon, name: p.name }); };
+window.__goToPoint = (lat, lon) => { if (popup) popup.remove(); goTo({ lat, lon, name: "Point choisi sur la carte" }); };
 
 /* ---------- Légende ---------- */
 function buildLegend() {
@@ -1432,6 +1834,7 @@ async function init() {
     fitToDay("all");
     fetchRealRoutes(); // arrière-plan : récupère les vraies routes et les met en cache
     autoStartTrackingIfAllowed();
+    bindNavUi();
     if (!prefs.seen) { toast("Bienvenue ! Choisissez une journée en haut, ou explorez la carte.", 4200); prefs.seen = true; LS.set(KEY_PREFS, prefs); }
   }
   map.on("load", onReady);
