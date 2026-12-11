@@ -48,7 +48,7 @@ let geoCtrl = null;           // contrôle de géolocalisation MapLibre
 let pendingPos = null;        // callback en attente de position
 let addMode = false;
 let popup = null;
-const KEY_ROUTES = "rtm_routes_geo_v4";  // v4 : recalcul des tracés (étapes alignées sur les hébergements, J8–J10 refaits)
+const KEY_ROUTES = "rtm_routes_geo_v5";  // v5 : J3 par Telouet/Ounila + variante J5 (clé par tracé)
 let routeGeoCache = LS.get(KEY_ROUTES, {});  // { dayNum: [[lon,lat],…] } vraies routes
 let ROUTE_WAYPOINTS = {};                    // points d'origine (corridors) par jour
 
@@ -272,6 +272,7 @@ function renderDaySummary() {
        <div>🍴 ${byCat("restaurant")} restaurants</div><div>🥾 ${byCat("randonnee")} randonnées</div>
        <div>🏛️ ${byCat("patrimoine") + byCat("kasbah")} patrimoine</div><div>🌄 ${byCat("panorama") + byCat("gorge")} panoramas</div>
      </div>
+     ${DATA.routes.features.filter(f => f.properties.day === d.num && f.properties.kind === "variante").map(v => `<div class="vig variant-note">┅ Variante en pointillés : ${esc(v.properties.label)} (${esc(String(v.properties.km))} km · ${esc(v.properties.drive)})${v.properties.note ? " — " + esc(v.properties.note) : ""}</div>`).join("")}
      ${vig.length ? `<div class="vig">⚠️ Vigilance : ${vig.map(v => esc(v.name)).join(" · ")}</div>` : ""}`;
 }
 
@@ -353,6 +354,17 @@ function renderTimeline() {
       stop.addEventListener("click", () => goToStop(s));
       wrap.appendChild(stop);
     });
+    DATA.routes.features.filter(f => f.properties.day === num && f.properties.kind === "variante").forEach(v => {
+      const vp = v.properties;
+      wrap.appendChild(el("div", "tl-variant", `<b>┅ Variante en pointillés</b> — ${esc(vp.label)}<br><span>🚗 ${esc(String(vp.km))} km · ⏱️ ${esc(vp.drive)}${vp.note ? "<br>⚠️ " + esc(vp.note) : ""}</span>`));
+      (VARIANT_STOPS[num] || []).forEach(name => {
+        const cc = CITY_COORDS[name]; if (!cc) return;
+        const stop = el("div", "tl-stop tl-stop-click tl-stop-variant");
+        stop.innerHTML = `<b>${esc(name)}</b><span class="tl-go">carte ▸</span>`;
+        stop.addEventListener("click", () => goToStop({ name, lat: cc[0], lon: cc[1] }));
+        wrap.appendChild(stop);
+      });
+    });
     box.appendChild(wrap);
   });
 }
@@ -381,7 +393,10 @@ const CITY_COORDS = {
   "Moulay Idriss": [34.0568, -5.5230], "Fès": [34.0625, -4.9836], "Fès — Bab Boujloud": [34.0625, -4.9836],
   "Bou Inania": [34.0647, -4.9797], "Nejjarine": [34.0647, -4.9770], "Al-Attarine": [34.0650, -4.9730],
   "Place Seffarine": [34.0645, -4.9737], "Tanneries Chouara": [34.0658, -4.9720],
-  "Source Bleue de Meski": [31.8565, -4.2819], "Achbarou (gorges du Ziz)": [32.0783, -4.3877],
+  "Source Bleue de Meski": [31.8565, -4.2819],
+  "Anemiter": [31.2860, -7.1430], "Vallée de l'Ounila": [31.1760, -7.1310], "Tamdaght": [31.0850, -7.1460],
+  "Msemrir": [31.7042, -5.8117], "Tilmi": [31.8156, -5.7668], "Col de Tizi n'Ouano": [31.9678, -5.6233],
+  "Agoudal": [32.0137, -5.4856], "Aït Hani": [31.7781, -5.4555], "Tamtetoucht": [31.6765, -5.5381], "Achbarou (gorges du Ziz)": [32.0783, -4.3877],
   // hébergements réservés (fiches Google Maps)
   "Hôtel Central Palace": [31.6243, -7.9889], "Maison d'hôtes Dar Charach": [30.9050, -6.8978],
   "Auberge Oued Dadès": [31.4411, -5.9900], "Riad Sephora": [31.5784, -5.5836],
@@ -391,7 +406,7 @@ const CITY_COORDS = {
 const STOP_LABELS = {
   1: ["Rabat aéroport", "Casablanca (contournement)", "Settat", "Ben Guerir", "Marrakech"],
   2: ["Marrakech (journée libre)"],
-  3: ["Marrakech", "Aït Ourir", "Taddert", "Tizi n'Tichka", "Agouim", "Aït-Ben-Haddou", "Ouarzazate"],
+  3: ["Marrakech", "Aït Ourir", "Taddert", "Tizi n'Tichka", "Télouet", "Anemiter", "Vallée de l'Ounila", "Tamdaght", "Aït-Ben-Haddou", "Ouarzazate"],
   4: ["Ouarzazate", "Skoura", "Kelaat M'Gouna", "Boumalne", "Tamellalt", "Lacets du Dadès"],
   5: ["Auberge Oued Dadès", "Boumalne", "Tinghir", "Todra"],
   6: ["Todra", "Tinghir", "Tinjdad", "Jorf", "Rissani", "Erfoud", "Merzouga"],
@@ -400,6 +415,8 @@ const STOP_LABELS = {
   9: ["Achbarou (gorges du Ziz)", "Rich", "Tizi n'Talghamt", "Midelt", "Zaïda", "Timahdite", "Azrou", "Ifrane", "Imouzzer Kandar", "Fès", "Riad Marjana Suites & Spa"],
   10: ["Fès — Bab Boujloud", "Bou Inania", "Nejjarine", "Al-Attarine", "Place Seffarine", "Tanneries Chouara", "Meknès", "Khémisset", "Rabat aéroport"],
 };
+// étapes des variantes (tracés en pointillés)
+const VARIANT_STOPS = { 5: ["Auberge Oued Dadès", "Msemrir", "Tilmi", "Col de Tizi n'Ouano", "Agoudal", "Aït Hani", "Tamtetoucht", "Todra", "Riad Sephora"] };
 // hébergement de chaque nuit, ajouté en fin de journée dans la timeline (la fiche s'ouvre au clic)
 const NIGHT_STAY = { 1: "Hôtel Central Palace", 2: "Hôtel Central Palace", 3: "Maison d'hôtes Dar Charach",
   4: "Auberge Oued Dadès", 5: "Riad Sephora", 6: "Hotel Riad Oasis Merzouga", 7: "Ksar Sania" };
@@ -420,7 +437,7 @@ function goToStop(s) {
 }
 function afterStopNav() { if (window.innerWidth < 900 && typeof setSheet === "function") setSheet("half"); }
 function routeStopNames(num) {
-  const route = DATA.routes.features.find(f => f.properties.day === num);
+  const route = DATA.routes.features.find(f => f.properties.day === num && f.properties.kind !== "variante");
   const labels = STOP_LABELS[num] || [];
   const coords = route ? route.geometry.coordinates : [];
   return labels.map((name, i) => {
@@ -646,8 +663,7 @@ function fitToDay(day) {
   if (day === "all") {
     PLACES.forEach(p => { if (p.lat != null) coords.push([p.lon, p.lat]); });
   } else {
-    const route = DATA.routes.features.find(f => f.properties.day === Number(day));
-    if (route) coords = coords.concat(route.geometry.coordinates);
+    DATA.routes.features.filter(f => f.properties.day === Number(day)).forEach(r => { coords = coords.concat(r.geometry.coordinates); });
     PLACES.filter(p => p.days && p.days.includes(Number(day)) && p.lat != null).forEach(p => coords.push([p.lon, p.lat]));
   }
   if (!coords.length) return;
@@ -1113,8 +1129,17 @@ function addLayers() {
   map.addSource("routes", { type: "geojson", data: DATA.routes });
   map.addLayer({
     id: "routes-line", type: "line", source: "routes",
+    filter: ["!=", ["get", "kind"], "variante"],
     layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 6, 3, 12, 6], "line-opacity": 0.85 },
+  });
+  // variantes (itinéraire alternatif selon la météo) : pointillés
+  map.addLayer({
+    id: "routes-variant", type: "line", source: "routes",
+    filter: ["==", ["get", "kind"], "variante"],
+    layout: { "line-cap": "butt", "line-join": "round" },
+    paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 6, 3, 12, 6],
+             "line-opacity": 0.95, "line-dasharray": [1.6, 1.4] },
   });
   map.addLayer({
     id: "routes-hit", type: "line", source: "routes",
@@ -1170,10 +1195,11 @@ function addLayers() {
     const d = DATA.days.find(x => x.num === pr.day);
     if (popup) popup.remove();
     popup = new maplibregl.Popup({ closeButton: true }).setLngLat(e.lngLat)
-      .setHTML(`<div class="route-pop"><div class="mp-title"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:${pr.color};display:inline-block"></span> Jour ${pr.day}</div>
+      .setHTML(`<div class="route-pop"><div class="mp-title"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:${pr.color};display:inline-block"></span> Jour ${pr.day}${pr.kind === "variante" ? " — variante (pointillés)" : ""}</div>
         <div class="mp-sub">${esc(pr.label)}</div>
         <div class="mp-sub">🚗 ${pr.km} km · ⏱️ ${esc(pr.drive)}</div>
         <div class="mp-sub">🌙 ${esc(pr.night)}</div>
+        ${pr.kind === "variante" && pr.note ? `<div class="mp-sub">⚠️ ${esc(pr.note)}</div>` : ""}
         <button class="mp-link" onclick="window.__selDay(${pr.day})">Afficher cette journée</button></div>`).addTo(map);
   });
   ["clusters", "unclustered", "routes-hit"].forEach(l => {
@@ -1214,13 +1240,14 @@ function updateRoutesSource() {
   const rf = DATA.routes.features.filter(f => currentDay === "all" ? true : f.properties.day === Number(currentDay));
   const rsrc = map.getSource("routes"); if (rsrc) rsrc.setData({ type: "FeatureCollection", features: rf });
 }
+function routeKey(f) { return f.properties.kind === "variante" ? f.properties.day + "v" : String(f.properties.day); }
 function captureWaypoints() {
-  DATA.routes.features.forEach(f => { ROUTE_WAYPOINTS[f.properties.day] = f.geometry.coordinates.map(c => c.slice()); });
+  DATA.routes.features.forEach(f => { ROUTE_WAYPOINTS[routeKey(f)] = f.geometry.coordinates.map(c => c.slice()); });
 }
 function applyCachedRoutes() {
   let n = 0;
   DATA.routes.features.forEach(f => {
-    const g = routeGeoCache[f.properties.day];
+    const g = routeGeoCache[routeKey(f)];
     if (g && g.length > 1) { f.geometry.coordinates = g; f.properties.real = true; n++; }
   });
   if (n) updateRoutesSource();
@@ -1229,7 +1256,7 @@ async function fetchRealRoutes() {
   if (!navigator.onLine) return;
   let first = true;
   for (const f of DATA.routes.features) {
-    const day = f.properties.day;
+    const day = routeKey(f);
     if (routeGeoCache[day]) continue;
     const wps = ROUTE_WAYPOINTS[day];
     if (!wps || wps.length < 2) continue;

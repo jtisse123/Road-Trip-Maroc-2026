@@ -281,3 +281,10 @@ body.map-full #panel{display:none}
   .drawer-panel{width:370px}
 }
 [hidden]{display:none !important}
+
+/* Variante d'itinéraire (tracé en pointillés) */
+.day-summary .vig.variant-note{background:#EEF3FB; color:#2A4F7A}
+.tl-variant{margin:6px 0 10px; padding:8px 10px; border:1.5px dashed var(--line-2); border-radius:10px; font-size:12.5px; line-height:1.45}
+.tl-variant span{color:var(--muted, #6C6459)}
+.tl-stop-variant::before{border-style:dashed; border-color:var(--muted, #6C6459)}
+.tl-stop-variant::after{background:repeating-linear-gradient(to bottom, var(--line-2) 0 4px, transparent 4px 8px)}

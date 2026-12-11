@@ -5,7 +5,7 @@
   "generated": "2026-09-09",
   "startDate": "2026-12-26",
   "endDate": "2027-01-04",
-  "totalKm": 2005,
+  "totalKm": 1850,
   "source": "Fichiers itinéraire + itinéraire enrichi (recherche du 8 septembre 2026)",
   "coordNote": "Coordonnées curées à la main. 'precise' = site/ville identifié ; 'zone' = position approximative dans le secteur (ouvrez Google Maps pour l'emplacement exact) ; null = à compléter. Aucune coordonnée n'a été inventée avec une fausse précision.",
   "routeNote": "Les tracés suivent les vraies routes : ils sont calculés en ligne au premier lancement (moteur de routage OSM) puis enregistrés pour le hors-ligne. Tant que le calcul n'a pas eu lieu, un tracé indicatif par les grands axes est affiché. Vérifiez toujours l'itinéraire du jour avec un GPS.",
@@ -19,7 +19,7 @@
    "a_reconfirmer": "🟡 Plausible / à reconfirmer localement",
    "incertain": "⚠️ Saisonnier / accès incertain"
   },
-  "placesCount": 301
+  "placesCount": 302
  },
  "categories": {
   "restaurant": {
@@ -155,12 +155,12 @@
    "id": "day-03",
    "num": 3,
    "date": "Lun. 28/12",
-   "label": "Marrakech → Tichka → Aït-Ben-Haddou → Ouarzazate",
+   "label": "Marrakech → Tichka → Telouet → vallée de l'Ounila → Aït-Ben-Haddou → Ouarzazate",
    "start": "Marrakech",
    "end": "Ouarzazate",
    "night": "Ouarzazate (Tajda) — Dar Charach",
-   "km": 330,
-   "drive": "6–7 h",
+   "km": 210,
+   "drive": "5 h–5 h 30 (sans les arrêts)",
    "intensity": "🔴",
    "color": "#D4A017"
   },
@@ -185,8 +185,8 @@
    "start": "Dadès",
    "end": "Todra",
    "night": "Gorges du Todra — Riad Sephora",
-   "km": 125,
-   "drive": "2 h 30–3 h",
+   "km": 90,
+   "drive": "1 h 45–2 h 15",
    "intensity": "🟠",
    "color": "#2E8B8B"
   },
@@ -4068,7 +4068,7 @@
    "interest": 5,
    "desc": "Intérieurs du palais Glaoui et vallée d’Ounila via P1506.",
    "duree": "60–90 min",
-   "detour": "Petit détour : 15–30 min (estim.)",
+   "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
    "acces": "Voiture",
    "info": "Via Télouet puis Aït Ben Haddou : +22 min mesurées; vérifier la chaussée après intempéries.",
    "lat": 31.2870382,
@@ -4085,7 +4085,8 @@
      "label": "Routard, état P1506",
      "url": "https://www.routard.com/forums/t/les-routes-p1506-et-p1507-au-maroc-sont-elles-praticables-pour-une-voiture-citadine-debut-octobre-2026/498554"
     }
-   ]
+   ],
+   "detourClass": "sur_la_route"
   },
   {
    "id": "P126",
@@ -4101,7 +4102,7 @@
    "interest": 4,
    "desc": "Village fortifié visible dans la vallée d’Ounila après Télouet.",
    "duree": "20–35 min",
-   "detour": "Petit détour : 15–30 min (estim.)",
+   "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
    "acces": "Voiture puis marche",
    "info": "Repère de village, pas de bâtiment public; la boucle P1506 partage le détour de Télouet.",
    "lat": 31.2859503,
@@ -4118,7 +4119,8 @@
      "label": "Routard, état P1506",
      "url": "https://www.routard.com/forums/t/les-routes-p1506-et-p1507-au-maroc-sont-elles-praticables-pour-une-voiture-citadine-debut-octobre-2026/498554"
     }
-   ]
+   ],
+   "detourClass": "sur_la_route"
   },
   {
    "id": "P127",
@@ -4134,7 +4136,7 @@
    "interest": 4,
    "desc": "Belvédère identifié au bord du parcours panoramique de l’Ounila.",
    "duree": "15–25 min",
-   "detour": "Petit détour : 15–30 min (estim.)",
+   "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
    "acces": "Voiture",
    "info": "Arrêt prudent; même détour P1506 que Télouet, point exact attesté par la fiche Maps.",
    "lat": 31.1761959,
@@ -4151,7 +4153,8 @@
      "label": "Routard, état P1506",
      "url": "https://www.routard.com/forums/t/les-routes-p1506-et-p1507-au-maroc-sont-elles-praticables-pour-une-voiture-citadine-debut-octobre-2026/498554"
     }
-   ]
+   ],
+   "detourClass": "sur_la_route"
   },
   {
    "id": "P128",
@@ -4523,7 +4526,7 @@
    "interest": 4,
    "desc": "Ruine de terre près d’Aït Ben Haddou et de la vallée de l’Ounila; site distinct de la maison d’hôtes Kasbah Ellouze.",
    "duree": "20–40 min",
-   "detour": "Petit détour : 15–30 min (estim.)",
+   "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
    "acces": "Voiture puis marche",
    "info": "Pas de visite intérieure présumée : ruines fragiles, rester hors parties instables. OSM place précisément la kasbah au nord d’Aït Ben Haddou.",
    "lat": 31.08545,
@@ -4544,7 +4547,8 @@
      "label": "Cityzeum — site de Tamdaght",
      "url": "https://www.cityzeum.com/kasbah-de-tamdaght"
     }
-   ]
+   ],
+   "detourClass": "sur_la_route"
   },
   {
    "id": "P140",
@@ -9769,6 +9773,38 @@
      "url": "https://www.google.com/maps/place/Riad+Marjana+Suites+%26+Spa/@34.0584649,-4.9786503,17z/data=!4m9!3m8!1s0xd9ff4a986fa2f31:0xba22fb0626dbf0e9!5m2!4m1!1i2!8m2!3d34.0584649!4d-4.9786503"
     }
    ]
+  },
+  {
+   "id": "N7",
+   "name": "Col de Tizi n'Ouano (2 920 m)",
+   "category": "panorama",
+   "categoryLabel": "Panorama / belvédère",
+   "emoji": "🌄",
+   "theme": "Variante J5",
+   "region": "Haut Dadès → Agoudal (variante J5)",
+   "days": [
+    5
+   ],
+   "interest": 5,
+   "desc": "Point culminant de la route haute entre les gorges du Dadès et du Todra (R704 puis R703 par Agoudal). Variante en pointillés du jour 5.",
+   "duree": "15–30 min",
+   "detour": "Sur la variante du J5 uniquement",
+   "detourClass": null,
+   "acces": "Route goudronnée de Tilmi à Agoudal d'après un rapport de février 2025 ; état à reconfirmer sur place.",
+   "info": "Ne pas s'engager s'il a neigé ou gelé : col à 2 920 m fin décembre. Faire le plein à Boumalne, pas de station en route.",
+   "lat": 31.9677778,
+   "lon": -5.6233333,
+   "coordPrecision": "zone",
+   "mapsQuery": "Tizi n'Ouano Maroc",
+   "mapsUrl": "https://www.google.com/maps/place/Tizi+n%27+Ouaro/@31.9677773,-5.6233333,15z",
+   "status": "incertain",
+   "statusLabel": "⚠️ Saisonnier : neige possible en hiver",
+   "sources": [
+    {
+     "label": "Horizons Unlimited — état des routes (févr. 2025)",
+     "url": "https://www.horizonsunlimited.com/hubb/morocco/route-conditions-road-closures-send-80051-29-print"
+    }
+   ]
   }
  ],
  "routes": {
@@ -9829,9 +9865,9 @@
     "properties": {
      "day": 3,
      "dayId": "day-03",
-     "label": "Marrakech → Tichka → Aït-Ben-Haddou → Ouarzazate",
-     "km": 330,
-     "drive": "6–7 h",
+     "label": "Marrakech → Tichka → Telouet → vallée de l'Ounila → Aït-Ben-Haddou → Ouarzazate",
+     "km": 210,
+     "drive": "5 h–5 h 30 (sans les arrêts)",
      "color": "#D4A017",
      "night": "Ouarzazate (Tajda) — Dar Charach",
      "kind": "principale"
@@ -9860,16 +9896,20 @@
        31.2917
       ],
       [
-       -7.442,
-       31.155
+       -7.237,
+       31.287
       ],
       [
-       -7.303,
-       31.079
+       -7.143,
+       31.286
       ],
       [
-       -7.16,
-       31.06
+       -7.131,
+       31.176
+      ],
+      [
+       -7.146,
+       31.085
       ],
       [
        -7.1316,
@@ -9934,8 +9974,8 @@
      "day": 5,
      "dayId": "day-05",
      "label": "Dadès → Todra",
-     "km": 125,
-     "drive": "2 h 30–3 h",
+     "km": 90,
+     "drive": "1 h 45–2 h 15",
      "color": "#2E8B8B",
      "night": "Gorges du Todra — Riad Sephora",
      "kind": "principale"
@@ -9958,6 +9998,57 @@
       [
        -5.6,
        31.56
+      ],
+      [
+       -5.583645,
+       31.5783863
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "day": 5,
+     "dayId": "day-05",
+     "kind": "variante",
+     "label": "Dadès → Msemrir → col de Tizi n'Ouano (2 920 m) → Agoudal → Tamtetoucht → gorges du Todra",
+     "km": 190,
+     "drive": "5–6 h (estim.)",
+     "color": "#2E8B8B",
+     "night": "Gorges du Todra — Riad Sephora",
+     "note": "Seulement par temps sec et sans neige : col à 2 920 m fin décembre. Décider le matin avec l'auberge ; sinon tracé normal par la N10."
+    },
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -5.9900014,
+       31.4410899
+      ],
+      [
+       -5.8117,
+       31.7042
+      ],
+      [
+       -5.7668,
+       31.8156
+      ],
+      [
+       -5.4856,
+       32.0137
+      ],
+      [
+       -5.4555,
+       31.7781
+      ],
+      [
+       -5.5381,
+       31.6765
+      ],
+      [
+       -5.596,
+       31.585
       ],
       [
        -5.583645,
