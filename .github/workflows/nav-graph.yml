@@ -1,0 +1,59 @@
+# Construit les données du GPS hors-ligne (data/nav-graph.bin.gz) à partir d'OpenStreetMap.
+# Se lance tout seul quand l'itinéraire ou le script change, ou à la main :
+# onglet « Actions » du dépôt › « Données GPS hors-ligne » › « Run workflow ».
+name: Données GPS hors-ligne
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/build_nav_graph.py"
+      - ".github/workflows/nav-graph.yml"
+      - "data/roadtrip.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nav-graph
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Outils
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          pip install --quiet osmium
+
+      - name: Extrait OpenStreetMap du Maroc (Geofabrik)
+        run: |
+          curl -sSfL -o morocco.osm.pbf https://download.geofabrik.de/africa/morocco-latest.osm.pbf
+          ls -lh morocco.osm.pbf
+          osmium fileinfo -g header.option.osmosis_replication_timestamp morocco.osm.pbf || true
+          osmium tags-filter morocco.osm.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street \
+            -o roads.osm.pbf --overwrite
+          ls -lh roads.osm.pbf
+
+      - name: Graphe routier du corridor
+        run: |
+          mkdir -p build
+          python3 tools/build_nav_graph.py roads.osm.pbf data/roadtrip.json data/nav-graph.bin.gz data/nav-graph.json 2>&1 | tee build/nav-graph.log
+          ls -lh data/nav-graph.*
+
+      - name: Publication dans le dépôt
+        run: |
+          cp build/nav-graph.log data/nav-graph.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nav-graph.bin.gz data/nav-graph.json data/nav-graph.log
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Données GPS hors-ligne mises à jour (OpenStreetMap)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
