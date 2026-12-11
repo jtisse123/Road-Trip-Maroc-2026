@@ -48,7 +48,7 @@ let geoCtrl = null;           // contrôle de géolocalisation MapLibre
 let pendingPos = null;        // callback en attente de position
 let addMode = false;
 let popup = null;
-const KEY_ROUTES = "rtm_routes_geo_v5";  // v5 : J3 par Telouet/Ounila + variante J5 (clé par tracé)
+const KEY_ROUTES = "rtm_routes_geo_v6";  // v6 : points de passage corrigés (plus de crochets), variante J5 au tracé fixe
 let routeGeoCache = LS.get(KEY_ROUTES, {});  // { dayNum: [[lon,lat],…] } vraies routes
 let ROUTE_WAYPOINTS = {};                    // points d'origine (corridors) par jour
 
@@ -147,13 +147,9 @@ function baseStyle() {
     sources: {
       osm: {
         type: "raster",
-        tiles: [
-          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-          "https://d.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-        ],
-        tileSize: 256, maxzoom: 20, attribution: "© OpenStreetMap, © CARTO",
+        // CARTO exige désormais une clé d'API : fond routier Esri World Street Map
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256, maxzoom: 19, attribution: "Fond © Esri, HERE, Garmin, © contributeurs OpenStreetMap",
       },
       topo: { type: "raster", tiles: ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png", "https://b.tile.opentopomap.org/{z}/{x}/{y}.png", "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 17, attribution: "© OpenTopoMap (CC-BY-SA)" },
       esri: { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 19, attribution: "Imagerie © Esri" },
@@ -395,7 +391,7 @@ const CITY_COORDS = {
   "Place Seffarine": [34.0645, -4.9737], "Tanneries Chouara": [34.0658, -4.9720],
   "Source Bleue de Meski": [31.8565, -4.2819],
   "Anemiter": [31.2860, -7.1430], "Vallée de l'Ounila": [31.1760, -7.1310], "Tamdaght": [31.0850, -7.1460],
-  "Msemrir": [31.7042, -5.8117], "Tilmi": [31.8156, -5.7668], "Col de Tizi n'Ouano": [31.9678, -5.6233],
+  "Msemrir": [31.7042, -5.8117], "Tilmi": [31.8156, -5.7668], "Col de Tizi n'Ouano": [31.9123, -5.6619],
   "Agoudal": [32.0137, -5.4856], "Aït Hani": [31.7781, -5.4555], "Tamtetoucht": [31.6765, -5.5381], "Achbarou (gorges du Ziz)": [32.0783, -4.3877],
   // hébergements réservés (fiches Google Maps)
   "Hôtel Central Palace": [31.6243, -7.9889], "Maison d'hôtes Dar Charach": [30.9050, -6.8978],
@@ -409,7 +405,7 @@ const STOP_LABELS = {
   3: ["Marrakech", "Aït Ourir", "Taddert", "Tizi n'Tichka", "Télouet", "Anemiter", "Vallée de l'Ounila", "Tamdaght", "Aït-Ben-Haddou", "Ouarzazate"],
   4: ["Ouarzazate", "Skoura", "Kelaat M'Gouna", "Boumalne", "Tamellalt", "Lacets du Dadès"],
   5: ["Auberge Oued Dadès", "Boumalne", "Tinghir", "Todra"],
-  6: ["Todra", "Tinghir", "Tinjdad", "Jorf", "Rissani", "Erfoud", "Merzouga"],
+  6: ["Todra", "Tinghir", "Tinjdad", "Jorf", "Erfoud", "Rissani", "Merzouga"],
   7: ["Hassilabied", "Merzouga", "Khamlia", "Merzouga"],
   8: ["Merzouga", "Erfoud", "Aoufous", "Source Bleue de Meski", "Errachidia", "Achbarou (gorges du Ziz)", "Dar Jamila"],
   9: ["Achbarou (gorges du Ziz)", "Rich", "Tizi n'Talghamt", "Midelt", "Zaïda", "Timahdite", "Azrou", "Ifrane", "Imouzzer Kandar", "Fès", "Riad Marjana Suites & Spa"],
@@ -954,11 +950,11 @@ function offlineTileList(zooms) {
   const b = tripBounds(); if (!b) return [];
   const lon2x = (lon, z) => Math.floor((lon + 180) / 360 * Math.pow(2, z));
   const lat2y = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * Math.pow(2, z)); };
-  const subs = ["a", "b", "c", "d"]; const urls = [];
+  const urls = [];
   zooms.forEach(z => {
     const x0 = lon2x(b.minLon, z), x1 = lon2x(b.maxLon, z), y0 = lat2y(b.maxLat, z), y1 = lat2y(b.minLat, z);
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
-      urls.push(`https://${subs[(x + y) % 4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`);
+      urls.push(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`);
     }
   });
   return urls;
@@ -1247,6 +1243,7 @@ function captureWaypoints() {
 function applyCachedRoutes() {
   let n = 0;
   DATA.routes.features.forEach(f => {
+    if (f.properties.fixed) return;
     const g = routeGeoCache[routeKey(f)];
     if (g && g.length > 1) { f.geometry.coordinates = g; f.properties.real = true; n++; }
   });
@@ -1257,7 +1254,7 @@ async function fetchRealRoutes() {
   let first = true;
   for (const f of DATA.routes.features) {
     const day = routeKey(f);
-    if (routeGeoCache[day]) continue;
+    if (f.properties.fixed || routeGeoCache[day]) continue;
     const wps = ROUTE_WAYPOINTS[day];
     if (!wps || wps.length < 2) continue;
     const coordStr = wps.map(c => c[0].toFixed(5) + "," + c[1].toFixed(5)).join(";");
