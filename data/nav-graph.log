@@ -1,4 +1,4 @@
-corridor : 11900 cellules (routes), 5793 (rues)
+corridor : 12054 cellules (routes), 5993 (rues)
   J1: OSRM 4676 pts
   J3: OSRM 7133 pts
   J4: OSRM 5835 pts
@@ -8,19 +8,19 @@ corridor : 11900 cellules (routes), 5793 (rues)
   J8: OSRM 2537 pts
   J9: OSRM 7139 pts
   J10: OSRM 3283 pts
-voies routières lues : 426900, gardées dans le corridor : 139183
-composantes (5 plus grandes) : [235600, 43, 28, 26, 24]
+voies routières lues : 426900, gardées dans le corridor : 143643
+composantes (5 plus grandes) : [243857, 43, 32, 28, 26]
 {
  "version": 1,
- "built": "2026-12-11T09:49:05Z",
+ "built": "2026-12-11T10:54:32Z",
  "source": "© contributeurs OpenStreetMap (ODbL), extrait Geofabrik Maroc",
- "nodes": 235600,
- "edges": 344270,
- "shapePoints": 204650,
- "rawBytes": 11934441,
- "gzBytes": 5236069,
+ "nodes": 243857,
+ "edges": 356276,
+ "shapePoints": 213502,
+ "rawBytes": 12360615,
+ "gzBytes": 5421959,
  "bbox": [
-  -8.3224051,
+  -8.3489854,
   30.781979,
   -3.8935355,
   34.2298546
@@ -43,4 +43,4 @@ composantes (5 plus grandes) : [235600, 43, 28, 26, 24]
   "J10: OSRM 3283 pts"
  ]
 }
-terminé en 32 s
+terminé en 33 s
