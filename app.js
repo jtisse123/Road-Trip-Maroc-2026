@@ -519,6 +519,7 @@ function openCard(id, fromList) {
        ${statusBadge ? `<div class="card-badges">${statusBadge}</div>` : ""}
      </div>
      <div class="card-content">
+       ${p.coeur ? `<div class="sel-banner">❤️ <b>Coup de cœur</b> — un des lieux principaux à voir du voyage</div>` : ""}
        ${p.selection ? `<div class="sel-banner">⭐ <b>Sélection</b>${p.selEtape ? " — " + esc(p.selEtape) : ""}${p.selWhy ? `<div class="sel-why">${esc(p.selWhy)}</div>` : ""}</div>` : ""}
        ${p.desc ? `<div class="card-desc">${md(p.desc)}</div>` : ""}
        <dl class="card-facts">${facts}</dl>
@@ -1839,6 +1840,11 @@ async function init() {
   catch (e) { document.body.innerHTML = "<p style='padding:24px'>Impossible de charger les données du voyage (data/roadtrip.json). Ouvrez l'application via le lanceur « Ouvrir Road Trip ».</p>"; return; }
   applyItineraryTweaks(DATA);
   rebuildIndex();
+  // ❤️ Coups de cœur : une seule fois, on les ajoute aux favoris (sans toucher à un choix déjà fait)
+  if (!LS.get("rtm_coeurs_v1", false)) {
+    PLACES.forEach(p => { if (p.coeur && !statuses[p.id]) statuses[p.id] = "fav"; });
+    LS.set(KEY_STATUS, statuses); LS.set("rtm_coeurs_v1", true);
+  }
   $("#brandSub").textContent = DATA.meta.subtitle || "";
 
   map = new maplibregl.Map({

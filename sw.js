@@ -1,5 +1,5 @@
 /* Road Trip Maroc — Service Worker (cache PWA + tuiles hors ligne) */
-const APP_CACHE = "rtm-app-v25";
+const APP_CACHE = "rtm-app-v26";
 const TILE_CACHE = "rtm-tiles-v20";
 const TILE_MAX = 15000; // nb max de tuiles conservées (permet le téléchargement hors-ligne de la zone)
 

@@ -2390,7 +2390,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Place animée le soir ; accès piéton.",
-   "mapsName": "Place Jemaa el fna, Marrakech"
+   "mapsName": "Place Jemaa el fna, Marrakech",
+   "coeur": true
   },
   {
    "id": "P071",
@@ -2466,7 +2467,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Minaret et jardins extérieurs.",
-   "mapsName": "Koutoubia Marrakech, Marrakech"
+   "mapsName": "Koutoubia Marrakech, Marrakech",
+   "coeur": true
   },
   {
    "id": "P073",
@@ -2504,7 +2506,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Cours et décors intérieurs.",
-   "mapsName": "Palais de la Bahia, Marrakech"
+   "mapsName": "Palais de la Bahia, Marrakech",
+   "coeur": true
   },
   {
    "id": "P074",
@@ -2518,7 +2521,7 @@
     1,
     2
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Ruines monumentales et ampleur de l’ancien palais saadien.",
    "duree": "45–70 min",
    "detour": "Petit détour : 15–30 min (estim.)",
@@ -2539,7 +2542,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/marrakech"
     }
    ],
-   "mapsName": "Palais El Badiî, Marrakech"
+   "mapsName": "Palais El Badiî, Marrakech",
+   "coeur": true
   },
   {
    "id": "P075",
@@ -2553,7 +2557,7 @@
     1,
     2
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Sépultures saadiennes et décor sculpté.",
    "duree": "40–60 min",
    "detour": "Petit détour : 15–30 min (estim.)",
@@ -2574,7 +2578,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/marrakech"
     }
    ],
-   "mapsName": "Les Tombeaux Saadiens, Marrakech"
+   "mapsName": "Les Tombeaux Saadiens, Marrakech",
+   "coeur": true
   },
   {
    "id": "P076",
@@ -2806,7 +2811,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Architecture et décors de la médersa.",
-   "mapsName": "Medersa Ben Youssef, Marrakech"
+   "mapsName": "Medersa Ben Youssef, Marrakech",
+   "coeur": true
   },
   {
    "id": "P083",
@@ -2995,7 +3001,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Jardin dans la médina.",
-   "mapsName": "Le Jardin Secret Médina Marrakech, Marrakech"
+   "mapsName": "Le Jardin Secret Médina Marrakech, Marrakech",
+   "coeur": true
   },
   {
    "id": "P089",
@@ -3102,7 +3109,7 @@
     1,
     2
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Artère commerçante historique pour une première immersion.",
    "duree": "30–60 min",
    "detour": "Petit détour : 15–30 min (estim.)",
@@ -3122,7 +3129,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Artisanat et rues commerçantes.",
-   "mapsName": "Souk Semmarine, Marrakech"
+   "mapsName": "Souk Semmarine, Marrakech",
+   "coeur": true
   },
   {
    "id": "P093",
@@ -3501,7 +3509,8 @@
    "selection": true,
    "selEtape": "J1–J2 Marrakech",
    "selWhy": "Jardin hors médina ; trajet urbain à prévoir.",
-   "mapsName": "Jardin Majorelle, Marrakech"
+   "mapsName": "Jardin Majorelle, Marrakech",
+   "coeur": true
   },
   {
    "id": "P105",
@@ -4128,7 +4137,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/ouarzazate-zagora-tinghir"
     }
    ],
-   "mapsName": "Tizi n'Tichka, Taddert"
+   "mapsName": "Tizi n'Tichka, Taddert",
+   "coeur": true
   },
   {
    "id": "P125",
@@ -4163,7 +4173,8 @@
     }
    ],
    "detourClass": "sur_la_route",
-   "mapsName": "Kasbah de Telouet, Telouet"
+   "mapsName": "Kasbah de Telouet, Telouet",
+   "coeur": true
   },
   {
    "id": "P126",
@@ -4176,7 +4187,7 @@
    "days": [
     3
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Village fortifié visible dans la vallée d’Ounila après Télouet.",
    "duree": "20–35 min",
    "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
@@ -4198,7 +4209,8 @@
     }
    ],
    "detourClass": "sur_la_route",
-   "mapsName": "Anmiter, Anemiter"
+   "mapsName": "Anmiter, Anemiter",
+   "coeur": true
   },
   {
    "id": "P127",
@@ -4211,7 +4223,7 @@
    "days": [
     3
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Belvédère identifié au bord du parcours panoramique de l’Ounila.",
    "duree": "15–25 min",
    "detour": "Sur la route (itinéraire du J3 par Telouet et l'Ounila)",
@@ -4233,7 +4245,8 @@
     }
    ],
    "detourClass": "sur_la_route",
-   "mapsName": "Aussichtspunkt Ounila-Tal, Tamdaght"
+   "mapsName": "Aussichtspunkt Ounila-Tal, Tamdaght",
+   "coeur": true
   },
   {
    "id": "P128",
@@ -4263,7 +4276,8 @@
      "url": "https://whc.unesco.org/en/list/444"
     }
    ],
-   "mapsName": "Ait Benhaddou Bridge (Main Entrance), Aït Ben Haddou"
+   "mapsName": "Ait Benhaddou Bridge (Main Entrance), Aït Ben Haddou",
+   "coeur": true
   },
   {
    "id": "P129",
@@ -4396,7 +4410,8 @@
    "selection": true,
    "selEtape": "J3 Ouarzazate",
    "selWhy": "Façades de terre et intérieur sous réserve d’ouverture.",
-   "mapsName": "Kasbah Taourirt, Ouarzazate"
+   "mapsName": "Kasbah Taourirt, Ouarzazate",
+   "coeur": true
   },
   {
    "id": "P133",
@@ -4832,7 +4847,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/ouarzazate-zagora-tinghir"
     }
    ],
-   "mapsName": "Kasbah Amridil, Skoura"
+   "mapsName": "Kasbah Amridil, Skoura",
+   "coeur": true
   },
   {
    "id": "P146",
@@ -4877,7 +4893,7 @@
     4,
     5
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Point cartographié au nord de la palmeraie de Skoura, pour une marche entre jardins et palmiers.",
    "duree": "30–60 min",
    "detour": "Petit détour : 15–30 min (estim.)",
@@ -4894,7 +4910,8 @@
      "url": "https://www.theguardian.com/travel/2025/nov/22/oasis-town-skoura-morocco"
     }
    ],
-   "mapsName": "Palmeraie de Skoura, Skoura"
+   "mapsName": "Palmeraie de Skoura, Skoura",
+   "coeur": true
   },
   {
    "id": "P148",
@@ -4908,7 +4925,7 @@
     4,
     5
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Vallée et cultures de roses autour de Kelaat M’Gouna.",
    "duree": "20–40 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -4929,7 +4946,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/ouarzazate-zagora-tinghir"
     }
    ],
-   "mapsName": "Vall. des roses, Kelaat M'Gouna"
+   "mapsName": "Vall. des roses, Kelaat M'Gouna",
+   "coeur": true
   },
   {
    "id": "P149",
@@ -5061,7 +5079,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/ouarzazate-zagora-tinghir"
     }
    ],
-   "mapsName": "Gorges du Dadès, Aït Oudinar"
+   "mapsName": "Gorges du Dadès, Aït Oudinar",
+   "coeur": true
   },
   {
    "id": "P153",
@@ -5237,7 +5256,8 @@
    "selection": true,
    "selEtape": "J4 Gorges du Dadès",
    "selWhy": "Repère précis de la vue sur les épingles.",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "P159",
@@ -5275,7 +5295,8 @@
    "selection": true,
    "selEtape": "J5 Todra",
    "selWhy": "Jardins et palmiers avant la gorge.",
-   "mapsName": "Palmeraie de Tinghir, Tinghir"
+   "mapsName": "Palmeraie de Tinghir, Tinghir",
+   "coeur": true
   },
   {
    "id": "P160",
@@ -5560,7 +5581,8 @@
    "selection": true,
    "selEtape": "J5 Todra",
    "selWhy": "Passage étroit du canyon ; GPS du site, pas du parking.",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "P168",
@@ -5856,7 +5878,8 @@
      "url": "https://www.showcaves.com/english/ma/subterranea/Jorf.html"
     }
    ],
-   "mapsName": "Jorf khettaras, Jorf"
+   "mapsName": "Jorf khettaras, Jorf",
+   "coeur": true
   },
   {
    "id": "P177",
@@ -5899,7 +5922,8 @@
    "horaires": "Dès l'aube jusqu'au début d'après-midi ; le plus animé le matin",
    "status": "a_reconfirmer",
    "statusLabel": "🟡 Date selon guides — à reconfirmer sur place",
-   "mapsName": "Marché Central Rissani, Rissani"
+   "mapsName": "Marché Central Rissani, Rissani",
+   "coeur": true
   },
   {
    "id": "P178",
@@ -5983,7 +6007,7 @@
     6,
     7
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Mausolée du secteur historique de Rissani.",
    "duree": "25–40 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -6000,7 +6024,8 @@
      "url": "https://www.visitmorocco.com/fr/voyage/errachidia-midelt-merzouga"
     }
    ],
-   "mapsName": "Mosquée & Mausolée Moulay Ali cherif, Rissani"
+   "mapsName": "Mosquée & Mausolée Moulay Ali cherif, Rissani",
+   "coeur": true
   },
   {
    "id": "P181",
@@ -6247,7 +6272,7 @@
     6,
     7
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Dépression de Dayet Srij, oiseaux possibles quand l’eau est présente.",
    "duree": "20–45 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -6267,7 +6292,8 @@
    "selection": true,
    "selEtape": "J6–J7 Merzouga",
    "selWhy": "Lac saisonnier ; parfois totalement sec, piste finale à vérifier.",
-   "mapsName": "Lac Dayet Srij, Merzouga"
+   "mapsName": "Lac Dayet Srij, Merzouga",
+   "coeur": true
   },
   {
    "id": "P189",
@@ -6281,7 +6307,7 @@
     6,
     7
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Longue marche jusqu’à une dune panoramique au nord de Merzouga, distincte du court arrêt au village.",
    "duree": "4 h 55",
    "detour": "Départ proche de Merzouga ; temps local en voiture selon hébergement, non mesuré",
@@ -6313,7 +6339,8 @@
    "trailSite": "Visorando",
    "status": "verifie",
    "statusLabel": "✅ Trace Visorando et point de départ vérifiés (contrôle du 11/12/2026)",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "P190",
@@ -6431,7 +6458,8 @@
    "selection": true,
    "selEtape": "J6–J7 Merzouga",
    "selWhy": "Village au sud de Merzouga.",
-   "mapsName": "Khamlia, Khamlia"
+   "mapsName": "Khamlia, Khamlia",
+   "coeur": true
   },
   {
    "id": "P193",
@@ -6810,7 +6838,7 @@
    "days": [
     8
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Source et palmeraie de Meski sur le crochet tracé dans le GPX.",
    "duree": "30–60 min",
    "detour": "Sur le trajet : 0–5 min (estim.)",
@@ -6834,7 +6862,8 @@
    "selection": true,
    "selEtape": "J8 Gorges du Ziz",
    "selWhy": "Source et bassin dans la palmeraie de Meski, au bord de la N13.",
-   "mapsName": "Source Bleue, Meski"
+   "mapsName": "Source Bleue, Meski",
+   "coeur": true
   },
   {
    "id": "P205",
@@ -6914,7 +6943,7 @@
    "days": [
     9
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Tunnel Zaabal et enfilade des gorges sur le corridor du Ziz.",
    "duree": "10–20 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -6931,7 +6960,8 @@
      "url": "https://citytoursmorocco.com/ziz-valley-gorges-guide"
     }
    ],
-   "mapsName": "Tunnel Zaabal, Achbarou"
+   "mapsName": "Tunnel Zaabal, Achbarou",
+   "coeur": true
   },
   {
    "id": "P208",
@@ -6944,7 +6974,7 @@
    "days": [
     9
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Col de Tizi n’Talghamt sur la route de l’Atlas.",
    "duree": "10–20 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -6961,7 +6991,8 @@
      "url": "https://citytoursmorocco.com/ziz-valley-gorges-guide"
     }
    ],
-   "mapsName": "Tizi n'Talghamt, Midelt"
+   "mapsName": "Tizi n'Talghamt, Midelt",
+   "coeur": true
   },
   {
    "id": "P209",
@@ -7263,7 +7294,8 @@
      "url": "https://visitmorocco.com/fr/voyage/ifrane"
     }
    ],
-   "mapsName": "Cèdre Gouraud, Azrou"
+   "mapsName": "Cèdre Gouraud, Azrou",
+   "coeur": true
   },
   {
    "id": "P218",
@@ -8283,7 +8315,8 @@
    "selection": true,
    "selEtape": "J9–J10 Fès",
    "selWhy": "Porte d’entrée pratique dans Fès el-Bali.",
-   "mapsName": "Bab Boujloud, Fès"
+   "mapsName": "Bab Boujloud, Fès",
+   "coeur": true
   },
   {
    "id": "P250",
@@ -8448,7 +8481,8 @@
    "selection": true,
    "selEtape": "J9–J10 Fès",
    "selWhy": "Médersa et cour décorée.",
-   "mapsName": "Médersa Bou Inania de Fès, Fès"
+   "mapsName": "Médersa Bou Inania de Fès, Fès",
+   "coeur": true
   },
   {
    "id": "P255",
@@ -8493,7 +8527,7 @@
     9,
     10
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Petite cour très ornée près de la Qarawiyyin.",
    "duree": "25–40 min",
    "detour": "Très petit détour : 5–15 min (estim.)",
@@ -8513,7 +8547,8 @@
    "selection": true,
    "selEtape": "J9–J10 Fès",
    "selWhy": "Médersa à proximité de la place Seffarine.",
-   "mapsName": "Médersa Attarine, Fès"
+   "mapsName": "Médersa Attarine, Fès",
+   "coeur": true
   },
   {
    "id": "P257",
@@ -8548,7 +8583,8 @@
      "url": "https://whc.unesco.org/en/list/170"
     }
    ],
-   "mapsName": "Mosquée et Université Karaouiyne, Fès"
+   "mapsName": "Mosquée et Université Karaouiyne, Fès",
+   "coeur": true
   },
   {
    "id": "P258",
@@ -8651,7 +8687,8 @@
    "selection": true,
    "selEtape": "J9–J10 Fès",
    "selWhy": "Vue depuis terrasse accessible avec accord du commerce ; pin de la tannerie.",
-   "mapsName": "Tannerie Chouara, Fès"
+   "mapsName": "Tannerie Chouara, Fès",
+   "coeur": true
   },
   {
    "id": "P261",
@@ -9044,7 +9081,8 @@
    "selection": true,
    "selEtape": "J9–J10 Fès",
    "selWhy": "Vue haute sur Fès ; arrivée par route plutôt qu’au cœur de la médina.",
-   "mapsName": "Tombeaux Mérinides, Fès"
+   "mapsName": "Tombeaux Mérinides, Fès",
+   "coeur": true
   },
   {
    "id": "P273",
@@ -9619,7 +9657,7 @@
     4,
     5
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "La boucle la plus parcourue du Dadès : canyon des Doigts de singe, plateau et formations rocheuses. 944 randonneurs, 4,7/5 (194 avis) sur komoot.",
    "duree": "4 h 00",
    "detour": "Voir le départ sur la carte",
@@ -9652,7 +9690,8 @@
    "status": "verifie",
    "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
    "info": "Ne pas s'engager dans le canyon après la pluie. Bonnes chaussures. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "P291",
@@ -9666,7 +9705,7 @@
     5,
     6
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Montée par le sentier muletier au-dessus du défilé, villages perchés et vues sur l'Atlas, redescente sur la palmeraie. 1 764 randonneurs, 4,7/5 (370 avis).",
    "duree": "3 h 30",
    "detour": "Voir le départ sur la carte",
@@ -9699,7 +9738,8 @@
    "status": "verifie",
    "statusLabel": "✅ Trace komoot et point de départ vérifiés (contrôle du 11/12/2026)",
    "info": "Raide au début ; pas d'eau en route. Le repère est placé au point de départ de la trace. Dans l'app komoot, téléchargez la trace avant de partir pour la suivre sans réseau.",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "P293",
@@ -11942,7 +11982,7 @@
    "detour": "Sur le trajet : 0–5 min (estim.)",
    "acces": "Au bord de la route",
    "desc": "Point de vue juste à côté de la route (jour 8) : arrêt rapide, sans vrai détour.",
-   "interest": 4,
+   "interest": 5,
    "duree": "5–15 min",
    "info": "Google Maps : Point de vue, 4,6/5 (592 avis).",
    "rating": "4.6",
@@ -11953,7 +11993,8 @@
    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Vall%C3%A9e%20de%20ZIZ%2C%20Meski",
    "status": "verifie",
    "statusLabel": "✅ Fiche Google Maps active, non signalée fermée (contrôle du 11/12/2026)",
-   "mapsName": "Vallée de ZIZ, Meski"
+   "mapsName": "Vallée de ZIZ, Meski",
+   "coeur": true
   },
   {
    "id": "R069",
@@ -15851,7 +15892,7 @@
    "days": [
     5
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Souk hebdomadaire de Boumalne, sur votre route en descendant des gorges du Dadès : très local, peu touristique.",
    "eventDate": "Mercredi 30 décembre 2026",
    "horaires": "Matin, ≈ 7 h – 13 h",
@@ -15876,7 +15917,8 @@
    ],
    "status": "a_reconfirmer",
    "statusLabel": "🟡 Date selon guides — à reconfirmer sur place",
-   "mapsName": "Souk hebdomadaire de Boumalne Dadès, Boumalne Dadès"
+   "mapsName": "Souk hebdomadaire de Boumalne Dadès, Boumalne Dadès",
+   "coeur": true
   },
   {
    "id": "E005",
@@ -15925,7 +15967,7 @@
    "days": [
     6
    ],
-   "interest": 4,
+   "interest": 5,
    "desc": "Pas de fête publique : ce sont les hôtels et camps de Merzouga qui organisent le réveillon (dîner, percussions, feu de camp, nuit sous tente). Demandez au Riad Oasis Merzouga s'il propose une soirée, sinon réservez un camp à l'avance — tout est pris d'assaut ce soir-là.",
    "eventDate": "Jeudi 31 décembre 2026 (soir)",
    "horaires": "Soirée, ≈ 19 h 30 – 1 h (dîner, musique gnaoua/berbère, feu de camp)",
@@ -15950,7 +15992,8 @@
    ],
    "status": "a_reconfirmer",
    "statusLabel": "🟡 Date selon guides — à reconfirmer sur place",
-   "mapsByCoords": true
+   "mapsByCoords": true,
+   "coeur": true
   },
   {
    "id": "E007",
