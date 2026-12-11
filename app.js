@@ -94,7 +94,7 @@ function detourMaxMin(place) {
 }
 
 /* ---------- Icônes emoji (rendues sur canvas, robustes) ---------- */
-function makeEmojiIcon(emoji, ring) {
+function makeEmojiIcon(emoji, ring, thick) {
   const pr = 2, size = 48, c = document.createElement("canvas");
   c.width = c.height = size * pr; const g = c.getContext("2d"); g.scale(pr, pr);
   const cx = size / 2, cy = size / 2 - 4, r = 16;
@@ -110,7 +110,7 @@ function makeEmojiIcon(emoji, ring) {
   g.fillStyle = ring || "#C1440E"; g.fill();
   // disque
   g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = "#ffffff"; g.fill();
-  g.lineWidth = 3; g.strokeStyle = ring || "#C1440E"; g.stroke();
+  g.lineWidth = thick ? 5 : 3; g.strokeStyle = ring || "#C1440E"; g.stroke();
   // emoji
   g.font = "20px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Twemoji Mozilla',sans-serif";
   g.textAlign = "center"; g.textBaseline = "middle";
@@ -127,7 +127,10 @@ const CAT_COLORS = {
   activite: "#7048E8", escalade: "#7048E8", musique: "#7048E8", bonus: "#B5651D",
   station: "#6C6459", parking: "#6C6459", vigilance: "#E23E57", aventure: "#D2691E",
   distributeur: "#2F6F4E",
+  // 4 familles de points ajoutées : anneau de couleur propre, emoji = type de lieu
+  autour_hebergement: "#1F8A5B", sur_trajet: "#7B3FA0", evenement: "#D62839", bord_de_route: "#E07A10",
 };
+const GROUP_CATS = new Set(["autour_hebergement", "sur_trajet", "evenement", "bord_de_route"]);
 
 function makeClusterIcon() {
   const pr = 2, size = 28, c = document.createElement("canvas");
@@ -188,6 +191,7 @@ function iconIdFor(p) {
   const st = statuses[p.id];
   if (st === "fav") return "ic_fav";
   if (st === "done") return "ic_done";
+  if (GROUP_CATS.has(p.category) && p.emoji) return "ic_" + p.category + "_" + p.emoji;
   return "ic_" + (p.category || "bonus");
 }
 
@@ -454,6 +458,8 @@ function openCard(id, fromList) {
   if (p.coordPrecision === "zone") coordNote = `<div class="coord-note">📍 Position <b>approximative</b> (secteur de la zone). Ouvrez Google Maps pour l'emplacement exact.</div>`;
   else if (p.coordPrecision == null) coordNote = `<div class="coord-note">📍 Coordonnées <b>à compléter</b> — utilisez le lien Google Maps ci-dessous.</div>`;
   let facts = "";
+  if (p.eventDate) facts += fact("📅 Date", `<b>${esc(p.eventDate)}</b>`);
+  if (p.horaires) facts += fact("🕒 Horaires", esc(p.horaires));
   facts += fact("📍 Région", esc(p.region));
   facts += fact("⭐ Intérêt", stars);
   if (p.rating) facts += fact("🌟 Note Google", `${p.rating}/5`);
@@ -501,7 +507,7 @@ function openCard(id, fromList) {
     `<div class="card-hero">
        <div class="card-head">
          <div class="ch-emoji">${p.emoji || "📍"}</div>
-         <div><h2>${esc(p.name)}</h2><div class="ch-cat">${esc(p.categoryLabel || "")}${p.region ? " · " + esc(p.region) : ""}</div></div>
+         <div><h2>${esc(p.name)}</h2><div class="ch-cat">${esc(p.categoryLabel || "")}${GROUP_CATS.has(p.category) && p.theme ? " · " + esc(p.theme) : ""}${p.region ? " · " + esc(p.region) : ""}</div></div>
        </div>
        ${statusBadge ? `<div class="card-badges">${statusBadge}</div>` : ""}
      </div>
@@ -1640,6 +1646,12 @@ function addLayers() {
   cats.forEach(c => {
     const info = DATA.categories[c] || { emoji: "📍" };
     if (!map.hasImage("ic_" + c)) map.addImage("ic_" + c, makeEmojiIcon(info.emoji, CAT_COLORS[c] || "#C1440E"));
+  });
+  // icônes des 4 familles : couleur de la famille + emoji du type de lieu
+  PLACES.forEach(p => {
+    if (!GROUP_CATS.has(p.category) || !p.emoji) return;
+    const id = "ic_" + p.category + "_" + p.emoji;
+    if (!map.hasImage(id)) map.addImage(id, makeEmojiIcon(p.emoji, CAT_COLORS[p.category], true));
   });
   if (!map.hasImage("ic_fav")) map.addImage("ic_fav", makeEmojiIcon("❤️", "#E23E57"));
   if (!map.hasImage("ic_done")) map.addImage("ic_done", makeEmojiIcon("✔️", "#6E8B3D"));

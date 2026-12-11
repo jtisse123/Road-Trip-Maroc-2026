@@ -10,12 +10,20 @@ CORRECTIONS de cette version :
 - Audit complet des donnees : 0 erreur (coordonnees, categories, doublons,
   sources).
 
+4 FAMILLES DE POINTS AJOUTEES (decembre 2026) — anneau de couleur propre,
+l'emoji indique le type de lieu ; filtrables dans Filtres > Categories :
+- 🏡 Autour des hebergements (vert)      : 35 lieux a pied ou a 5-15 min.
+- 🧭 Sur le trajet (violet)              : 77 activites a moins d'1 h.
+- 📅 Evenements (rouge)                  : 10 souks / reveillon, avec
+  date et horaires sur la fiche.
+- 🛣️ Bord de route (orange)              : 95 points de vue et arrets rapides.
+
 RAPPELS :
 - Clic sur un repere -> fiche (interet, temps, detour, acces, infos, jours,
   etape/nuit pour la selection). "Voir le repere" ouvre la fiche Google
   exacte ; "Sources :" liste tous les liens.
 - Filtre "⭐ Selection (lieux cles par nuit)" dans Filtres.
-- Mise a jour automatique (cache v20).
+- Mise a jour automatique (cache v21).
 
 METTRE EN LIGNE (GitHub) : Add file > Upload files > deposez TOUT le
 contenu du dossier > Commit. Puis Ctrl+Maj+R.
