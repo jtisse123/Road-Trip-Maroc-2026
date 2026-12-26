@@ -1,23 +1,25 @@
 {
- "version": 1,
- "built": "2026-12-11T13:48:59Z",
+ "version": 2,
+ "foot": true,
+ "built": "2026-12-26T19:16:31Z",
  "source": "© contributeurs OpenStreetMap (ODbL), extrait Geofabrik Maroc",
- "nodes": 243984,
- "edges": 356446,
- "shapePoints": 213907,
- "rawBytes": 12368990,
- "gzBytes": 5428550,
+ "nodes": 317195,
+ "edges": 455157,
+ "shapePoints": 293120,
+ "rawBytes": 15975313,
+ "gzBytes": 7155208,
  "bbox": [
   -8.3489854,
   30.781979,
-  -3.8935355,
+  -3.8756261,
   34.2298546
  ],
  "radiusKm": {
   "routes": 15.0,
   "rues": 6.0,
   "lieuxRoutes": 6.0,
-  "lieuxRues": 3.0
+  "lieuxRues": 3.0,
+  "aPied": 2.5
  },
  "corridorLog": []
 }
