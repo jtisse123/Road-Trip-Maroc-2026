@@ -11,14 +11,17 @@ Sorties :
 Le corridor garde :
   - toutes les routes principales (autoroute → unclassified) à moins de R_MAIN km des trajets,
   - les rues (residential, living_street) à moins de R_RES km des trajets,
-  - autour de chaque lieu du voyage : routes principales à R_PLACE_MAIN km, rues à R_PLACE_RES km.
+  - autour de chaque lieu du voyage : routes principales à R_PLACE_MAIN km, rues à R_PLACE_RES km,
+  - autour des lieux et des étapes (R_FOOT km) : voies de service, rues piétonnes, derbs, escaliers et sentiers
+    (pour le guidage à pied dans les médinas et l'accès aux hôtels, aéroport…).
 
 Format binaire (petit-boutiste), version 1 :
   en-tête  : "RTMG" | u32 version | u32 N (nœuds) | u32 E (arêtes) | u32 S (points de forme) | u32 octets des noms
   nœuds    : i32[2N]   lat, lon × 1e6
-  arêtes   : u32[5E]   a, b, distance (m), temps (dixièmes de s), meta
+  arêtes   : u32[5E]   a, b, distance (m), temps voiture (dixièmes de s), meta
              meta = classe (4 bits) | sens (2 bits, 0 = deux sens, 1 = a→b seulement, 2 = b→a seulement) << 4
-                    | rond-point (1 bit) << 6 | indice du nom << 8
+                    | rond-point (1 bit) << 6 | interdit aux voitures (1 bit) << 7 | interdit à pied (1 bit) << 8
+                    | indice du nom << 9          (version 1 : pas de bits 7-8, nom << 8)
   formes   : u32[E+1]  début des points de forme intermédiaires de chaque arête, puis i32[2S] lat, lon × 1e6
   noms     : JSON UTF-8 (liste de chaînes « réf|nom »)
 """
@@ -34,16 +37,26 @@ from collections import defaultdict, deque
 import osmium
 
 CLASSES = ["motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
-           "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
+           "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link",
+           "service", "pedestrian", "path"]
 CLS_ID = {c: i for i, c in enumerate(CLASSES)}
+# voies OSM ramenées à une classe du graphe
+HW_CLASS = dict({c: c for c in CLASSES}, footway="pedestrian", steps="pedestrian", corridor="pedestrian",
+                track="path", bridleway="path", cycleway="path")
+FOOT_ONLY = {"pedestrian", "path"}             # jamais en voiture
+NO_FOOT = {"motorway", "motorway_link"}         # jamais à pied
+SMALL = {"service", "pedestrian", "path"}       # gardées seulement près des lieux et des étapes
+BAD_SERVICE = {"parking_aisle", "drive-through", "emergency_access"}
+NO = ("no", "private")
 SPEED = {  # km/h, vitesses de croisière réalistes au Maroc
     "motorway": 110, "trunk": 85, "primary": 75, "secondary": 60, "tertiary": 50, "unclassified": 40,
     "residential": 25, "living_street": 12,
     "motorway_link": 50, "trunk_link": 45, "primary_link": 40, "secondary_link": 35, "tertiary_link": 30,
+    "service": 15, "pedestrian": 5, "path": 5,
 }
 MINOR = {"residential", "living_street"}
 UNPAVED = {"unpaved", "gravel", "dirt", "ground", "compacted", "fine_gravel", "sand", "earth", "mud", "pebblestone", "rock"}
-R_MAIN, R_RES, R_PLACE_MAIN, R_PLACE_RES = 15.0, 6.0, 6.0, 3.0   # km
+R_MAIN, R_RES, R_PLACE_MAIN, R_PLACE_RES, R_FOOT = 15.0, 6.0, 6.0, 3.0, 2.5   # km
 CELL = 0.02   # degrés (~2 km)
 
 
@@ -90,7 +103,7 @@ def mark(cells, pts, radius_km):
 
 
 def build_corridor(trip, use_osrm=True):
-    main_cells, res_cells = set(), set()
+    main_cells, res_cells, foot_cells = set(), set(), set()
     log = []
     for f in trip["routes"]["features"]:
         coords = f["geometry"]["coordinates"]
@@ -107,28 +120,39 @@ def build_corridor(trip, use_osrm=True):
         pts = densify(geom)
         mark(main_cells, pts, R_MAIN * radius_boost)
         mark(res_cells, pts, R_RES * radius_boost)
+        # départ, arrivée et étapes du jour (aéroport, hôtels…)
+        mark(foot_cells, [(c[1], c[0]) for c in (pr.get("waypoints") or [coords[0], coords[-1]])], R_FOOT)
     place_pts = [(p["lat"], p["lon"]) for p in trip["places"] if p.get("lat") is not None]
     mark(main_cells, place_pts, R_PLACE_MAIN)
     mark(res_cells, place_pts, R_PLACE_RES)
-    return main_cells, res_cells, log
+    mark(foot_cells, place_pts, R_FOOT)
+    return main_cells, res_cells, foot_cells, log
 
 
 # ---------------------------------------------------------------- lecture OSM
 class Roads(osmium.SimpleHandler):
-    def __init__(self, main_cells, res_cells):
+    def __init__(self, main_cells, res_cells, foot_cells):
         super().__init__()
-        self.main_cells, self.res_cells = main_cells, res_cells
+        self.main_cells, self.res_cells, self.foot_cells = main_cells, res_cells, foot_cells
         self.ways = []   # (cls, oneway, roundabout, name, speed, [(nid, lat, lon)])
         self.seen = 0
 
     def way(self, w):
-        hw = w.tags.get("highway")
-        if hw not in CLS_ID:
+        t = w.tags
+        hw = HW_CLASS.get(t.get("highway"))
+        if hw is None:
             return
-        if w.tags.get("area") == "yes":
+        if t.get("area") == "yes":
             return
-        if w.tags.get("access") in ("no", "private") or w.tags.get("motor_vehicle") in ("no", "private") \
-                or w.tags.get("motorcar") in ("no", "private"):
+        if t.get("highway") == "service" and t.get("service") in BAD_SERVICE:
+            return
+        if t.get("footway") in ("sidewalk", "crossing"):   # trottoirs : la rue elle-même suffit
+            return
+        foot_ok = hw not in NO_FOOT and t.get("foot") not in NO and \
+            (t.get("access") not in NO or t.get("foot") in ("yes", "designated", "permissive"))
+        car_ok = hw not in FOOT_ONLY and t.get("access") not in NO and t.get("motor_vehicle") not in NO \
+            and t.get("motorcar") not in NO and t.get("vehicle") not in NO
+        if not car_ok and not foot_ok:
             return
         self.seen += 1
         try:
@@ -137,7 +161,7 @@ class Roads(osmium.SimpleHandler):
             return
         if len(nodes) < 2:
             return
-        cells = self.res_cells if hw in MINOR else self.main_cells
+        cells = self.foot_cells if (hw in SMALL or not car_ok) else self.res_cells if hw in MINOR else self.main_cells
         if not any((int(math.floor(la / CELL)), int(math.floor(lo / CELL))) in cells for _, la, lo in nodes):
             return
         ow = w.tags.get("oneway", "")
@@ -150,7 +174,8 @@ class Roads(osmium.SimpleHandler):
         if w.tags.get("surface") in UNPAVED:
             speed = min(speed, 30)
         ref, name = w.tags.get("ref", ""), w.tags.get("name:fr") or w.tags.get("name", "")
-        self.ways.append((CLS_ID[hw], oneway, rb, f"{ref}|{name}", speed, nodes))
+        flags = (0 if car_ok else 1) | (0 if foot_ok else 2)
+        self.ways.append((CLS_ID[hw], oneway, rb, f"{ref}|{name}", speed, nodes, flags))
 
 
 # ---------------------------------------------------------------- simplification
@@ -181,13 +206,13 @@ def simplify(pts, tol_m=4.0):
 # ---------------------------------------------------------------- graphe
 def build_graph(ways):
     usage = defaultdict(int)
-    for *_, nodes in ways:
+    for *_, nodes, _f in ways:
         for k, (nid, _, _) in enumerate(nodes):
             usage[nid] += 2 if k in (0, len(nodes) - 1) else 1
     jid, jpos = {}, []
     names, name_idx = [], {}
     edges, shapes = [], []
-    for cls, oneway, rb, name, speed, nodes in ways:
+    for cls, oneway, rb, name, speed, nodes, flags in ways:
         if name not in name_idx:
             name_idx[name] = len(names)
             names.append(name)
@@ -204,7 +229,7 @@ def build_graph(ways):
                     dist = sum(hav(p[1], p[2], q[1], q[2]) for p, q in zip(seg, seg[1:]))
                     inner = simplify([(p[1], p[2]) for p in seg])[1:-1]
                     edges.append([jid[a[0]], jid[b[0]], max(1, round(dist)), max(1, round(dist / (speed / 3.6) * 10)),
-                                  cls | (oneway << 4) | (int(rb) << 6) | (name_idx[name] << 8)])
+                                  cls | (oneway << 4) | (int(rb) << 6) | (flags << 7) | (name_idx[name] << 9)])
                     shapes.append(inner)
                 start = k
     return jpos, edges, shapes, names
@@ -240,7 +265,7 @@ def write_graph(path_bin, jpos, edges, shapes, names):
     names_b = json.dumps(names, ensure_ascii=False).encode("utf-8")
     S = sum(len(s) for s in shapes)
     out = bytearray()
-    out += b"RTMG" + struct.pack("<5I", 1, len(jpos), len(edges), S, len(names_b))
+    out += b"RTMG" + struct.pack("<5I", 2, len(jpos), len(edges), S, len(names_b))
     out += struct.pack(f"<{2 * len(jpos)}i", *[v for la, lo in jpos for v in (round(la * 1e6), round(lo * 1e6))])
     out += struct.pack(f"<{5 * len(edges)}I", *[v for e in edges for v in e])
     offs, o = [], 0
@@ -260,9 +285,9 @@ def write_graph(path_bin, jpos, edges, shapes, names):
 def main(pbf, trip_json, out_bin, out_json, use_osrm=True):
     t0 = time.time()
     trip = json.load(open(trip_json, encoding="utf-8"))
-    main_cells, res_cells, log = build_corridor(trip, use_osrm)
-    print(f"corridor : {len(main_cells)} cellules (routes), {len(res_cells)} (rues)", *log, sep="\n  ")
-    h = Roads(main_cells, res_cells)
+    main_cells, res_cells, foot_cells, log = build_corridor(trip, use_osrm)
+    print(f"corridor : {len(main_cells)} cellules (routes), {len(res_cells)} (rues), {len(foot_cells)} (à pied)", *log, sep="\n  ")
+    h = Roads(main_cells, res_cells, foot_cells)
     h.apply_file(pbf, locations=True, idx="flex_mem")
     print(f"voies routières lues : {h.seen}, gardées dans le corridor : {len(h.ways)}")
     jpos, edges, shapes, names = build_graph(h.ways)
@@ -284,12 +309,12 @@ def main(pbf, trip_json, out_bin, out_json, use_osrm=True):
     lats = [p[0] for p in new_pos]
     lons = [p[1] for p in new_pos]
     summary = {
-        "version": 1, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "version": 2, "foot": True, "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "source": "© contributeurs OpenStreetMap (ODbL), extrait Geofabrik Maroc",
         "nodes": len(new_pos), "edges": len(e2), "shapePoints": sum(len(s) for s in s2),
         "rawBytes": raw, "gzBytes": gz,
         "bbox": [min(lons), min(lats), max(lons), max(lats)] if new_pos else None,
-        "radiusKm": {"routes": R_MAIN, "rues": R_RES, "lieuxRoutes": R_PLACE_MAIN, "lieuxRues": R_PLACE_RES},
+        "radiusKm": {"routes": R_MAIN, "rues": R_RES, "lieuxRoutes": R_PLACE_MAIN, "lieuxRues": R_PLACE_RES, "aPied": R_FOOT},
         "corridorLog": log,
     }
     json.dump(summary, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -38,7 +38,7 @@ jobs:
           ls -lh morocco.osm.pbf
           osmium fileinfo -g header.option.osmosis_replication_timestamp morocco.osm.pbf || true
           osmium tags-filter morocco.osm.pbf \
-            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service,pedestrian,footway,steps,corridor,path,track,bridleway,cycleway \
             -o roads.osm.pbf --overwrite
           ls -lh roads.osm.pbf
 
